@@ -182,3 +182,10 @@ $string['scheduleeventnotmanaged'] = 'The selected calendar event is not a lesso
 $string['scheduleopencalendar'] = 'Open Moodle Calendar';
 
 $string['scheduleoverlap'] = 'This time overlaps another scheduled lesson in the same course. Choose a different time.';
+
+
+$string['learnerportal'] = 'Learner portal';
+$string['learnerportalprivacy'] = 'This portal lists visible courses in which you are enrolled with the institute learner role, and course completion status only. It does not display grades or other learners’ information.';
+$string['learnerportalnocourses'] = 'You are not currently enrolled in any visible courses with the institute learner role.';
+$string['learnerportalcompletion'] = 'Course completion status';
+$string['learnerportalopencourse'] = 'Open course';
