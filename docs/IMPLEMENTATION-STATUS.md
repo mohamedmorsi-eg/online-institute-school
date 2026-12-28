@@ -343,3 +343,8 @@ The local plugin version is now `0.5.19` (version code `2026122913`). This relea
 
 
 The academic reports query now restricts results to courses whose direct category idnumber begins with `OI-`, matching the institute-managed course scope used by the learner and teacher portals. This prevents a cohort-enrolment mapping from pulling unrelated courses into the institute report. Repository CI validates syntax; Moodle SQL/runtime behaviour still requires staging verification. The local plugin version is `0.5.20` (version code `2026122914`).
+
+
+## Academic report active-account filtering (0.5.21)
+
+The aggregate academic report now counts only active enrolments belonging to non-deleted, non-suspended Moodle accounts. Guest and `nologin` accounts are excluded from both the enrolment denominator and completion totals. This is an additional data-quality safeguard; it does not alter enrolments, cohort membership, or completion records. Validate the SQL and resulting counts on Moodle 5.3.2 with synthetic data before operational use. Plugin version: `0.5.21` (version code `2026122915`).
