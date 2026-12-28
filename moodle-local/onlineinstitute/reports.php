@@ -73,6 +73,9 @@ $sql = "SELECT c.id,
            AND e.enrol = :enroltype
            AND e.customint1 = :cohortid
            AND e.status = :enrolenabled
+          JOIN {course_categories} cat
+            ON cat.id = c.category
+           AND " . $DB->sql_like('cat.idnumber', ':categoryprefix') . "
           JOIN {cohort_members} cm
             ON cm.cohortid = :membercohortid
            AND cm.userid IS NOT NULL
@@ -93,6 +96,7 @@ $params = [
     'cohortid' => $selectedcohortid,
     'enrolenabled' => ENROL_INSTANCE_ENABLED,
     'membercohortid' => $selectedcohortid,
+    'categoryprefix' => $DB->sql_like_escape('OI-') . '%',
     'userenabled' => ENROL_USER_ACTIVE,
     'nowstart' => time(),
     'nowend' => time(),
