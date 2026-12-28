@@ -70,6 +70,14 @@ $links = [
     ],
 ];
 
+if (has_capability('local/onlineinstitute:manageschedule', context_system::instance())) {
+    $links[] = [
+        'title' => get_string('schedulemanagement', 'local_onlineinstitute'),
+        'description' => get_string('scheduleprivacy', 'local_onlineinstitute'),
+        'url' => new moodle_url('/local/onlineinstitute/schedule.php'),
+    ];
+}
+
 if (has_capability('local/onlineinstitute:viewacademicreports', context_system::instance())) {
     $links[] = [
         'title' => get_string('academicreports', 'local_onlineinstitute'),
