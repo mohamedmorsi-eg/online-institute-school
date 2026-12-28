@@ -52,4 +52,4 @@ echo "Initializing Moodle's isolated PHPUnit environment..."
 "${COMPOSE[@]}" exec -T moodle php /var/www/html/public/admin/tool/phpunit/cli/init.php --disable-composer
 
 echo "Running Online Institute privacy provider tests with Moodle's PHPUnit configuration..."
-"${COMPOSE[@]}" exec -T moodle sh -lc 'cd /var/www/html/public && /var/www/html/vendor/bin/phpunit -c /var/www/html/phpunit.xml local/onlineinstitute/tests/privacy/provider_test.php'
+"${COMPOSE[@]}" exec -T moodle sh -lc 'cd /var/www/html/public && /var/www/html/vendor/bin/phpunit -c /var/www/html/phpunit.xml --display-phpunit-deprecations local/onlineinstitute/tests/privacy/provider_test.php'
