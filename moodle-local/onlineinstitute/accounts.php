@@ -81,6 +81,12 @@ if ($canmanagelearners && $canviewusers && has_capability('moodle/cohort:view', 
         'url' => new moodle_url('/local/onlineinstitute/learners.php'),
     ];
 }
+if ($canmanageguardians && $canviewusers) {
+    $actions[] = [
+        'label' => get_string('guardianrelationships', 'local_onlineinstitute'),
+        'url' => new moodle_url('/local/onlineinstitute/guardian_relationships.php'),
+    ];
+}
 if ($canmanageteachers && $canviewusers) {
     $actions[] = [
         'label' => get_string('teacherdirectory', 'local_onlineinstitute'),
