@@ -353,3 +353,8 @@ The aggregate academic report now counts only active enrolments belonging to non
 ## Academic report administrator exclusion (0.5.22)
 
 The aggregate academic report now also excludes site-administrator accounts from learner enrolment and completion totals, using Moodle's current administrator list. Together with the 0.5.21 account-state filters, this avoids counting deleted, suspended, guest, no-login, or site-administrator accounts as learners. The report remains read-only. Validate the resulting SQL and counts in Moodle 5.3.2 with synthetic data. Plugin version: `0.5.22` (version code `2026122916`).
+
+
+## Academic report cohort-size context (0.5.23)
+
+The selected grade report now displays a separate aggregate count of eligible active learner accounts in the grade cohort, independent of course enrolment. It excludes deleted, suspended, guest, `nologin`, and site-administrator accounts using the same eligibility rules as the course report. This helps distinguish grade-cohort membership from course enrolment totals; it does not expose learner identities or change records. Validate counts with synthetic Moodle data. Plugin version: `0.5.23` (version code `2026122917`).
