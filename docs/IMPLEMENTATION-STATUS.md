@@ -7,7 +7,7 @@ The Online Institute Moodle local plugin and theme are under active development.
 - The development branch head at this status refresh is `21a5ce84223b950816aae5edf51ee4adc5cbaf37`.
 - GitHub Actions run [52409739257](https://github.com/mohamedmorsi-eg/online-institute-school/actions/runs/52409739257) completed successfully for that exact commit. Its `lint` job passed PHP syntax, tooling syntax, XMLDB XML, shell syntax, and Arabic/English language-key parity checks.
 - The current development plugin release is `0.5.29` (version code `2026122923`).
-- The five Online Institute privacy provider PHPUnit tests were executed on the Moodle 5.3.2 development instance on 2026-12-29: 5 tests passed, 15 assertions, 0 errors, 0 failures, with 1 PHPUnit deprecation notice. The deprecation still needs investigation.
+- The five Online Institute privacy provider PHPUnit tests were executed on the Moodle 5.3.2 development instance on 2026-12-29: 5 tests passed, 15 assertions, 0 errors, 0 failures. PHPUnit 11 reported deprecated DocBlock metadata; the test class has since been migrated to PHPUnit attributes, and the suite must be rerun to confirm the notice is gone.
 - Runtime testing of the remaining pages/SQL, synthetic-account permission tests, complete learner/teacher/guardian journeys, and production deployment remain outstanding.
 - The theme has not been selected as the site theme; it requires visual review first.
 - Attendance and BigBlueButton integrations still require installation/configuration and end-to-end testing.
@@ -83,3 +83,12 @@ The privacy test class now follows Moodle's test discovery convention: the `prov
 ## Learner-party privacy regression coverage (0.5.29)
 
 The privacy provider test suite now checks deletion of both relationship parties independently: deleting a guardian or deleting a learner removes the corresponding relationship. This complements the creator/verifier anonymisation tests and the bulk approved-user-list test. Runtime execution completed successfully on the Moodle development container: 5 tests, 15 assertions, 0 errors, 0 failures, and 1 PHPUnit deprecation notice.
+
+
+## Latest read-only foundation audit (2026-12-29)
+
+The development Moodle audits reported 14/14 expected grade categories, 14/14 grade cohorts, one enabled cohort-to-course enrolment mapping for KG1 Arabic, and zero integrity issues in the academic structure, cohort mapping, guardian relationship, and timetable checks. The catalogue currently contains only one course shell (KG1 Arabic); the other 13 grade categories are empty. The KG1 cohort currently has zero members and zero active course enrolments. Guardian relationship and timetable event tables currently contain zero records. These are development-environment observations, not evidence of complete academic operations.
+
+The Attendance preflight reports that the plugin source is absent from `mod/attendance`. A pinned installer script exists, but Attendance has not been installed or upgraded in Moodle. Do not enable it until its upstream release, permissions, privacy, and workflow are reviewed and tested.
+
+The PHPUnit privacy test class metadata has been migrated from DocBlock annotations to PHPUnit 11 attributes to address the observed deprecation. A clean rerun is pending.
