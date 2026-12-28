@@ -52,3 +52,26 @@ php local/onlineinstitute/cli/provision_grade_cohorts.php
 ```
 
 The command creates missing cohorts only. It leaves existing cohorts unchanged, stops on ambiguous name/idnumber conflicts, and does not add users or configure course enrolment. Review the resulting cohorts in Moodle before using them in enrolment workflows.
+
+## Provision course shells
+
+Prepare a UTF-8 CSV with the exact header `category_idnumber,course_shortname,course_fullname,course_idnumber,summary`. Category idnumbers must already exist (run `provision_academic_structure.php` first). Preview before applying:
+
+```bash
+php local/onlineinstitute/cli/provision_courses.php --file=/absolute/path/courses.csv
+php local/onlineinstitute/cli/provision_courses.php --file=/absolute/path/courses.csv --apply
+```
+
+The command creates missing courses only. New courses use the Topics format and the institute's six standard Arabic sections. It validates the entire CSV first, leaves matching existing courses unchanged, and stops on conflicting course identifiers. It does not enrol users or add course materials.
+
+## Read-only audits
+
+Run individual reports from the Moodle source directory:
+
+```bash
+php local/onlineinstitute/cli/audit_academic_structure.php
+php local/onlineinstitute/cli/audit_course_catalog.php
+php local/onlineinstitute/cli/audit_cohort_course_enrolments.php
+```
+
+All three reports are read-only. They inspect category structure, courses in the 14 grade categories, and cohort-to-course enrolment instances respectively.
