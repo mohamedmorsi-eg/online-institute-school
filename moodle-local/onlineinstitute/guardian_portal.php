@@ -60,6 +60,9 @@ foreach ($children as $child) {
                AND ue.status = :userenabled
                AND ue.timestart <= :nowstart
                AND (ue.timeend = 0 OR ue.timeend > :nowend)
+              JOIN {course_categories} cat
+                ON cat.id = c.category
+               AND " . $DB->sql_like('cat.idnumber', ':categoryprefix') . "
          LEFT JOIN {course_completions} cc
                 ON cc.course = c.id
                AND cc.userid = :completionuserid
@@ -75,6 +78,7 @@ foreach ($children as $child) {
         'userenabled' => ENROL_USER_ACTIVE,
         'nowstart' => $now,
         'nowend' => $now,
+        'categoryprefix' => $DB->sql_like_escape('OI-') . '%',
         'completionuserid' => $child->id,
         'siteid' => SITEID,
     ]);
