@@ -96,3 +96,6 @@ The aggregate academic report includes only courses whose direct category idnumb
 ## Academic report account eligibility
 
 Report totals include active course enrolments for Moodle accounts that are not deleted or suspended and are neither the guest account nor configured with the `nologin` authentication method. These filters apply to the enrolment denominator and completion count. The report remains read-only; verify counts against synthetic staging records before use.
+
+
+The academic report also excludes site-administrator accounts using Moodle's `get_admins()` list. These accounts are not included in either the active learner-enrolment denominator or completion totals. This is a reporting-only filter and does not change cohort membership or enrolments.
