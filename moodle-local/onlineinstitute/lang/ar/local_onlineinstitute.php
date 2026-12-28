@@ -146,3 +146,13 @@ $string['guardianrelationshiprejected'] = 'تم رفض العلاقة.';
 $string['privacy:metadata:local_oi_guardian:verificationstatus'] = 'حالة مراجعة العلاقة: معلقة أو معتمدة أو مرفوضة.';
 $string['privacy:metadata:local_oi_guardian:verifiedby'] = 'معرّف المسؤول الذي سجل قرار المراجعة.';
 $string['privacy:metadata:local_oi_guardian:timeverified'] = 'وقت تسجيل قرار المراجعة.';
+
+
+$string['guardianportal'] = 'بوابة ولي الأمر';
+$string['guardianportalprivacy'] = 'تعرض هذه البوابة الأبناء المرتبطين بحسابك بعد اعتماد العلاقة إداريًا، وحالة إتمام المقررات المرتبطة بمجموعاتهم فقط. لا تعرض الدرجات أو الرسائل أو التسليمات.';
+$string['guardianportalnochildren'] = 'لا توجد علاقات أسرية معتمدة مرتبطة بحسابك. إذا كنت ولي أمر، تواصل مع إدارة المعهد لمراجعة الربط.';
+$string['guardianportalnocourses'] = 'لا توجد مقررات نشطة مرتبطة بمجموعات هذا الطالب حاليًا.';
+$string['guardianportalcompletion'] = 'حالة إتمام المقرر';
+$string['guardianportalnottracked'] = 'تتبع الإكمال غير مفعّل';
+$string['guardianportalcompleted'] = 'مكتمل';
+$string['guardianportalinprogress'] = 'جارٍ';
