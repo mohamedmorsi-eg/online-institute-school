@@ -60,6 +60,7 @@ $string['guardianaccounts'] = 'حسابات أولياء الأمور';
 $string['guardianaccounts_desc'] = 'إدارة حسابات أولياء الأمور من أدوات Moodle الأساسية؛ ربط ولي الأمر بالطالب غير متاح بعد.';
 $string['accountworkflow_notice'] = 'هذه البوابة تنظّم الوصول إلى أدوات Moodle الأصلية ولا تنشئ نوع حساب مخصصًا أو تسند أدوارًا أو تسجّل مستخدمين تلقائيًا. لا تستخدم بيانات طلاب حقيقية قبل استكمال مراجعة الخصوصية والاختبار.';
 $string['createaccount'] = 'إنشاء حساب Moodle';
+$string['uploadusers'] = 'رفع ملف CSV لإنشاء حسابات متعددة';
 $string['browseaccounts'] = 'استعراض حسابات المستخدمين';
 $string['managecohorts'] = 'إدارة مجموعات المستخدمين';
 $string['accounttools'] = 'أدوات الحسابات';
