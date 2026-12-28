@@ -88,4 +88,51 @@ foreach ($courses as $course) {
 }
 
 echo html_writer::table($table);
+
+[$courseinsql, $courseparams] = $DB->get_in_or_equal(array_keys($courses), SQL_PARAMS_NAMED, 'learnercourse');
+$eventparams = $courseparams + [
+    'component' => 'local_onlineinstitute',
+    'eventtype' => 'lesson',
+    'eventnow' => $now,
+];
+$eventsql = "SELECT e.id, e.name, e.timestart, e.timeduration, c.fullname
+               FROM {event} e
+               JOIN {course} c ON c.id = e.courseid
+              WHERE e.courseid {$courseinsql}
+                AND e.component = :component
+                AND e.eventtype = :eventtype
+                AND e.visible = 1
+                AND e.timestart >= :eventnow
+           ORDER BY e.timestart ASC";
+$events = $DB->get_records_sql($eventsql, $eventparams, 0, 50);
+
+echo $OUTPUT->heading(get_string('learnerportalupcominglessons', 'local_onlineinstitute'), 3);
+if (!$events) {
+    echo $OUTPUT->notification(get_string('learnerportalnolessons', 'local_onlineinstitute'), 'info');
+} else {
+    $eventtable = new html_table();
+    $eventtable->attributes['class'] = 'generaltable table table-striped';
+    $eventtable->head = [
+        get_string('learnerportallessoncourse', 'local_onlineinstitute'),
+        get_string('learnerportallessonname', 'local_onlineinstitute'),
+        get_string('learnerportallessondate', 'local_onlineinstitute'),
+        get_string('learnerportallessontime', 'local_onlineinstitute'),
+        get_string('learnerportallessonduration', 'local_onlineinstitute'),
+    ];
+    foreach ($events as $event) {
+        $eventtable->data[] = [
+            format_string($event->fullname),
+            format_string($event->name),
+            userdate($event->timestart, get_string('strftimedate')),
+            userdate($event->timestart, get_string('strftimetime')),
+            format_time($event->timeduration),
+        ];
+    }
+    echo html_writer::table($eventtable);
+}
+
+echo html_writer::tag('p', html_writer::link(
+    new moodle_url('/calendar/view.php', ['view' => 'upcoming']),
+    get_string('scheduleopencalendar', 'local_onlineinstitute')
+));
 echo $OUTPUT->footer();
