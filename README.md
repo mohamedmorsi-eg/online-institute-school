@@ -104,3 +104,15 @@ Guardians with at least one verified relationship see a Guardian Portal item in 
 The manager-only `/local/onlineinstitute/schedule.php` page creates one-off lesson events in Moodle's native course calendar. It supports a title, optional plain-text notes, date, start time, and duration from 15 to 240 minutes, and rejects overlapping institute lesson times in the same course. The page is limited to visible courses under institute categories with `OI-` category idnumbers. Course participants see calendar events according to Moodle's own course-calendar permissions. Managers can remove only the plugin's own lesson events. Recurring schedules, conflict detection, teacher/room allocation, and attendance are not implemented yet; runtime and timezone testing are pending.
 
 Run `php local/onlineinstitute/cli/audit_timetable_events.php` for a read-only check of missing course references, out-of-scope courses, invalid event durations, and overlapping institute lesson events. The consolidated foundation audit wrapper includes this check.
+
+## Attendance activity integration
+
+The project uses the maintained upstream Moodle `mod_attendance` activity instead of duplicating attendance storage in the local plugin. The pinned Moodle 5.3-compatible stable release is `2026111201` (commit `77b6d766b86711f134c0f5aef9457c5c12bf430f`). Install its source into the local Moodle checkout with:
+
+```bash
+bash scripts/install-attendance-plugin.sh
+```
+
+The script refuses to overwrite an existing attendance plugin directory and verifies the pinned commit and plugin metadata. It does not run the Moodle upgrade. After it succeeds, run the Moodle CLI upgrade and cache purge using the commands in `docs/IMPLEMENTATION-STATUS.md`. The activity has not yet been installed or runtime-tested in the development instance. Review attendance statuses, teacher permissions, student self-marking, privacy, and retention before real use.
+
+Upstream: https://marketplace.moodle.com/plugins/mod_attendance
