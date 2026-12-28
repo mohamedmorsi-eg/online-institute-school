@@ -23,6 +23,7 @@ $failed = false;
 
 foreach ($plugins as $plugin) {
     $sets = [];
+    $pluginduplicates = false;
     foreach (['ar', 'en'] as $language) {
         $path = $plugin[$language];
         if (!is_readable($path)) {
@@ -32,12 +33,16 @@ foreach ($plugins as $plugin) {
         }
 
         $source = file_get_contents($path);
-        preg_match_all("/^\\$string\\['([^']+)'\\]\\s*=/m", $source, $matches);
+        $pattern = <<<'REGEX'
+/^\$string\['([^']+)'\]\s*=/m
+REGEX;
+        preg_match_all($pattern, $source, $matches);
         $keys = $matches[1];
         $duplicates = array_keys(array_filter(array_count_values($keys), static fn($count) => $count > 1));
         if ($duplicates) {
             fwrite(STDERR, "{$plugin['name']} {$language} has duplicate keys: " . implode(', ', $duplicates) . "\n");
             $failed = true;
+            $pluginduplicates = true;
         }
         $sets[$language] = array_fill_keys($keys, true);
     }
@@ -56,7 +61,7 @@ foreach ($plugins as $plugin) {
         fwrite(STDERR, "{$plugin['name']} missing Arabic strings: " . implode(', ', array_keys($missingarabic)) . "\n");
         $failed = true;
     }
-    if (!$missingenglish && !$missingarabic && empty($duplicates)) {
+    if (!$missingenglish && !$missingarabic && !$pluginduplicates) {
         echo "{$plugin['name']}: Arabic/English string keys match.\n";
     }
 }
