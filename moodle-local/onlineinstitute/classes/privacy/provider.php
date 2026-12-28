@@ -131,7 +131,11 @@ class provider implements
     }
 
     /**
-     * Delete relationship rows involving the requested user.
+     * Delete relationship data about the requested user.
+     *
+     * A guardian or learner is a party to the relationship, so those rows are
+     * deleted. A creator or verifier is only an audit actor; their identifiers
+     * are anonymised while the relationship itself is retained.
      *
      * @param approved_contextlist $contextlist
      */
@@ -140,18 +144,21 @@ class provider implements
 
         $userid = $contextlist->get_user()->id;
         foreach ($contextlist->get_contexts() as $context) {
-            if ($context->contextlevel === CONTEXT_SYSTEM) {
-                $DB->delete_records_select(
-                    'local_oi_guardian',
-                    'guardianid = :guardianid OR learnerid = :learnerid OR createdby = :createdby OR verifiedby = :verifiedby',
-                    [
-                        'guardianid' => $userid,
-                        'learnerid' => $userid,
-                        'createdby' => $userid,
-                        'verifiedby' => $userid,
-                    ]
-                );
+            if ($context->contextlevel !== CONTEXT_SYSTEM) {
+                continue;
             }
+
+            $DB->delete_records_select(
+                'local_oi_guardian',
+                'guardianid = :guardianid OR learnerid = :learnerid',
+                [
+                    'guardianid' => $userid,
+                    'learnerid' => $userid,
+                ]
+            );
+
+            $DB->set_field('local_oi_guardian', 'createdby', 0, ['createdby' => $userid]);
+            $DB->set_field('local_oi_guardian', 'verifiedby', 0, ['verifiedby' => $userid]);
         }
     }
 
@@ -177,7 +184,11 @@ class provider implements
     }
 
     /**
-     * Delete relationship data for approved users in the system context.
+     * Delete relationship data about approved users in the system context.
+     *
+     * Relationships involving an approved guardian or learner are deleted.
+     * Creator and verifier references on all remaining relationships are
+     * anonymised instead of deleting relationships belonging to other users.
      *
      * @param approved_userlist $userlist
      */
@@ -194,15 +205,48 @@ class provider implements
             return;
         }
 
-        [$guardianinsql, $guardianparams] = $DB->get_in_or_equal($userids, SQL_PARAMS_NAMED, 'guardianid');
-        [$learnerinsql, $learnerparams] = $DB->get_in_or_equal($userids, SQL_PARAMS_NAMED, 'learnerid');
-        [$creatorinsql, $creatorparams] = $DB->get_in_or_equal($userids, SQL_PARAMS_NAMED, 'creatorid');
-        [$verifierinsql, $verifierparams] = $DB->get_in_or_equal($userids, SQL_PARAMS_NAMED, 'verifierid');
+        [$guardianinsql, $guardianparams] = $DB->get_in_or_equal(
+            $userids,
+            SQL_PARAMS_NAMED,
+            'guardianid'
+        );
+        [$learnerinsql, $learnerparams] = $DB->get_in_or_equal(
+            $userids,
+            SQL_PARAMS_NAMED,
+            'learnerid'
+        );
 
         $DB->delete_records_select(
             'local_oi_guardian',
-            "guardianid {$guardianinsql} OR learnerid {$learnerinsql} OR createdby {$creatorinsql} OR verifiedby {$verifierinsql}",
-            $guardianparams + $learnerparams + $creatorparams + $verifierparams
+            "guardianid {$guardianinsql} OR learnerid {$learnerinsql}",
+            $guardianparams + $learnerparams
+        );
+
+        [$creatorinsql, $creatorparams] = $DB->get_in_or_equal(
+            $userids,
+            SQL_PARAMS_NAMED,
+            'creatorid'
+        );
+        $DB->set_field_select(
+            'local_oi_guardian',
+            'createdby',
+            0,
+            "createdby {$creatorinsql}",
+            $creatorparams
+        );
+
+        [$verifierinsql, $verifierparams] = $DB->get_in_or_equal(
+            $userids,
+            SQL_PARAMS_NAMED,
+            'verifierid'
+        );
+        $DB->set_field_select(
+            'local_oi_guardian',
+            'verifiedby',
+            0,
+            "verifiedby {$verifierinsql}",
+            $verifierparams
         );
     }
+
 }
