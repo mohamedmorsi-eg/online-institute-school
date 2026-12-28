@@ -24,12 +24,12 @@ These are user-reported state; repository automation has not independently inspe
 - Repeatable provision_grade_cohorts.php command defining one system cohort for each of the 14 grades. It creates missing cohorts only, stops on ambiguous conflicts, and does not add members or configure enrolment.
 - Preview-first CSV import of grade cohort memberships. It validates the full file before adding users to existing locally managed system cohorts and never removes memberships or configures course enrolment.
 - Preview-first cohort-to-course mapping CLI. It validates all rows and creates only missing Moodle cohort-enrolment instances through the enrolment plugin API when explicitly run with `--apply`.
-- Read-only cohort enrolment audit CLI reporting course/cohort/role mappings, instance status, cohort member counts, active course-enrolment counts, and missing or non-local references. It does not modify Moodle records.
+- Read-only cohort enrolment audit CLI reporting course/cohort/role mappings, instance status, cohort member counts, active course-enrolment counts, and missing or non-local references. It does not modify Moodle records.\n- Preview-first individual enrolment CLI for existing local learner/teacher accounts, using the Moodle manual enrolment plugin API and only the Online Institute learner/teacher roles. It requires an existing enabled manual enrolment instance and an explicit `--apply` flag.
 
 ## Not yet implemented or verified
 
 - The category audit, category reconciliation, role provisioning, grade cohort provisioning, cohort membership import, and cohort-to-course mapping commands have not been run against the live development database.
-- The new read-only cohort enrolment audit has repository syntax/CI coverage pending and still needs to be run against the development Moodle database.
+- The new read-only cohort enrolment audit has passed repository syntax/CI checks but still needs to be run against the development Moodle database.\n- The individual learner/teacher enrolment CLI has repository syntax/CI coverage pending and needs runtime testing with synthetic accounts in the development Moodle database.
 - Dedicated account creation and management workflows for learners and teachers; an initial capability-aware gateway links to Moodle core account tools, but it does not create custom account types or automate enrolment.
 - Guardian-to-learner relationship model, privacy-aware export/deletion, and scoped guardian portal. Guardian account navigation exists, but relationship management does not.
 - A reviewed role-capability matrix and end-to-end enrolment acceptance tests.
@@ -126,7 +126,7 @@ php local/onlineinstitute/cli/provision_cohort_course_enrolments.php --file=/abs
 php local/onlineinstitute/cli/provision_cohort_course_enrolments.php --file=/absolute/path/course-cohorts.csv --apply
 ```
 
-## Cohort enrolment audit (read-only)
+## Individual learner/teacher enrolment (preview-first)\n\nThe `enrol_users.php` CLI accepts a UTF-8 CSV with the exact header `course_shortname,username,role_shortname`. It permits only `oi_learner` and `oi_teacher`, rejects inactive, deleted, guest, no-login, non-local, and site-administrator accounts, and requires an existing enabled manual enrolment instance plus course enrolment permissions. The default is a read-only preview; `--apply` is required to add users through Moodle's manual enrolment plugin API. Existing enrolments on that instance are unchanged. It never creates accounts or enrolment instances, changes existing enrolments, or unenrols users.\n\nExample:\n\n```csv\ncourse_shortname,username,role_shortname\nKG1-AR,synthetic_learner_001,oi_learner\nKG1-AR,synthetic_teacher_001,oi_teacher\n```\n\nPreview and then apply only after reviewing the output:\n\n```bash\nphp local/onlineinstitute/cli/enrol_users.php --file=/absolute/path/enrolments.csv\nphp local/onlineinstitute/cli/enrol_users.php --file=/absolute/path/enrolments.csv --apply\n```\n\n## Cohort enrolment audit (read-only)
 
 After deploying the plugin update, run:
 
