@@ -76,3 +76,11 @@ The authenticated `learners.php` page provides a read-only, paginated directory 
 ## Teacher directory
 
 The authenticated `teachers.php` page lists users assigned the `oi_teacher` role directly in existing course contexts. Managers select a course and can search by username, first/last name, or email. Results are paginated and read-only; the page does not assign roles, enrol users, create accounts, or edit profiles. It excludes site administrators, guest, deleted, and no-login accounts. Runtime permission and privacy testing with synthetic accounts is required before use.
+
+## Course shell provisioning
+
+The `provision_courses.php` CLI accepts a CSV with the exact header `category_idnumber,course_shortname,course_fullname,course_idnumber,summary`. It validates the complete file and previews missing courses by default. Only pass `--apply` after reviewing the preview. New courses use the Topics format and the six standard Arabic course sections. Existing courses are never changed or deleted. Full instructions are in `docs/IMPLEMENTATION-STATUS.md`.
+
+## One-command read-only Moodle audits
+
+After deploying the custom plugin files, run `bash scripts/audit-moodle-foundation.sh` from the repository root. It runs the academic-category, course-catalogue, and cohort-to-course enrolment audits inside the Moodle container. The command is read-only and stops if an audit reports a problem.
