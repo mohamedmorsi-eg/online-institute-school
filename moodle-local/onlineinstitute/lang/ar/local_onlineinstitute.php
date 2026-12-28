@@ -189,3 +189,11 @@ $string['learnerportalprivacy'] = 'تعرض هذه البوابة المقررا
 $string['learnerportalnocourses'] = 'لا توجد مقررات ظاهرة مسجل بها حاليًا بدور طالب المعهد.';
 $string['learnerportalcompletion'] = 'حالة إتمام المقرر';
 $string['learnerportalopencourse'] = 'فتح المقرر';
+
+$string['teacherportal'] = 'بوابة المعلم';
+$string['teacherportalprivacy'] = 'تعرض هذه البوابة مقررات المعهد الظاهرة المسجل بها بدور معلم، والحصص القادمة التابعة لهذه المقررات فقط. لا تعرض سجلات الطلاب أو الدرجات أو التسليمات.';
+$string['teacherportalnocourses'] = 'لا توجد مقررات ظاهرة مسجل بها حاليًا بدور معلم المعهد.';
+$string['teacherportalcourses'] = 'مقرراتي في المعهد';
+$string['teacherportalopencourse'] = 'فتح المقرر';
+$string['teacherportalupcominglessons'] = 'حصصي القادمة';
+$string['teacherportalnolessons'] = 'لا توجد حصص قادمة مسجلة في مقرراتك.';
