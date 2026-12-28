@@ -311,3 +311,8 @@ Then enable BNX at Site administration > Plugins > BigBlueButton > Manage BigBlu
 The free hosted tier documented by Moodle currently has restrictive limits (30 minutes per session, one concurrent session, five users per session, seven-day recording retention, and no recording downloads). Confirm current provider terms and capacity before planning real classes. The project has not yet installed BNX, configured a live server, tested teacher/student joins, or validated recording permissions/retention.
 
 References: [Moodle 5.3 BigBlueButton documentation](https://docs.moodle.org/503/en/BigBlueButtonBN), [BNX Marketplace listing](https://marketplace.moodle.com/plugins/bbbext_bnx), [BNX 1.3.1 release](https://marketplace.moodle.com/plugins/bbbext_bnx/versions).
+
+
+## Teacher self-service portal
+
+The local plugin provides `/local/onlineinstitute/teacher_portal.php` for the signed-in teacher. Access is scoped to visible courses in institute categories (`OI-` category idnumber prefix) where the account has a direct course-context `oi_teacher` role assignment and an active enrolment. The page lists those courses and at most 50 upcoming visible lesson events belonging to those courses. It does not expose learner identities, grades, submissions, or other course data. Runtime verification of SQL portability, course role/enrolment combinations, calendar visibility, and navigation remains outstanding; use synthetic accounts only.
