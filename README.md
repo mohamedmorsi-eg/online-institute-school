@@ -159,3 +159,8 @@ php local/onlineinstitute/cli/audit_attendance_integration.php
 ```
 
 The audit checks that `mod/attendance` exists, its source metadata matches the reviewed version `2026111201`, the database plugin version matches the source version, and the Attendance activity module is enabled. It is intentionally separate from the general foundation audit because Attendance is an optional external integration. The command is read-only and does not install, upgrade, enable, or configure the activity. A non-zero exit indicates a missing or mismatched prerequisite that needs administrator review.
+
+
+## Academic report scope
+
+The aggregate academic report is restricted to courses in institute-managed categories whose idnumber begins with `OI-`. External or unrelated courses linked to a cohort are excluded. Validate this behaviour in staging with synthetic data before operational use.
