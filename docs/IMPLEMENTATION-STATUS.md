@@ -53,3 +53,8 @@ php local/onlineinstitute/cli/provision_academic_structure.php
 ```
 
 The script is designed to be repeatable and does not delete categories or modify courses. If a category name differs from the expected Arabic name, review the script's proposed structure before execution to avoid creating a parallel category.
+
+
+## Management permission foundation (0.3.0)
+
+The plugin now defines separate system-context capabilities for managing learners, teachers, and guardians, plus viewing academic reports. The Moodle Manager archetype is allowed these capabilities by default. This is permission groundwork only: it does not create custom roles, user accounts, guardian-to-learner links, enrolments, or management screens. Those workflows require implementation and verification against the running Moodle site before use.
