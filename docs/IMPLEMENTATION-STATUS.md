@@ -29,7 +29,7 @@ These are user-reported state; repository automation has not independently inspe
 ## Not yet implemented or verified
 
 - The category audit, category reconciliation, role provisioning, grade cohort provisioning, cohort membership import, and cohort-to-course mapping commands have not been run against the live development database.
-- The new read-only cohort enrolment audit has passed repository syntax/CI checks but still needs to be run against the development Moodle database.\n- The individual learner/teacher enrolment CLI has repository syntax/CI coverage pending and needs runtime testing with synthetic accounts in the development Moodle database.
+- The new read-only cohort enrolment audit has passed repository syntax/CI checks but still needs to be run against the development Moodle database.\n- The individual learner/teacher enrolment CLI has passed repository PHP syntax checks; it still needs runtime testing with synthetic accounts in the development Moodle database.
 - Dedicated account creation and management workflows for learners and teachers; an initial capability-aware gateway links to Moodle core account tools, but it does not create custom account types or automate enrolment.
 - Guardian-to-learner relationship model, privacy-aware export/deletion, and scoped guardian portal. Guardian account navigation exists, but relationship management does not.
 - A reviewed role-capability matrix and end-to-end enrolment acceptance tests.
