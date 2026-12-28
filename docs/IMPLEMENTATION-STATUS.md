@@ -326,3 +326,17 @@ The learner portal additionally lists up to 50 upcoming visible Moodle Calendar 
 ## Learner portal scope and calendar privacy hardening
 
 The learner portal and its navigation entry are now limited to visible courses whose direct course category idnumber begins with `OI-`, matching the institute-managed course scope used by the teacher portal. The upcoming lesson query excludes group-specific calendar events (`groupid` must be zero) until explicit group-membership-aware visibility is implemented; this prevents a learner from seeing a lesson intended for another group in the same course. This is a conservative visibility restriction and may omit legitimate group-only lessons. Plugin version is `0.5.17` (version code `2026122911`). These changes have repository CI coverage only when the updated workflow completes; Moodle runtime checks remain pending.
+
+
+## Attendance integration preflight audit (read-only)
+
+After installing the pinned Attendance source and running Moodle's upgrade, run:
+
+```bash
+php local/onlineinstitute/cli/audit_attendance_integration.php
+```
+
+The audit checks that `mod/attendance` exists, its source metadata matches the reviewed version `2026111201`, the database plugin version matches the source version, and the Attendance activity module is enabled. It is intentionally separate from the general foundation audit because Attendance is an optional external integration. The command is read-only and does not install, upgrade, enable, or configure the activity. A non-zero exit indicates a missing or mismatched prerequisite that needs administrator review.
+
+
+The local plugin version is now `0.5.18` (version code `2026122912`), adding the standalone read-only Attendance integration preflight CLI. Repository checks do not establish that Attendance is installed in the development Moodle instance; run the audit there after the explicit installation and Moodle upgrade steps.
