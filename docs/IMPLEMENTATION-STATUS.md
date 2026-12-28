@@ -32,6 +32,7 @@ These are user-reported state; repository automation has not independently inspe
 - Preview-first individual enrolment CLI for existing local learner/teacher accounts, using the Moodle manual enrolment plugin API and only the Online Institute learner/teacher roles. It requires an existing enabled manual enrolment instance and an explicit `--apply` flag.
 - Preview-first course-shell provisioning CLI. It resolves existing categories by stable idnumber, validates the complete CSV before writes, creates missing six-section Topics courses only with `--apply`, and leaves existing courses untouched.
 - Read-only academic progress report page. It aggregates active enrolments and completed-course counts for a selected institute grade cohort, only shows courses linked through cohort enrolment, and is gated by `local/onlineinstitute:viewacademicreports`. It does not expose learner names or individual records.
+- Learner self-service portal at `/local/onlineinstitute/learner_portal.php`. It lists only visible courses where the logged-in account has an active enrolment and the `oi_learner` course role, with course completion state and a course link. It does not expose grades or other learners' data.
 - Manager-only timetable management page using Moodle Calendar course events for institute-managed courses, with date/time validation, same-course lesson overlap prevention, and a read-only event integrity audit.
 - Initial guardian-to-learner relationship registry with a dedicated database table, manager-only add/list/delete page, local-account eligibility checks, duplicate prevention, and Moodle Privacy API metadata/export/deletion support for both linked users and the creating administrator.
 
@@ -40,11 +41,11 @@ These are user-reported state; repository automation has not independently inspe
 - The category audit, category reconciliation, role provisioning, grade cohort provisioning, cohort membership import, and cohort-to-course mapping commands have not been run against the live development database.
 - The new read-only cohort enrolment audit has passed repository syntax/CI checks but still needs to be run against the development Moodle database.
 - The individual learner/teacher enrolment CLI has passed repository PHP syntax checks; it still needs runtime testing with synthetic accounts in the development Moodle database.
-- Dedicated account creation and management workflows for learners and teachers; both directories are read-only, and account creation still uses Moodle core tools.
+- Dedicated account creation and management workflows for learners and teachers; the learner portal and directories are read-only, and account creation still uses Moodle core tools.
 - Full consent-evidence capture and legal-authority workflow remain unimplemented. A scoped guardian portal now exists for learners with administratively verified relationships; it shows cohort-linked courses and completion status only, not grades, messages, or submissions. Relationship runtime, privacy export/deletion, and permission tests remain pending.
 - A reviewed role-capability matrix and end-to-end enrolment acceptance tests.
 - Attendance runtime integration and setup, recurring weekly timetable automation, academic-year/term automation, and messaging. A pinned installer script is provided for the upstream Attendance activity plugin release supporting Moodle 5.3, but it has not been run or installed in the development Moodle instance. The timetable module currently creates one-off course calendar events; it does not yet generate recurring lesson series or capture attendance. The new academic report is an initial aggregate enrolment/completion summary, not a full assessment or gradebook report.
-- BigBlueButton server credentials/configuration, BN Experience installation/activation, recording retention/access controls, and end-to-end session testing.
+- BigBlueButton server credentials/configuration, BN Experience installation/activation (installer provided), recording retention/access controls, and end-to-end session testing.
 - Payment provider integration.
 - Final custom visual design and RTL/mobile accessibility QA.
 - Production hosting, backups, monitoring, load/security testing, and legal/privacy review.
