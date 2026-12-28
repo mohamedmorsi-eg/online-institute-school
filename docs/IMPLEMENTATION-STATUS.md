@@ -19,7 +19,7 @@ These are user-reported state; repository automation has not independently inspe
 - theme_onlineinstitute starter theme inheriting from Boost, with initial responsive styling. Final branding, RTL and accessibility review remain pending.
 - Deployment scripts to copy custom code into Moodle, run the Moodle upgrade CLI, and purge caches.
 - Read-only academic category audit and repeatable category reconciliation commands.
-- Authenticated management dashboard with aggregate counts for non-deleted accounts, courses, course categories, and cohorts, plus links to Moodle's native user, course, cohort, and role administration pages. The counts are read-only and do not expose individual user records.\n- Read-only, paginated learner directory for institute-managed grade cohorts, with grade selection and username/name/email search; requires dedicated institute and Moodle viewing capabilities and does not modify accounts or memberships.
+- Authenticated management dashboard with aggregate counts for non-deleted accounts, courses, course categories, and cohorts, plus links to Moodle's native user, course, cohort, and role administration pages. The counts are read-only and do not expose individual user records.\n- Read-only, paginated learner directory for institute-managed grade cohorts, with grade selection and username/name/email search; requires dedicated institute and Moodle viewing capabilities and does not modify accounts or memberships.\n- Read-only, paginated teacher directory based on direct course-context assignments of the `oi_teacher` role, with course selection and username/name/email search; it does not modify roles, enrolments, or accounts.
 - Repeatable provision_roles.php command defining course-level learner and teacher role templates using Moodle's student and editingteacher archetypes. It does not assign users, enrol anyone, or overwrite existing roles.
 - Repeatable provision_grade_cohorts.php command defining one system cohort for each of the 14 grades. It creates missing cohorts only, stops on ambiguous conflicts, and does not add members or configure enrolment.
 - Preview-first CSV import of grade cohort memberships. It validates the full file before adding users to existing locally managed system cohorts, excludes deleted/suspended/guest/no-login/site-administrator accounts, and never removes memberships or configures course enrolment.
@@ -30,7 +30,7 @@ These are user-reported state; repository automation has not independently inspe
 
 - The category audit, category reconciliation, role provisioning, grade cohort provisioning, cohort membership import, and cohort-to-course mapping commands have not been run against the live development database.
 - The new read-only cohort enrolment audit has passed repository syntax/CI checks but still needs to be run against the development Moodle database.\n- The individual learner/teacher enrolment CLI has passed repository PHP syntax checks; it still needs runtime testing with synthetic accounts in the development Moodle database.
-- Dedicated account creation and management workflows for learners and teachers; the learner directory is read-only, and account creation still uses Moodle core tools.
+- Dedicated account creation and management workflows for learners and teachers; both directories are read-only, and account creation still uses Moodle core tools.
 - Guardian-to-learner relationship model, privacy-aware export/deletion, and scoped guardian portal. Guardian account navigation exists, but relationship management does not.
 - A reviewed role-capability matrix and end-to-end enrolment acceptance tests.
 - Academic-year/term automation, timetable, attendance, reporting, and messaging.
@@ -139,3 +139,7 @@ The command reports each cohort enrolment instance with its course, cohort, role
 ## Learner directory (read-only)
 
 The `learners.php` page lists members of existing system-level cohorts whose idnumbers begin with `OI-COHORT-`. It requires `local/onlineinstitute:managelearners`, `moodle/cohort:view`, and `moodle/user:viewdetails`. Select a grade cohort to view its members; search supports username, first name, last name, and email. Results are paginated. Site-administrator, guest, deleted, and no-login accounts are excluded. The page is read-only and does not create accounts, edit profiles, change cohort membership, or enrol users. Runtime permission and privacy checks with synthetic accounts are still required.
+
+## Teacher directory (read-only)
+
+The `teachers.php` page lists users directly assigned the `oi_teacher` role in course contexts. It requires `local/onlineinstitute:manageteachers` and `moodle/user:viewdetails`. Select a course to view its assigned teachers; search supports username, first name, last name, and email. Results are paginated. Site-administrator, guest, deleted, and no-login accounts are excluded. It does not assign roles, enrol users, create accounts, or edit profiles. Runtime permission and privacy testing with synthetic accounts remains required.
