@@ -182,3 +182,10 @@ $string['scheduleeventnotmanaged'] = 'حدث التقويم المحدد ليس 
 $string['scheduleopencalendar'] = 'فتح تقويم Moodle';
 
 $string['scheduleoverlap'] = 'يوجد تعارض زمني مع حصة أخرى في المقرر نفسه. اختر موعدًا مختلفًا.';
+
+
+$string['learnerportal'] = 'بوابة الطالب';
+$string['learnerportalprivacy'] = 'تعرض هذه البوابة المقررات الظاهرة التي أنت مسجل بها بدور طالب المعهد، وحالة إتمام المقرر فقط. لا تعرض درجاتك أو بيانات الطلاب الآخرين.';
+$string['learnerportalnocourses'] = 'لا توجد مقررات ظاهرة مسجل بها حاليًا بدور طالب المعهد.';
+$string['learnerportalcompletion'] = 'حالة إتمام المقرر';
+$string['learnerportalopencourse'] = 'فتح المقرر';
