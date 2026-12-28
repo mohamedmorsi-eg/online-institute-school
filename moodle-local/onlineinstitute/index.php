@@ -70,6 +70,14 @@ $links = [
     ],
 ];
 
+if (has_capability('local/onlineinstitute:viewacademicreports', context_system::instance())) {
+    $links[] = [
+        'title' => get_string('academicreports', 'local_onlineinstitute'),
+        'description' => get_string('academicreportsintro', 'local_onlineinstitute'),
+        'url' => new moodle_url('/local/onlineinstitute/reports.php'),
+    ];
+}
+
 echo html_writer::start_tag('div', ['class' => 'row']);
 foreach ($links as $link) {
     echo html_writer::start_tag('div', ['class' => 'col-12 col-md-6 col-lg-4 mb-3']);
