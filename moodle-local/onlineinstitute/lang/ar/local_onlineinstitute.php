@@ -27,7 +27,11 @@ $string['manageguardians'] = 'إدارة أولياء الأمور';
 $string['viewacademicreports'] = 'عرض التقارير الدراسية';
 
 $string['dashboard'] = 'لوحة إدارة المعهد';
-$string['dashboardintro'] = 'من هنا يمكنك الوصول إلى أدوات إدارة Moodle الأساسية المستخدمة في تشغيل المعهد.';
+$string['dashboardintro'] = 'من هنا يمكنك متابعة ملخص المنصة والوصول إلى أدوات إدارة Moodle الأساسية.';
+$string['stat_users'] = 'حسابات غير محذوفة';
+$string['stat_courses'] = 'المقررات الدراسية';
+$string['stat_categories'] = 'التصنيفات الدراسية';
+$string['stat_cohorts'] = 'مجموعات المستخدمين';
 $string['useradministration'] = 'إدارة حسابات المستخدمين';
 $string['useradministration_desc'] = 'إنشاء حسابات الطلاب والمعلمين وأولياء الأمور وإدارة بيانات الدخول من أدوات Moodle الأساسية.';
 $string['courseadministration'] = 'إدارة المقررات الدراسية';
