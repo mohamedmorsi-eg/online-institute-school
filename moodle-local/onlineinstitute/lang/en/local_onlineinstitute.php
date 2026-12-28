@@ -25,3 +25,14 @@ $string['managelearners'] = 'Manage learners';
 $string['manageteachers'] = 'Manage teachers';
 $string['manageguardians'] = 'Manage guardians';
 $string['viewacademicreports'] = 'View academic reports';
+
+$string['dashboard'] = 'Institute management dashboard';
+$string['dashboardintro'] = 'Access the core Moodle administration tools used to operate the institute.';
+$string['useradministration'] = 'User account management';
+$string['useradministration_desc'] = 'Create and manage learner, teacher, and guardian accounts using Moodle core tools.';
+$string['courseadministration'] = 'Course management';
+$string['courseadministration_desc'] = 'Manage the courses and academic categories available on the platform.';
+$string['cohortadministration'] = 'Cohort management';
+$string['cohortadministration_desc'] = 'Manage Moodle user cohorts for future enrolment organisation.';
+$string['openmanagement'] = 'Open management';
+$string['dashboardnotice'] = 'This is an initial access dashboard for native Moodle tools. It does not automatically create accounts or link guardians to learners.';
