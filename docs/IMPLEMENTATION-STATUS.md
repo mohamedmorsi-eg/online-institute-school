@@ -340,3 +340,6 @@ The audit checks that `mod/attendance` exists, its source metadata matches the r
 
 
 The local plugin version is now `0.5.19` (version code `2026122913`). This release corrects the Arabic and English guardian-account descriptions so they reflect the relationship registry and review workflow that are already present. It also retains the standalone read-only Attendance integration preflight CLI. Repository checks do not establish that Attendance is installed in the development Moodle instance; run the audit there after the explicit installation and Moodle upgrade steps.
+
+
+The academic reports query now restricts results to courses whose direct category idnumber begins with `OI-`, matching the institute-managed course scope used by the learner and teacher portals. This prevents a cohort-enrolment mapping from pulling unrelated courses into the institute report. Repository CI validates syntax; Moodle SQL/runtime behaviour still requires staging verification. The local plugin version is `0.5.20` (version code `2026122914`).
