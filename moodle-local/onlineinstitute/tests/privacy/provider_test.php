@@ -16,7 +16,7 @@ namespace local_onlineinstitute\privacy;
  *
  * @covers \local_onlineinstitute\privacy\provider
  */
-final class provider_test extends \\advanced_testcase {
+final class provider_test extends \advanced_testcase {
 
     /**
      * Create a relationship row for privacy tests.
@@ -55,7 +55,7 @@ final class provider_test extends \\advanced_testcase {
      * @param stdClass $user
      * @return \core_privacy\local\request\approved_contextlist
      */
-    private function approved_system_contextlist(\\stdClass $user): \core_privacy\local\request\approved_contextlist {
+    private function approved_system_contextlist(\stdClass $user): \core_privacy\local\request\approved_contextlist {
         return new \core_privacy\local\request\approved_contextlist(
             $user,
             'local_onlineinstitute',
