@@ -75,3 +75,5 @@ $string['applyfilters'] = 'Apply';
 $string['learnerdirectoryempty'] = 'No learners match this grade and search.';
 $string['accountstatus_active'] = 'Active';
 $string['accountstatus_suspended'] = 'Suspended';
+
+$string['accountstatus'] = 'Status';
