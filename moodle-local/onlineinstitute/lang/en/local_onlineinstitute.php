@@ -27,7 +27,11 @@ $string['manageguardians'] = 'Manage guardians';
 $string['viewacademicreports'] = 'View academic reports';
 
 $string['dashboard'] = 'Institute management dashboard';
-$string['dashboardintro'] = 'Access the core Moodle administration tools used to operate the institute.';
+$string['dashboardintro'] = 'Review the platform overview and access the core Moodle administration tools.';
+$string['stat_users'] = 'Non-deleted accounts';
+$string['stat_courses'] = 'Courses';
+$string['stat_categories'] = 'Course categories';
+$string['stat_cohorts'] = 'User cohorts';
 $string['useradministration'] = 'User account management';
 $string['useradministration_desc'] = 'Create and manage learner, teacher, and guardian accounts using Moodle core tools.';
 $string['courseadministration'] = 'Course management';
