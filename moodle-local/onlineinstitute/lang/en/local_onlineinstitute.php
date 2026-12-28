@@ -20,3 +20,8 @@ $string['supportemail_desc'] = 'Leave blank until an official support email is a
 $string['supportphone'] = 'Support phone';
 $string['supportphone_desc'] = 'Optional contact number in international format.';
 $string['privacy:metadata'] = 'The Online Institute foundation plugin does not store personal data.';
+
+$string['managelearners'] = 'Manage learners';
+$string['manageteachers'] = 'Manage teachers';
+$string['manageguardians'] = 'Manage guardians';
+$string['viewacademicreports'] = 'View academic reports';
