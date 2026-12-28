@@ -77,3 +77,12 @@ $string['accountstatus_active'] = 'Active';
 $string['accountstatus_suspended'] = 'Suspended';
 
 $string['accountstatus'] = 'Status';
+
+$string['teacherdirectory'] = 'Teacher directory by course';
+$string['teacherdirectoryintro'] = 'Browse users assigned the Online Institute teacher role in courses. This page is read-only.';
+$string['teacherdirectorynorole'] = 'The Online Institute teacher role was not found. Run the role provisioning tool first.';
+$string['teacherdirectorynocourses'] = 'No courses currently have users assigned the institute teacher role.';
+$string['teacherdirectoryselectcourse'] = 'Select a course to view its assigned teachers.';
+$string['selectteachercourse'] = 'Select a course...';
+$string['teachercourse'] = 'Course';
+$string['teacherdirectoryempty'] = 'No teachers match this course and search.';
