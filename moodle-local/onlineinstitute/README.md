@@ -4,7 +4,7 @@ This Moodle local plugin provides the administration foundation and school-speci
 
 ## Current release
 
-Version `0.5.26` (version code `2026122920`), targeting Moodle 5.3.2.
+Version `0.5.27` (version code `2026122921`), targeting Moodle 5.3.2.
 
 ## Important verification note
 
@@ -31,3 +31,6 @@ Deploy through the repository's reviewed deployment script from the development 
 When a data subject is a guardian or learner in a relationship, deleting that user's data removes the relationship row. When the user is only the staff member who created or verified the relationship, the provider anonymises the corresponding `createdby` or `verifiedby` reference and preserves the relationship between the guardian and learner. Regression tests cover creator anonymisation, verifier anonymisation, and deletion for a guardian party.
 
 These tests are part of the Moodle PHPUnit suite and must be run against the target Moodle 5.3.2 test environment; repository CI currently checks PHP syntax but does not execute Moodle PHPUnit tests.
+
+
+The privacy regression suite also covers bulk approved-user deletion: relationships involving approved guardian/learner parties are removed, while rows belonging to other families remain and approved creator/verifier references are anonymised. Run the plugin PHPUnit tests in the Moodle 5.3.2 test environment; syntax CI alone does not execute them.
