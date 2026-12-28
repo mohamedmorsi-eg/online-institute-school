@@ -61,6 +61,13 @@ if (!$selectedcohortid) {
 }
 
 $cohort = $gradecohorts[$selectedcohortid];
+$adminids = array_keys(get_admins());
+list($admincondition, $adminparams) = $DB->get_in_or_equal(
+    $adminids,
+    SQL_PARAMS_NAMED,
+    'siteadmin',
+    false
+);
 $sql = "SELECT c.id,
                c.fullname,
                c.shortname,
@@ -95,9 +102,10 @@ $sql = "SELECT c.id,
             ON cc.course = c.id
            AND cc.userid = ue.userid
          WHERE c.id <> :siteid
+           AND u.id {$admincondition}
       GROUP BY c.id, c.fullname, c.shortname, c.completion
       ORDER BY c.fullname ASC";
-$params = [
+$params = array_merge([
     'enroltype' => 'cohort',
     'cohortid' => $selectedcohortid,
     'enrolenabled' => ENROL_INSTANCE_ENABLED,
@@ -109,7 +117,7 @@ $params = [
     'nowstart' => time(),
     'nowend' => time(),
     'siteid' => SITEID,
-];
+], $adminparams);
 $courses = $DB->get_records_sql($sql, $params);
 
 echo $OUTPUT->heading(get_string('academicreportsforgrade', 'local_onlineinstitute', format_string($cohort->name)), 3);
