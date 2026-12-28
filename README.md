@@ -98,3 +98,7 @@ Run `php local/onlineinstitute/cli/audit_guardian_relationships.php` for a read-
 ## Scoped guardian portal
 
 Guardians with at least one verified relationship see a Guardian Portal item in Moodle navigation. The page uses the logged-in guardian account and only shows active linked learners, their visible courses connected through Online Institute grade cohorts, and a basic course-completion state. It does not show grades, submissions, messages, or unrelated courses. Relationship verification is a manual administrative marker, not legal proof or a stored consent record. Complete the institute's consent/authority process and runtime security tests before using real family data.
+
+## Initial timetable management
+
+The manager-only `/local/onlineinstitute/schedule.php` page creates one-off lesson events in Moodle's native course calendar. It supports a title, optional plain-text notes, date, start time, and duration from 15 to 240 minutes. The page is limited to visible courses under institute categories with `OI-` category idnumbers. Course participants see calendar events according to Moodle's own course-calendar permissions. Managers can remove only the plugin's own lesson events. Recurring schedules, conflict detection, teacher/room allocation, and attendance are not implemented yet; runtime and timezone testing are pending.
