@@ -41,3 +41,14 @@ php scripts/check-language-parity.php
 ```
 
 The language parity check detects missing or duplicate Arabic/English string keys in both custom plugins. It checks key parity, not translation quality.
+
+
+## Provision grade cohorts
+
+Create one system-level Moodle cohort for each of the 14 institute grades:
+
+\`\`\`bash
+php local/onlineinstitute/cli/provision_grade_cohorts.php
+\`\`\`
+
+The command creates missing cohorts only. It leaves existing cohorts unchanged, stops on ambiguous name/idnumber conflicts, and does not add users or configure course enrolment. Review the resulting cohorts in Moodle before using them in enrolment workflows.
