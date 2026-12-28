@@ -156,3 +156,27 @@ $string['guardianportalcompletion'] = 'حالة إتمام المقرر';
 $string['guardianportalnottracked'] = 'تتبع الإكمال غير مفعّل';
 $string['guardianportalcompleted'] = 'مكتمل';
 $string['guardianportalinprogress'] = 'جارٍ';
+
+
+$string['manageschedule'] = 'إدارة الجداول الدراسية';
+$string['schedulemanagement'] = 'إدارة مواعيد الحصص';
+$string['scheduleprivacy'] = 'تُحفظ مواعيد الحصص كأحداث في تقويم Moodle داخل المقرر المحدد. يراها المشاركون الذين تسمح لهم صلاحيات Moodle برؤية تقويم المقرر.';
+$string['schedulenocourses'] = 'لا توجد مقررات ظاهرة داخل تصنيفات المعهد التي تحمل المعرّفات المعتمدة.';
+$string['scheduleaddlesson'] = 'إضافة حصة';
+$string['schedulelessonname'] = 'عنوان الحصة';
+$string['schedulelessondescription'] = 'وصف أو ملاحظات (اختياري)';
+$string['scheduledate'] = 'التاريخ';
+$string['scheduletime'] = 'وقت البداية';
+$string['scheduleduration'] = 'المدة بالدقائق';
+$string['schedulecreate'] = 'إضافة إلى الجدول';
+$string['schedulecreated'] = 'تمت إضافة الحصة إلى تقويم المقرر.';
+$string['schedulecreatefailed'] = 'تعذر إنشاء حدث الحصة في تقويم Moodle.';
+$string['scheduleinvalidcourse'] = 'المقرر المحدد غير صالح.';
+$string['scheduleinvaliddetails'] = 'راجع عنوان الحصة والتاريخ والوقت والمدة. المدة يجب أن تكون بين 15 و240 دقيقة.';
+$string['schedulepastdate'] = 'لا يمكن إضافة حصة بتاريخ أو وقت مضى.';
+$string['scheduleexistinglessons'] = 'الحصص القادمة المسجلة';
+$string['scheduleempty'] = 'لا توجد حصص قادمة مسجلة.';
+$string['scheduledeleted'] = 'تم حذف الحصة من تقويم Moodle.';
+$string['scheduledeletefailed'] = 'تعذر حذف الحصة.';
+$string['scheduleeventnotmanaged'] = 'حدث التقويم المحدد ليس حصة مُدارة بواسطة إضافة المعهد.';
+$string['scheduleopencalendar'] = 'فتح تقويم Moodle';
