@@ -10,6 +10,7 @@ Last updated: 2026-12-29
 - Main academic categories created manually: foundation (KG1/KG2), primary, preparatory, and secondary.
 - Grade subcategories created manually.
 - A first Arabic KG1 course exists with six sections: introduction/objectives, curriculum, lessons, videos/resources, assignments/practice, and tests/assessment.
+- On 2026-12-29, the user ran `scripts/apply-moodle-customizations.sh` successfully in Codespaces. The script copied the plugin/theme files, Moodle 5.3.2 reported no pending upgrade, and cache purge completed. The new theme remains installed but not selected. This is user-reported deployment evidence; plugin pages and CLI workflows have not yet been runtime-tested.
 
 These are user-reported state; repository automation has not independently inspected the live Moodle database.
 
