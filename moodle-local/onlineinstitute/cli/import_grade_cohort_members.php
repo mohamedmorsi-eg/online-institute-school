@@ -143,9 +143,10 @@ foreach ($rows as $row) {
         'deleted' => 0,
         'mnethostid' => $CFG->mnet_localhost_id,
     ]);
-    if (!$user || !empty($user->suspended) || $user->username === 'guest') {
+    if (!$user || !empty($user->suspended) || $user->username === 'guest' ||
+            $user->auth === 'nologin' || is_siteadmin($user)) {
         $errors[] = 'Line ' . $row['line'] . ': username ' . $row['username']
-            . ' does not identify an active local account.';
+            . ' is not an eligible active local learner account (guest, no-login, and site-admin accounts are excluded).';
         continue;
     }
 
