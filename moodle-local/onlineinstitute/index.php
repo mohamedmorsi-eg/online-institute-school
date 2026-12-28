@@ -2,14 +2,7 @@
 // This file is part of Moodle - http://moodle.org/.
 
 require('../../config.php');
-require_login();
-
-$systemcontext = context_system::instance();
-require_capability('local/onlineinstitute:manage', $systemcontext);
-
-$PAGE->set_url(new moodle_url('/local/onlineinstitute/index.php'));
-$PAGE->set_context($systemcontext);
-$PAGE->set_pagelayout('admin');
+admin_externalpage_setup('local_onlineinstitute_dashboard');
 $PAGE->set_title(get_string('dashboard', 'local_onlineinstitute'));
 $PAGE->set_heading(get_string('dashboard', 'local_onlineinstitute'));
 
