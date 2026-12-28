@@ -32,3 +32,5 @@ jobs:
           find moodle-local moodle-theme -type f -name '*.php' -print0 | xargs -0 -r -n1 php -l
       - name: Check shell syntax
         run: bash -n scripts/*.sh
+      - name: Check Arabic and English language parity
+        run: php scripts/check-language-parity.php
