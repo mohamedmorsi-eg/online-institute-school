@@ -34,3 +34,8 @@ These tests passed in the Moodle 5.3.2 development environment on 2026-12-29: 5 
 
 
 The privacy regression suite also covers bulk approved-user deletion: relationships involving approved guardian/learner parties are removed, while rows belonging to other families remain and approved creator/verifier references are anonymised. Run the plugin PHPUnit tests in the Moodle 5.3.2 test environment; syntax CI alone does not execute them.
+
+
+## Latest development verification (2026-12-29)
+
+The read-only Moodle foundation audits found all 14 expected grade categories and 14 expected grade cohorts, with no reported structural or relationship-integrity issues. Only KG1 Arabic currently has a course shell; the other 13 grade categories are empty. The KG1 cohort has no members or active enrolments, and no guardian relationship or timetable event records currently exist. Attendance source is not installed. Privacy PHPUnit tests passed (5 tests, 15 assertions); DocBlock metadata was subsequently migrated to PHPUnit attributes and needs a clean rerun.
