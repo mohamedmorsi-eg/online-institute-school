@@ -143,11 +143,12 @@ class provider implements
             if ($context->contextlevel === CONTEXT_SYSTEM) {
                 $DB->delete_records_select(
                     'local_oi_guardian',
-                    'guardianid = :guardianid OR learnerid = :learnerid OR createdby = :createdby',
+                    'guardianid = :guardianid OR learnerid = :learnerid OR createdby = :createdby OR verifiedby = :verifiedby',
                     [
                         'guardianid' => $userid,
                         'learnerid' => $userid,
                         'createdby' => $userid,
+                        'verifiedby' => $userid,
                     ]
                 );
             }
