@@ -20,3 +20,8 @@ $string['supportemail_desc'] = 'اتركه فارغًا إذا لم يتم اع�
 $string['supportphone'] = 'هاتف الدعم';
 $string['supportphone_desc'] = 'رقم التواصل بصيغة دولية، ويظل اختياريًا.';
 $string['privacy:metadata'] = 'لا تخزّن الإضافة الأساسية للمعهد بيانات شخصية.';
+
+$string['managelearners'] = 'إدارة الطلاب';
+$string['manageteachers'] = 'إدارة المعلمين';
+$string['manageguardians'] = 'إدارة أولياء الأمور';
+$string['viewacademicreports'] = 'عرض التقارير الدراسية';
