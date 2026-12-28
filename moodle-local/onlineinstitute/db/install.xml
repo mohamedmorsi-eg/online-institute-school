@@ -7,6 +7,9 @@
         <FIELD NAME="guardianid" TYPE="int" LENGTH="10" NOTNULL="true" DEFAULT="0"/>
         <FIELD NAME="learnerid" TYPE="int" LENGTH="10" NOTNULL="true" DEFAULT="0"/>
         <FIELD NAME="relationship" TYPE="char" LENGTH="20" NOTNULL="true" DEFAULT="guardian"/>
+        <FIELD NAME="verificationstatus" TYPE="char" LENGTH="12" NOTNULL="true" DEFAULT="pending"/>
+        <FIELD NAME="verifiedby" TYPE="int" LENGTH="10" NOTNULL="true" DEFAULT="0"/>
+        <FIELD NAME="timeverified" TYPE="int" LENGTH="10" NOTNULL="true" DEFAULT="0"/>
         <FIELD NAME="timecreated" TYPE="int" LENGTH="10" NOTNULL="true" DEFAULT="0"/>
         <FIELD NAME="timemodified" TYPE="int" LENGTH="10" NOTNULL="true" DEFAULT="0"/>
         <FIELD NAME="createdby" TYPE="int" LENGTH="10" NOTNULL="true" DEFAULT="0"/>
@@ -20,6 +23,7 @@
       <INDEXES>
         <INDEX NAME="guardian_learner_uix" UNIQUE="true" FIELDS="guardianid, learnerid"/>
         <INDEX NAME="learner_ix" UNIQUE="false" FIELDS="learnerid"/>
+        <INDEX NAME="status_ix" UNIQUE="false" FIELDS="verificationstatus"/>
       </INDEXES>
     </TABLE>
   </TABLES>
