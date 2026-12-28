@@ -68,6 +68,25 @@ list($admincondition, $adminparams) = $DB->get_in_or_equal(
     'siteadmin',
     false
 );
+$memberparams = [
+    'membercohortid' => $selectedcohortid,
+    'guestusername' => 'guest',
+    'nologinauth' => 'nologin',
+];
+$memberparams = array_merge($memberparams, $adminparams);
+$activelearners = $DB->count_records_sql(
+    "SELECT COUNT(DISTINCT cm.userid)
+       FROM {cohort_members} cm
+       JOIN {user} u ON u.id = cm.userid
+      WHERE cm.cohortid = :membercohortid
+        AND u.deleted = 0
+        AND u.suspended = 0
+        AND u.username <> :guestusername
+        AND u.auth <> :nologinauth
+        AND u.id {$admincondition}",
+    $memberparams
+);
+
 $sql = "SELECT c.id,
                c.fullname,
                c.shortname,
@@ -121,6 +140,10 @@ $params = array_merge([
 $courses = $DB->get_records_sql($sql, $params);
 
 echo $OUTPUT->heading(get_string('academicreportsforgrade', 'local_onlineinstitute', format_string($cohort->name)), 3);
+echo $OUTPUT->notification(
+    get_string('academicreportsactivelearners', 'local_onlineinstitute', format_int($activelearners)),
+    'info'
+);
 
 if (!$courses) {
     echo $OUTPUT->notification(get_string('academicreportsnocourses', 'local_onlineinstitute'), 'info');
