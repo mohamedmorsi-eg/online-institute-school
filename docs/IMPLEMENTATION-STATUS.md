@@ -22,7 +22,7 @@ These are user-reported state; the repository automation has not yet inspected t
 ## Added in the automation branch
 
 - local_onlineinstitute foundation plugin with Arabic/English strings, a management capability, a current academic-year setting, and a null privacy provider.
-- theme_onlineinstitute foundation theme inheriting from Boost.
+- theme_onlineinstitute foundation theme inheriting from Boost, with an initial responsive stylesheet for navigation, cards, forms, buttons, and course sections. This is starter styling, not final brand/RTL accessibility QA.
 - Deployment scripts to copy custom code into the existing Moodle source, run Moodle's upgrade CLI, and purge caches.
 
 ## Not yet implemented or verified
