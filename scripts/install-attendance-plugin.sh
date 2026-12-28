@@ -41,8 +41,8 @@ fi
 
 VERSION_FILE="$TEMP_ROOT/repo/version.php"
 if [[ ! -f "$VERSION_FILE" ]] ||
-   ! grep -Eq "\$plugin->component[[:space:]]*=[[:space:]]*'mod_attendance'" "$VERSION_FILE" ||
-   ! grep -Eq "\$plugin->version[[:space:]]*=[[:space:]]*$ATTENDANCE_VERSION" "$VERSION_FILE"; then
+   ! grep -Eq "\\\$plugin->component[[:space:]]*=[[:space:]]*'mod_attendance'" "$VERSION_FILE" ||
+   ! grep -Eq "\\\$plugin->version[[:space:]]*=[[:space:]]*$ATTENDANCE_VERSION" "$VERSION_FILE"; then
   echo "ERROR: The checked out source does not match the expected Attendance plugin metadata." >&2
   exit 1
 fi
