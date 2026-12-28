@@ -3,6 +3,9 @@
 
 namespace local_onlineinstitute\privacy;
 
+use PHPUnit\Framework\Attributes\CoversClass;
+use PHPUnit\Framework\Attributes\Group;
+
 /**
  * Privacy provider tests for Online Institute guardian relationships.
  *
@@ -13,11 +16,9 @@ namespace local_onlineinstitute\privacy;
 
 /**
  * Tests for the Online Institute privacy provider.
- *
- * @group local_onlineinstitute
- *
- * @covers \local_onlineinstitute\privacy\provider
  */
+#[Group('local_onlineinstitute')]
+#[CoversClass(provider::class)]
 final class provider_test extends \advanced_testcase {
 
     /**
