@@ -123,7 +123,10 @@ if (!$rows && !$errors) {
 
 $validated = [];
 foreach ($rows as $row) {
-    $course = $DB->get_record_sql('SELECT * FROM {course} WHERE shortname = :shortname AND id <> :siteid', [\n        'shortname' => $row['course'],\n        'siteid' => SITEID,\n    ]);
+    $course = $DB->get_record_sql('SELECT * FROM {course} WHERE shortname = :shortname AND id <> :siteid', [
+        'shortname' => $row['course'],
+        'siteid' => SITEID,
+    ]);
     if (!$course) {
         $errors[] = 'Line ' . $row['line'] . ': unknown course shortname ' . $row['course'] . '.';
         continue;
