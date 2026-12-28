@@ -79,6 +79,21 @@ $string['accountstatus_suspended'] = 'موقوف';
 
 $string['accountstatus'] = 'الحالة';
 
+$string['academicreports'] = 'التقارير الدراسية';
+$string['academicreportsintro'] = 'تقارير مجمّعة لمتابعة التسجيلات وإتمام المقررات حسب الصف، دون عرض بيانات الطلاب الشخصية.';
+$string['academicreportsprivacy'] = 'تعرض هذه الصفحة أعدادًا مجمّعة فقط. لا تستخدمها لتحديد حالة طالب بعينه، وقد لا تظهر نسب الإتمام إذا لم يكن تتبع إكمال المقرر مفعّلًا.';
+$string['academicreportsnocohorts'] = 'لا توجد مجموعات صفوف تابعة للمعهد لعرض تقاريرها.';
+$string['academicreportsselectcohort'] = 'اختر صفًا لعرض المقررات المرتبطة به وملخص التسجيل والإتمام.';
+$string['academicreportsforgrade'] = 'ملخص الصف: {$a}';
+$string['academicreportsenrolled'] = 'المسجلون النشطون';
+$string['academicreportscompleted'] = 'أتموا المقرر';
+$string['academicreportscompletionrate'] = 'نسبة الإتمام';
+$string['academicreportstracking'] = 'تتبع الإكمال';
+$string['academicreportstrackingenabled'] = 'مفعّل';
+$string['academicreportstrackingdisabled'] = 'غير مفعّل';
+$string['academicreportsnocourses'] = 'لا توجد مقررات مرتبطة بهذه المجموعة من خلال التسجيل بالمجموعات.';
+$string['invalidcohort'] = 'الصف المحدد غير صالح أو لا يتبع مجموعات المعهد.';
+
 $string['teacherdirectory'] = 'دليل المعلمين حسب المقرر';
 $string['teacherdirectoryintro'] = 'استعرض المستخدمين المسند إليهم دور معلم المعهد داخل المقررات. الصفحة للعرض فقط.';
 $string['teacherdirectorynorole'] = 'دور معلم المعهد غير موجود. شغّل أداة تجهيز الأدوار أولًا.';
