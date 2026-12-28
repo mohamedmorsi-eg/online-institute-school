@@ -82,6 +82,7 @@ if ($header !== ['category_idnumber', 'course_shortname', 'course_fullname', 'co
 
 $rows = [];
 $seen = [];
+$seenidnumbers = [];
 $errors = [];
 $line = 1;
 while (($columns = fgetcsv($handle)) !== false) {
@@ -119,6 +120,14 @@ while (($columns = fgetcsv($handle)) !== false) {
         continue;
     }
     $seen[$key] = true;
+    if ($idnumber !== '') {
+        $idnumberkey = core_text::strtolower($idnumber);
+        if (isset($seenidnumbers[$idnumberkey])) {
+            $errors[] = 'Line ' . $line . ': duplicate course idnumber in the CSV.';
+            continue;
+        }
+        $seenidnumbers[$idnumberkey] = true;
+    }
 
     $rows[] = [
         'line' => $line,
@@ -159,7 +168,9 @@ foreach ($rows as $row) {
         continue;
     }
 
-    $existing = $DB->get_record('course', ['shortname' => $row['shortname']]);
+    $existing = $DB->get_record_select('course', 'LOWER(shortname) = :shortname', [
+        'shortname' => core_text::strtolower($row['shortname']),
+    ]);
     if ($existing) {
         if ((int)$existing->category === (int)$category->id &&
                 $existing->fullname === $row['fullname'] &&
@@ -174,7 +185,9 @@ foreach ($rows as $row) {
         continue;
     }
 
-    if ($row['idnumber'] !== '' && $DB->record_exists('course', ['idnumber' => $row['idnumber']])) {
+    if ($row['idnumber'] !== '' && $DB->record_exists_select('course', 'LOWER(idnumber) = :idnumber', [
+        'idnumber' => core_text::strtolower($row['idnumber']),
+    ])) {
         $errors[] = 'Line ' . $row['line'] . ': course idnumber ' . $row['idnumber']
             . ' is already in use.';
         continue;
