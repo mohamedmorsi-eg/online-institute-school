@@ -116,3 +116,19 @@ bash scripts/install-attendance-plugin.sh
 The script refuses to overwrite an existing attendance plugin directory and verifies the pinned commit and plugin metadata. It does not run the Moodle upgrade. After it succeeds, run the Moodle CLI upgrade and cache purge using the commands in `docs/IMPLEMENTATION-STATUS.md`. The activity has not yet been installed or runtime-tested in the development instance. Review attendance statuses, teacher permissions, student self-marking, privacy, and retention before real use.
 
 Upstream: https://marketplace.moodle.com/plugins/mod_attendance
+
+## BigBlueButton live classes
+
+Moodle 5.3 includes the base BigBlueButton activity in core on new installs. It requires a separately hosted BigBlueButton service and administrator-configured server URL/shared secret; Moodle/Codespaces does not itself provide a BBB server. The optional BN Experience extension 1.3.1 is stable for Moodle 5.3 and is pinned to commit `1c35d28a66476e228d51811d345027e9e251f1f7`.
+
+Install the extension source with:
+
+```bash
+bash scripts/install-bbb-experience.sh
+```
+
+The script will not overwrite an existing extension and validates the pinned source metadata. Then run Moodle CLI upgrade and cache purge inside the Moodle container and enable BNX under Site administration > Plugins > BigBlueButton > Manage BigBlueButton extension plugins. Configure the server URL and shared secret separately in Moodle; never commit the shared secret.
+
+The extension is not yet installed or runtime-tested in the development Moodle instance, and no live BBB server credentials have been configured. See `docs/IMPLEMENTATION-STATUS.md` for provider limits and acceptance checks.
+
+Official references: https://docs.moodle.org/503/en/BigBlueButtonBN and https://marketplace.moodle.com/plugins/bbbext_bnx
