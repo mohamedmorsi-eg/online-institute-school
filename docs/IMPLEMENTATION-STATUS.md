@@ -197,3 +197,13 @@ php local/onlineinstitute/cli/audit_course_catalog.php
 ```
 
 The command checks for the 14 expected grade-category idnumbers and lists each category's existing courses, including shortname, fullname, idnumber, format, and visibility. It flags missing or duplicate grade categories and empty grade categories for review. It is strictly read-only: it does not create courses, change course settings, enrol users, or modify content.
+
+## One-command read-only foundation audit
+
+After deploying the latest plugin and theme files, run from the repository root:
+
+```bash
+bash scripts/audit-moodle-foundation.sh
+```
+
+The wrapper runs the academic-category, course-catalogue, and cohort-to-course enrolment audits inside the Moodle container. All three are read-only. A non-zero result stops the wrapper and identifies the audit that needs attention. It does not provision missing records or modify the database.
