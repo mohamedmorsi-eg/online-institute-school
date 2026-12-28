@@ -32,11 +32,16 @@ fi
 
 PLUGIN_DEST="$MOODLE_WEBROOT/local/onlineinstitute"
 THEME_DEST="$MOODLE_WEBROOT/theme/onlineinstitute"
+# Keep the repository-root CLI mirror in sync for read-only maintenance audits.
+# Moodle itself discovers the plugin only from CFG->dirroot (the public web root).
+PLUGIN_CLI_DEST="$MOODLE_DIR/local/onlineinstitute"
 
 echo "Moodle repository root: $MOODLE_DIR"
 echo "Moodle web root:        $MOODLE_WEBROOT"
 install -d "$PLUGIN_DEST" "$THEME_DEST"
 cp -a "$ROOT/moodle-local/onlineinstitute/." "$PLUGIN_DEST/"
+install -d "$PLUGIN_CLI_DEST"
+cp -a "$ROOT/moodle-local/onlineinstitute/." "$PLUGIN_CLI_DEST/"
 cp -a "$ROOT/moodle-theme/onlineinstitute/." "$THEME_DEST/"
 
 if [[ ! -f "$PLUGIN_DEST/version.php" ]]; then
