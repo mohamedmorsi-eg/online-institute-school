@@ -256,7 +256,7 @@ The page can delete only events belonging to this plugin's lesson event type and
 
 ## Timetable event integrity audit (read-only)
 
-After deploying plugin version 0.5.11 or later, run:
+After deploying plugin version 0.5.12 or later, run:
 
 ```bash
 php local/onlineinstitute/cli/audit_timetable_events.php
