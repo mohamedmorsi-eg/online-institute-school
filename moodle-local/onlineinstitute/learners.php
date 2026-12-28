@@ -133,8 +133,8 @@ if (!$users) {
         $profileurl = new moodle_url('/user/profile.php', ['id' => $user->id]);
         $fullname = fullname($user);
         $status = empty($user->suspended)
-            ? get_string('active')
-            : get_string('suspended', 'moodle');
+            ? get_string('accountstatus_active', 'local_onlineinstitute')
+            : get_string('accountstatus_suspended', 'local_onlineinstitute');
         $table->data[] = [
             html_writer::link($profileurl, s($fullname)),
             s($user->username),
