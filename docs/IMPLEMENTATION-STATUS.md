@@ -316,3 +316,8 @@ References: [Moodle 5.3 BigBlueButton documentation](https://docs.moodle.org/503
 ## Teacher self-service portal
 
 The local plugin provides `/local/onlineinstitute/teacher_portal.php` for the signed-in teacher. Access is scoped to visible courses in institute categories (`OI-` category idnumber prefix) where the account has a direct course-context `oi_teacher` role assignment and an active enrolment. The page lists those courses and at most 50 upcoming visible lesson events belonging to those courses. It does not expose learner identities, grades, submissions, or other course data. Runtime verification of SQL portability, course role/enrolment combinations, calendar visibility, and navigation remains outstanding; use synthetic accounts only.
+
+
+## Learner upcoming lesson list
+
+The learner portal additionally lists up to 50 upcoming visible Moodle Calendar events tagged with the institute component and lesson event type, limited to course IDs already returned by the learner's active `oi_learner` enrolment query. It does not expose other participants. Runtime verification of calendar visibility, event timezones, and SQL portability remains pending.
