@@ -42,7 +42,7 @@ These are user-reported state; repository automation has not independently inspe
 - Dedicated account creation and management workflows for learners and teachers; both directories are read-only, and account creation still uses Moodle core tools.
 - Full consent-evidence capture and legal-authority workflow remain unimplemented. A scoped guardian portal now exists for learners with administratively verified relationships; it shows cohort-linked courses and completion status only, not grades, messages, or submissions. Relationship runtime, privacy export/deletion, and permission tests remain pending.
 - A reviewed role-capability matrix and end-to-end enrolment acceptance tests.
-- Academic-year/term automation, timetable, attendance, and messaging. The new academic report is an initial aggregate enrolment/completion summary, not a full assessment or gradebook report.
+- Attendance tracking, recurring weekly timetable automation, academic-year/term automation, and messaging. The timetable module currently creates one-off course calendar events; it does not yet generate recurring lesson series or capture attendance. The new academic report is an initial aggregate enrolment/completion summary, not a full assessment or gradebook report.
 - BigBlueButton integration, recording retention/access controls, and end-to-end session testing.
 - Payment provider integration.
 - Final custom visual design and RTL/mobile accessibility QA.
@@ -247,3 +247,9 @@ The report checks all stored relationships for missing account references, self-
 Users with at least one administratively verified guardian relationship receive a Guardian Portal item in Moodle global navigation. The portal derives the guardian account from the authenticated Moodle session; it accepts no learner ID or username parameter. It lists only active, non-deleted learners linked to the current guardian through a relationship whose status is `verified`.
 
 For each linked learner, it shows visible, active courses connected through institute grade-cohort enrolment and a basic completion state (completed, in progress, or tracking disabled). It does not expose grades, submissions, messages, private profile fields, or courses outside the institute cohort mapping. The portal does not store additional learner data. Consent evidence capture, legal-authority document handling, parent/learner dispute workflow, and runtime authorization testing remain outstanding. Do not enable this for real families until those governance and tests are complete.
+
+## Initial timetable management (Moodle Calendar)
+
+The manager-only page `/local/onlineinstitute/schedule.php` is gated by `local/onlineinstitute:manageschedule`. It lists visible courses under institute-managed categories whose category idnumbers begin with `OI-`, and allows a manager to add a one-off lesson event with title, optional plain-text description, date, start time, and duration (15–240 minutes). Events are created through Moodle's Calendar API as course-level standard events using component `local_onlineinstitute`; enrolled course participants see them through Moodle's normal calendar visibility rules.
+
+The page can delete only events belonging to this plugin's lesson event type and a currently eligible institute course. It does not alter course enrolments or create a separate schedule database table. Recurring weekly schedules, teacher availability/conflict detection, room/online-meeting assignment, rescheduling workflows, and attendance capture are not included. Runtime tests against Moodle 5.3.2, timezone verification, and role visibility checks remain pending. Do not treat this as a complete timetable/attendance system yet.
