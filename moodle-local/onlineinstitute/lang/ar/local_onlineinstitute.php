@@ -25,3 +25,14 @@ $string['managelearners'] = 'إدارة الطلاب';
 $string['manageteachers'] = 'إدارة المعلمين';
 $string['manageguardians'] = 'إدارة أولياء الأمور';
 $string['viewacademicreports'] = 'عرض التقارير الدراسية';
+
+$string['dashboard'] = 'لوحة إدارة المعهد';
+$string['dashboardintro'] = 'من هنا يمكنك الوصول إلى أدوات إدارة Moodle الأساسية المستخدمة في تشغيل المعهد.';
+$string['useradministration'] = 'إدارة حسابات المستخدمين';
+$string['useradministration_desc'] = 'إنشاء حسابات الطلاب والمعلمين وأولياء الأمور وإدارة بيانات الدخول من أدوات Moodle الأساسية.';
+$string['courseadministration'] = 'إدارة المقررات الدراسية';
+$string['courseadministration_desc'] = 'إدارة المقررات والتصنيفات الدراسية الموجودة على المنصة.';
+$string['cohortadministration'] = 'إدارة المجموعات';
+$string['cohortadministration_desc'] = 'إدارة مجموعات المستخدمين في Moodle لاستخدامها لاحقًا في تنظيم التسجيلات.';
+$string['openmanagement'] = 'فتح الإدارة';
+$string['dashboardnotice'] = 'هذه لوحة وصول أولية إلى أدوات Moodle الأصلية. لم يتم إنشاء حسابات أو ربط أولياء الأمور بالطلاب تلقائيًا.';
