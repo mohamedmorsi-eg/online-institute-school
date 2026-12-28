@@ -13,7 +13,8 @@ $THEME->editor_sheets = [];
 $THEME->scss = static function($theme) {
     return theme_boost_get_main_scss_content($theme);
 };
-$THEME->layouts = theme_boost_get_default_layouts();
+// Layouts are inherited from Boost; Moodle 5.3 does not expose a
+// theme_boost_get_default_layouts() helper.
 $THEME->rendererfactory = 'theme_overridden_renderer_factory';
 $THEME->requiredblocks = '';
 $THEME->haseditswitch = true;
