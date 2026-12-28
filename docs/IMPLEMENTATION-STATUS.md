@@ -1,19 +1,32 @@
 # Implementation status
 
-The Online Institute Moodle local plugin and theme are under active development. Repository code and automated checks do not by themselves establish that a feature is deployed, configured, or operational in Moodle.
+The Online Institute Moodle local plugin and theme are under active development. Repository code and automated checks do not by themselves establish that every feature is deployed, configured, or operational in Moodle.
 
 ## Current verification boundary
 
-- The latest repository workflow at commit `17f610ea053aa0128f261cb9e232b2eed9232bc4` completed successfully for the configured automated checks.
-- A follow-up guardian-portal scope fix is committed after that run; its own CI result is pending.
+- The development branch head is `fc2e31e06382ee0f0694fedaa776fa69e7de590d`.
+- GitHub Actions run [52400194799](https://github.com/mohamedmorsi-eg/online-institute-school/actions/runs/52400194799) completed successfully for that exact commit. Its `lint` job passed PHP syntax, tooling syntax, XMLDB XML, shell syntax, and Arabic/English language-key parity checks.
 - The current development plugin release is `0.5.24` (version code `2026122918`).
-- Moodle runtime testing, synthetic-account permission tests, privacy lifecycle tests, and production deployment remain outstanding.
+- Moodle runtime testing beyond the specific provisioning/audit results below, synthetic-account permission tests, privacy lifecycle tests, and production deployment remain outstanding.
 - The theme has not been selected as the site theme; it requires visual review first.
 - Attendance and BigBlueButton integrations still require installation/configuration and end-to-end testing.
 
+## Development Moodle state verified on 2026-12-29
+
+The following state was confirmed from commands run against the development Moodle instance:
+
+- Academic structure: 18 categories audited with zero reported issues.
+- Grade cohorts: all 14 expected Online Institute cohorts exist; the cohort audit reported zero missing cohorts and zero issues.
+- Role templates: `oi_learner` and `oi_teacher` were provisioned. No users were assigned to either role by the provisioning command. Their inherited archetypes are `student` and `editingteacher`; the teacher archetype is broad and still requires a reviewed capability matrix and least-privilege runtime tests.
+- Course catalogue: one course shell exists in the KG1 category: `KG1-AR` (Arabic, KG1). The remaining grade categories do not yet have approved course catalogues.
+- Cohort enrolment: one enabled Moodle cohort-enrolment instance (instance ID `4`) connects `OI-COHORT-KG1` to `KG1-AR` using role `oi_learner`. The read-only audit reported zero cohort members and zero active course enrolments for this instance.
+- Guardian relationships and timetable events: the audits reported zero records and zero integrity issues at the time of the audit.
+
+These are development-instance observations, not production acceptance evidence. The cohort enrolment instance is ready to synchronize future members; no learner accounts or cohort memberships were created by this mapping operation.
+
 ## Guardian portal course-scope hardening (0.5.24)
 
-The guardian portal now requires both an institute-managed grade cohort idnumber (`OI-COHORT-`) and an institute-managed course category idnumber (`OI-`) before showing a learner's active course and completion state. This closes a scope gap where an institute cohort enrolment could otherwise expose a course outside the institute's category scope. The change is read-only and does not modify enrolments or course records. Repository read-back confirms the category join and prefix filter are present. Run Moodle runtime tests with synthetic guardian, learner, cohort, and both in-scope/out-of-scope courses before using real family data.
+The guardian portal requires both an institute-managed grade cohort idnumber (`OI-COHORT-`) and an institute-managed course category idnumber (`OI-`) before showing a learner's active course and completion state. This closes a scope gap where an institute cohort enrolment could otherwise expose a course outside the institute's category scope. The change is read-only and does not modify enrolments or course records. Run Moodle runtime tests with synthetic guardian, learner, cohort, and both in-scope/out-of-scope courses before using real family data.
 
 ## Academic report cohort-size context (0.5.23)
 
