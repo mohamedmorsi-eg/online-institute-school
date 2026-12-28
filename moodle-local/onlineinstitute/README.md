@@ -99,3 +99,8 @@ Report totals include active course enrolments for Moodle accounts that are not 
 
 
 The academic report also excludes site-administrator accounts using Moodle's `get_admins()` list. These accounts are not included in either the active learner-enrolment denominator or completion totals. This is a reporting-only filter and does not change cohort membership or enrolments.
+
+
+## Cohort-size context in academic reports
+
+The academic report displays a separate count of eligible active learner accounts in the selected grade cohort, regardless of whether those accounts are enrolled in a course. The count excludes deleted, suspended, guest, `nologin`, and site-administrator accounts. Course enrolment totals remain separate. This is aggregate-only and read-only; validate with synthetic staging records.
