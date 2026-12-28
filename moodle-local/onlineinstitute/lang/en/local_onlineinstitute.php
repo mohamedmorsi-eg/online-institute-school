@@ -156,3 +156,27 @@ $string['guardianportalcompletion'] = 'Course completion status';
 $string['guardianportalnottracked'] = 'Completion tracking is disabled';
 $string['guardianportalcompleted'] = 'Completed';
 $string['guardianportalinprogress'] = 'In progress';
+
+
+$string['manageschedule'] = 'Manage academic schedules';
+$string['schedulemanagement'] = 'Lesson schedule management';
+$string['scheduleprivacy'] = 'Lessons are stored as Moodle Calendar events in the selected course. They are visible to participants according to Moodle course-calendar access rules.';
+$string['schedulenocourses'] = 'No visible courses were found in institute categories with the expected identifiers.';
+$string['scheduleaddlesson'] = 'Add a lesson';
+$string['schedulelessonname'] = 'Lesson title';
+$string['schedulelessondescription'] = 'Description or notes (optional)';
+$string['scheduledate'] = 'Date';
+$string['scheduletime'] = 'Start time';
+$string['scheduleduration'] = 'Duration in minutes';
+$string['schedulecreate'] = 'Add to schedule';
+$string['schedulecreated'] = 'The lesson was added to the course calendar.';
+$string['schedulecreatefailed'] = 'The lesson event could not be created in the Moodle calendar.';
+$string['scheduleinvalidcourse'] = 'The selected course is invalid.';
+$string['scheduleinvaliddetails'] = 'Check the lesson title, date, time, and duration. Duration must be between 15 and 240 minutes.';
+$string['schedulepastdate'] = 'A lesson cannot be scheduled in the past.';
+$string['scheduleexistinglessons'] = 'Upcoming scheduled lessons';
+$string['scheduleempty'] = 'There are no upcoming lessons recorded.';
+$string['scheduledeleted'] = 'The lesson was deleted from the Moodle calendar.';
+$string['scheduledeletefailed'] = 'The lesson could not be deleted.';
+$string['scheduleeventnotmanaged'] = 'The selected calendar event is not a lesson managed by the institute plugin.';
+$string['scheduleopencalendar'] = 'Open Moodle Calendar';
