@@ -58,9 +58,11 @@ cli_writeln('================================================');
 
 $issues = 0;
 $found = 0;
+$missing = 0;
 foreach ($expected as $cohort) {
     $matches = $byidnumber[$cohort['idnumber']] ?? [];
     if (count($matches) === 0) {
+        $missing++;
         $nameconflicts = $byname[$cohort['name']] ?? [];
         if ($nameconflicts) {
             $issues++;
@@ -94,7 +96,6 @@ foreach ($expected as $cohort) {
     cli_writeln('[OK] ' . $cohort['idnumber'] . ' | ' . $cohort['name']);
 }
 
-$missing = count($expected) - $found - $issues;
 cli_writeln('');
 cli_writeln('Expected grade cohorts: ' . count($expected));
 cli_writeln('Valid cohorts found: ' . $found);
