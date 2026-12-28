@@ -11,10 +11,50 @@ if ($hassiteconfig || has_capability('local/onlineinstitute:manage', context_sys
 
     $ADMIN->add('localplugins', $settings);
 
+    $settings->add(new admin_setting_heading(
+        'local_onlineinstitute/academicheading',
+        get_string('academicsettings', 'local_onlineinstitute'),
+        get_string('academicsettings_desc', 'local_onlineinstitute')
+    ));
+
     $settings->add(new admin_setting_configtext(
         'local_onlineinstitute/academicyear',
         get_string('academicyear', 'local_onlineinstitute'),
         get_string('academicyear_desc', 'local_onlineinstitute'),
+        '',
+        PARAM_TEXT
+    ));
+
+    $settings->add(new admin_setting_configselect(
+        'local_onlineinstitute/currentterm',
+        get_string('currentterm', 'local_onlineinstitute'),
+        get_string('currentterm_desc', 'local_onlineinstitute'),
+        'first',
+        [
+            'first' => get_string('term_first', 'local_onlineinstitute'),
+            'second' => get_string('term_second', 'local_onlineinstitute'),
+            'summer' => get_string('term_summer', 'local_onlineinstitute'),
+        ]
+    ));
+
+    $settings->add(new admin_setting_heading(
+        'local_onlineinstitute/contactheading',
+        get_string('contactsettings', 'local_onlineinstitute'),
+        get_string('contactsettings_desc', 'local_onlineinstitute')
+    ));
+
+    $settings->add(new admin_setting_configtext(
+        'local_onlineinstitute/supportemail',
+        get_string('supportemail', 'local_onlineinstitute'),
+        get_string('supportemail_desc', 'local_onlineinstitute'),
+        '',
+        PARAM_EMAIL
+    ));
+
+    $settings->add(new admin_setting_configtext(
+        'local_onlineinstitute/supportphone',
+        get_string('supportphone', 'local_onlineinstitute'),
+        get_string('supportphone_desc', 'local_onlineinstitute'),
         '',
         PARAM_TEXT
     ));
