@@ -205,3 +205,5 @@ $string['learnerportallessonname'] = 'الحصة';
 $string['learnerportallessondate'] = 'التاريخ';
 $string['learnerportallessontime'] = 'وقت البداية';
 $string['learnerportallessonduration'] = 'المدة';
+
+$string['academicreportsactivelearners'] = 'عدد حسابات الطلاب النشطة والمؤهلة في مجموعة هذا الصف (بصرف النظر عن التسجيل في المقررات): {$a}';
