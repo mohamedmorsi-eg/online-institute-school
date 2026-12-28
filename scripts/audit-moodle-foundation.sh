@@ -32,6 +32,9 @@ docker compose --env-file "$ENV_FILE" -f "$COMPOSE_FILE" --profile moodle exec -
   echo
   echo "=== Guardian relationship integrity audit ==="
   php local/onlineinstitute/cli/audit_guardian_relationships.php
+  echo
+  echo "=== Timetable event integrity audit ==="
+  php local/onlineinstitute/cli/audit_timetable_events.php
 '
 
 echo
