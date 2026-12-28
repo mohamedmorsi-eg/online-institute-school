@@ -11,14 +11,43 @@ if [[ ! -f "$ENV_FILE" ]]; then
   exit 1
 fi
 
+# Moodle 5.3+ separates the public web root from the repository root.
+# Keep the CLI entry point at the repository root, but deploy plugins into
+# the directory Moodle reports as CFG->dirroot.
 if [[ ! -f "$MOODLE_DIR/admin/cli/upgrade.php" ]]; then
-  echo "ERROR: Moodle source not found at: $MOODLE_DIR" >&2
+  echo "ERROR: Moodle CLI source not found at: $MOODLE_DIR/admin/cli/upgrade.php" >&2
   exit 1
 fi
 
-install -d "$MOODLE_DIR/local/onlineinstitute" "$MOODLE_DIR/theme/onlineinstitute"
-cp -a "$ROOT/moodle-local/onlineinstitute/." "$MOODLE_DIR/local/onlineinstitute/"
-cp -a "$ROOT/moodle-theme/onlineinstitute/." "$MOODLE_DIR/theme/onlineinstitute/"
+if [[ -f "$MOODLE_DIR/public/config.php" ]]; then
+  MOODLE_WEBROOT="${MOODLE_WEBROOT:-$MOODLE_DIR/public}"
+else
+  MOODLE_WEBROOT="${MOODLE_WEBROOT:-$MOODLE_DIR}"
+fi
+
+if [[ ! -f "$MOODLE_WEBROOT/config.php" ]]; then
+  echo "ERROR: Moodle web-root config not found at: $MOODLE_WEBROOT/config.php" >&2
+  exit 1
+fi
+
+PLUGIN_DEST="$MOODLE_WEBROOT/local/onlineinstitute"
+THEME_DEST="$MOODLE_WEBROOT/theme/onlineinstitute"
+
+echo "Moodle repository root: $MOODLE_DIR"
+echo "Moodle web root:        $MOODLE_WEBROOT"
+install -d "$PLUGIN_DEST" "$THEME_DEST"
+cp -a "$ROOT/moodle-local/onlineinstitute/." "$PLUGIN_DEST/"
+cp -a "$ROOT/moodle-theme/onlineinstitute/." "$THEME_DEST/"
+
+if [[ ! -f "$PLUGIN_DEST/version.php" ]]; then
+  echo "ERROR: Plugin deployment verification failed: $PLUGIN_DEST/version.php is missing." >&2
+  exit 1
+fi
+
+if [[ ! -f "$THEME_DEST/config.php" ]]; then
+  echo "ERROR: Theme deployment verification failed: $THEME_DEST/config.php is missing." >&2
+  exit 1
+fi
 
 docker compose --env-file "$ENV_FILE" -f "$COMPOSE_FILE" --profile moodle exec -T moodle sh -lc '
   php admin/cli/upgrade.php --non-interactive &&
