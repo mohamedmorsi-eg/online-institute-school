@@ -25,16 +25,18 @@ $siteadminids = array_map('intval', array_keys($admins));
 $adminlookup = array_fill_keys($siteadminids, true);
 $allowedrelationships = ['father', 'mother', 'guardian', 'legalguardian', 'other'];
 
-$sql = "SELECT rel.id, rel.guardianid, rel.learnerid, rel.relationship, rel.createdby,
+$sql = "SELECT rel.id, rel.guardianid, rel.learnerid, rel.relationship, rel.verificationstatus,
+               rel.verifiedby, rel.timeverified, rel.createdby,
                g.deleted AS guardiandeleted, g.suspended AS guardiansuspended,
                g.auth AS guardianauth, g.mnethostid AS guardianhost,
                l.deleted AS learnerdeleted, l.suspended AS learnersuspended,
                l.auth AS learnerauth, l.mnethostid AS learnerhost,
-               creator.deleted AS creatordeleted
+               creator.deleted AS creatordeleted, verifier.deleted AS verifierdeleted
           FROM {local_oi_guardian} rel
           LEFT JOIN {user} g ON g.id = rel.guardianid
           LEFT JOIN {user} l ON l.id = rel.learnerid
           LEFT JOIN {user} creator ON creator.id = rel.createdby
+          LEFT JOIN {user} verifier ON verifier.id = rel.verifiedby AND rel.verifiedby > 0
       ORDER BY rel.id ASC";
 $records = $DB->get_records_sql($sql);
 
@@ -64,6 +66,17 @@ foreach ($records as $record) {
         if ((int)$record->creatordeleted !== 0) {
             $problems[] = 'deleted-creator-account';
         }
+    }
+
+    if (!in_array($record->verificationstatus, ['pending', 'verified', 'rejected'], true)) {
+        $problems[] = 'invalid-verification-status';
+    } else if ($record->verificationstatus === 'pending') {
+        if ((int)$record->verifiedby !== 0 || (int)$record->timeverified !== 0) {
+            $problems[] = 'pending-record-has-review-metadata';
+        }
+    } else if ((int)$record->verifiedby <= 0 || (int)$record->timeverified <= 0 ||
+            $record->verifierdeleted === null || (int)$record->verifierdeleted !== 0) {
+        $problems[] = 'invalid-review-audit-fields';
     }
 
     if (!in_array($record->relationship, $allowedrelationships, true)) {
