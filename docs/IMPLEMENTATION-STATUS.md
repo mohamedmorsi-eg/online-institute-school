@@ -321,3 +321,8 @@ The local plugin provides `/local/onlineinstitute/teacher_portal.php` for the si
 ## Learner upcoming lesson list
 
 The learner portal additionally lists up to 50 upcoming visible Moodle Calendar events tagged with the institute component and lesson event type, limited to course IDs already returned by the learner's active `oi_learner` enrolment query. It does not expose other participants. Runtime verification of calendar visibility, event timezones, and SQL portability remains pending.
+
+
+## Learner portal scope and calendar privacy hardening
+
+The learner portal and its navigation entry are now limited to visible courses whose direct course category idnumber begins with `OI-`, matching the institute-managed course scope used by the teacher portal. The upcoming lesson query excludes group-specific calendar events (`groupid` must be zero) until explicit group-membership-aware visibility is implemented; this prevents a learner from seeing a lesson intended for another group in the same course. This is a conservative visibility restriction and may omit legitimate group-only lessons. Plugin version is `0.5.17` (version code `2026122911`). These changes have repository CI coverage only when the updated workflow completes; Moodle runtime checks remain pending.
