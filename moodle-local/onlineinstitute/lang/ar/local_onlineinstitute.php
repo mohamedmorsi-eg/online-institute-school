@@ -133,3 +133,16 @@ $string['privacy:metadata:local_oi_guardian:relationship'] = 'نوع العلا�
 $string['privacy:metadata:local_oi_guardian:timecreated'] = 'وقت إنشاء العلاقة.';
 $string['privacy:metadata:local_oi_guardian:timemodified'] = 'وقت آخر تعديل للعلاقة.';
 $string['privacy:metadata:local_oi_guardian:createdby'] = 'معرّف المستخدم الإداري الذي أنشأ العلاقة.';
+
+
+$string['guardianrelationshipverification'] = 'حالة التحقق';
+$string['guardianrelationshipstatus_pending'] = 'بانتظار المراجعة';
+$string['guardianrelationshipstatus_verified'] = 'تم التحقق إداريًا';
+$string['guardianrelationshipstatus_rejected'] = 'مرفوضة';
+$string['guardianrelationshipverify'] = 'اعتماد بعد التحقق';
+$string['guardianrelationshipreject'] = 'رفض العلاقة';
+$string['guardianrelationshipverified'] = 'تم اعتماد العلاقة بعد المراجعة الإدارية.';
+$string['guardianrelationshiprejected'] = 'تم رفض العلاقة.';
+$string['privacy:metadata:local_oi_guardian:verificationstatus'] = 'حالة مراجعة العلاقة: معلقة أو معتمدة أو مرفوضة.';
+$string['privacy:metadata:local_oi_guardian:verifiedby'] = 'معرّف المسؤول الذي سجل قرار المراجعة.';
+$string['privacy:metadata:local_oi_guardian:timeverified'] = 'وقت تسجيل قرار المراجعة.';
