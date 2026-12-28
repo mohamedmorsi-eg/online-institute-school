@@ -84,3 +84,7 @@ The `provision_courses.php` CLI accepts a CSV with the exact header `category_id
 ## One-command read-only Moodle audits
 
 After deploying the custom plugin files, run `bash scripts/audit-moodle-foundation.sh` from the repository root. It runs the academic-category, course-catalogue, and cohort-to-course enrolment audits inside the Moodle container. The command is read-only and stops if an audit reports a problem.
+
+## Aggregate academic progress reports
+
+The Online Institute plugin includes a capability-gated, read-only academic report at `/local/onlineinstitute/reports.php`. It summarises active enrolments and course completion for a selected institute grade cohort, without listing learner identities or individual results. Completion rates are only meaningful when Moodle course completion tracking is enabled. Runtime verification against synthetic Moodle data is still required.
