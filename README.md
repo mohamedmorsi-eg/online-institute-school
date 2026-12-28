@@ -68,3 +68,7 @@ Preview and apply only after checking the output:
 php local/onlineinstitute/cli/enrol_users.php --file=/absolute/path/enrolments.csv
 php local/onlineinstitute/cli/enrol_users.php --file=/absolute/path/enrolments.csv --apply
 ```
+
+## Learner directory
+
+The authenticated `learners.php` page provides a read-only, paginated directory of members in the institute-managed grade cohorts. Access requires the Online Institute learner-management capability plus Moodle cohort-view and user-profile-view capabilities. Managers select a grade cohort and can search by username, first/last name, or email. The page does not create accounts, change cohort membership, enrol users, or edit profiles. It is not a substitute for a dedicated learner onboarding workflow, and it must be runtime-tested with synthetic accounts before use.
