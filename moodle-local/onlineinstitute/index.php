@@ -25,6 +25,11 @@ $links = [
         'description' => get_string('cohortadministration_desc', 'local_onlineinstitute'),
         'url' => new moodle_url('/cohort/index.php'),
     ],
+    [
+        'title' => get_string('roleadministration', 'local_onlineinstitute'),
+        'description' => get_string('roleadministration_desc', 'local_onlineinstitute'),
+        'url' => new moodle_url('/admin/roles/manage.php'),
+    ],
 ];
 
 echo html_writer::start_tag('div', ['class' => 'row']);
