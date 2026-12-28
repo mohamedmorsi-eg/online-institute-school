@@ -163,12 +163,14 @@ echo html_writer::tag('button', get_string('guardianrelationshipsave', 'local_on
 ]);
 echo html_writer::end_tag('form');
 
-$sql = "SELECT rel.id, rel.relationship, rel.verificationstatus, rel.timecreated,
+$sql = "SELECT rel.id, rel.relationship, rel.verificationstatus, rel.verifiedby, rel.timeverified, rel.timecreated,
+               v.username AS verifierusername, v.firstname AS verifierfirstname, v.lastname AS verifierlastname,
                g.username AS guardianusername, g.firstname AS guardianfirstname, g.lastname AS guardianlastname,
                l.username AS learnerusername, l.firstname AS learnerfirstname, l.lastname AS learnerlastname
           FROM {local_oi_guardian} rel
           JOIN {user} g ON g.id = rel.guardianid
           JOIN {user} l ON l.id = rel.learnerid
+     LEFT JOIN {user} v ON v.id = rel.verifiedby
       ORDER BY l.lastname ASC, l.firstname ASC, g.lastname ASC, g.firstname ASC";
 $relationships = $DB->get_records_sql($sql);
 
@@ -210,6 +212,19 @@ if (!$relationships) {
             'guardianrelationshipstatus_' . $relationshiprecord->verificationstatus,
             'local_onlineinstitute'
         );
+        if ((int)$relationshiprecord->verifiedby > 0 && $relationshiprecord->timeverified > 0) {
+            $verifiername = fullname((object)[
+                'firstname' => $relationshiprecord->verifierfirstname,
+                'lastname' => $relationshiprecord->verifierlastname,
+            ]);
+            $statuslabel .= html_writer::tag(
+                'div',
+                s($verifiername) . ' (' . s($relationshiprecord->verifierusername) . ') — ' .
+                    userdate($relationshiprecord->timeverified),
+                ['class' => 'small text-muted']
+            );
+        }
+
         $actionbuttons = [];
         if ($relationshiprecord->verificationstatus !== 'verified') {
             $verifyurl = new moodle_url($PAGE->url, [
