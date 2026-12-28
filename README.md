@@ -167,3 +167,6 @@ The aggregate academic report is restricted to courses in institute-managed cate
 
 
 The academic progress report additionally excludes deleted, suspended, guest, and `nologin` Moodle accounts from its active-enrolment and completion totals. This is a read-only reporting filter; Moodle runtime verification with synthetic records is still required.
+
+
+Academic progress totals exclude site-administrator accounts as well as deleted, suspended, guest, and `nologin` accounts. The query uses Moodle's administrator list at runtime; validate with synthetic staging records before relying on the totals.
