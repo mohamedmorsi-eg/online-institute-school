@@ -55,8 +55,8 @@ if ($action === 'add') {
     if (!isset($courses[$courseid])) {
         $notice = get_string('scheduleinvalidcourse', 'local_onlineinstitute');
         $noticeclass = 'error';
-    } else if ($name === '' || !preg_match('/^\\d{4}-\\d{2}-\\d{2}$/', $date) ||
-            !preg_match('/^\\d{2}:\\d{2}$/', $starttime) || $duration < 15 || $duration > 240) {
+    } else if ($name === '' || !preg_match('/^\d{4}-\d{2}-\d{2}$/', $date) ||
+            !preg_match('/^\d{2}:\d{2}$/', $starttime) || $duration < 15 || $duration > 240) {
         $notice = get_string('scheduleinvaliddetails', 'local_onlineinstitute');
         $noticeclass = 'error';
     } else {
