@@ -27,7 +27,7 @@ These are user-reported state; the repository automation has not yet inspected t
 
 ## Not yet implemented or verified
 
-- A read-only academic structure audit CLI has been added. It reports missing/duplicate stage and grade categories without changing data; it has not yet been run against the live database.\n- Automated category reconciliation CLI has been added, but has not yet been run against the live database. It matches categories by exact Arabic name and parent, adds stable idnumbers, and creates missing categories; it does not change courses.
+- A read-only academic structure audit CLI has been added. It reports missing/duplicate stage and grade categories without changing data; it has not yet been run against the live database.\n- Automated category reconciliation CLI has been added, but has not yet been run against the live database. It matches categories by exact Arabic name and parent, adds stable idnumbers, and creates missing categories; it does not change courses. Grade names are aligned with the existing short labels (for example, الصف الأول) under their respective stage parents to avoid parallel duplicates.
 - Final custom visual design and full RTL/mobile accessibility QA.
 - Dedicated parent/guardian relationship model and scoped parent portal.
 - School-specific teacher/student workflows and role-capability matrix.
