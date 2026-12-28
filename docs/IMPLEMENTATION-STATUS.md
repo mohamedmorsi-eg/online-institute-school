@@ -58,3 +58,8 @@ The script is designed to be repeatable and does not delete categories or modify
 ## Management permission foundation (0.3.0)
 
 The plugin now defines separate system-context capabilities for managing learners, teachers, and guardians, plus viewing academic reports. The Moodle Manager archetype is allowed these capabilities by default. This is permission groundwork only: it does not create custom roles, user accounts, guardian-to-learner links, enrolments, or management screens. Those workflows require implementation and verification against the running Moodle site before use.
+
+
+## Initial management dashboard (0.4.0)
+
+An authenticated management dashboard is available at `/local/onlineinstitute/index.php` and in the Local plugins administration area. It links to Moodle's native user, course, and cohort administration pages. Access is restricted to users with the plugin's system-level management capability. This is a navigation layer only: it does not create accounts, assign school-specific roles, enrol users, or establish guardian/learner relationships. The linked Moodle pages continue to enforce their own permissions.
