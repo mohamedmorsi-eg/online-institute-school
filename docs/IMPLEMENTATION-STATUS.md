@@ -85,3 +85,23 @@ php local/onlineinstitute/cli/provision_grade_cohorts.php
 \`\`\`
 
 The command creates 14 grade-level system cohorts with stable idnumbers. It is safe to rerun, leaves matching existing cohorts untouched, and stops rather than duplicating a same-name cohort with an unexpected idnumber. It does not assign students or teachers to cohorts and does not link cohorts to courses.
+
+
+## Grade cohort membership import (preview-first)
+
+The `import_grade_cohort_members.php` CLI accepts a UTF-8 CSV with the exact header `cohort_idnumber,username`. It only accepts existing system-level cohorts and active local Moodle accounts, rejects unknown/external cohorts and malformed or duplicate rows, and validates the full input before any write. The default is a read-only preview; `--apply` is required to add memberships. Existing memberships are left unchanged. The command never creates accounts/cohorts, removes memberships, or configures course enrolment. This command has repository syntax/CI coverage only until it is run and reviewed in the development Moodle instance.
+
+Example CSV:
+
+```csv
+cohort_idnumber,username
+OI-COHORT-KG1,synthetic_learner_001
+OI-COHORT-PRI-01,synthetic_learner_002
+```
+
+Preview and then apply only after checking the counts:
+
+```bash
+php local/onlineinstitute/cli/import_grade_cohort_members.php --file=/absolute/path/members.csv
+php local/onlineinstitute/cli/import_grade_cohort_members.php --file=/absolute/path/members.csv --apply
+```
