@@ -40,7 +40,7 @@ Administration, teachers, students, parent/guardian portal, academic structure, 
 
 ## Grade cohort membership import
 
-A preview-first CLI accepts a CSV with the exact header `cohort_idnumber,username`. It validates every row against existing system-level Online Institute cohorts and active local Moodle accounts before writing anything. Run without `--apply` to preview; pass `--apply` only after reviewing the result. It never creates users or cohorts, removes memberships, or changes course enrolments. See `moodle-local/onlineinstitute/cli/import_grade_cohort_members.php`.
+A preview-first CLI accepts a CSV with the exact header `cohort_idnumber,username`. It validates every row against existing system-level Online Institute cohorts and active local Moodle accounts before writing anything. Deleted, suspended, guest, no-login, and site-administrator accounts are rejected. Run without `--apply` to preview; pass `--apply` only after reviewing the result. It never creates users or cohorts, removes memberships, or changes course enrolments. See `moodle-local/onlineinstitute/cli/import_grade_cohort_members.php`.
 
 ## Cohort-to-course enrolment mapping
 
