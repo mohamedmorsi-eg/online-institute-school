@@ -185,13 +185,16 @@ $params = [
     'component' => 'local_onlineinstitute',
     'eventtype' => 'lesson',
     'now' => time() - DAYSECS,
+    'categoryprefix' => $DB->sql_like_escape('OI-') . '%',
 ];
 $sql = "SELECT e.id, e.name, e.description, e.timestart, e.timeduration, c.fullname, c.shortname
           FROM {event} e
           JOIN {course} c ON c.id = e.courseid
+          JOIN {course_categories} cat ON cat.id = c.category
          WHERE e.component = :component
            AND e.eventtype = :eventtype
-           AND e.timestart >= :now";
+           AND e.timestart >= :now
+           AND " . $DB->sql_like('cat.idnumber', ':categoryprefix');
 if ($selectedcourseid) {
     $sql .= " AND e.courseid = :courseid";
     $params['courseid'] = $selectedcourseid;
