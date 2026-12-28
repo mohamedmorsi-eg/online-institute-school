@@ -14,6 +14,7 @@ $PAGE->set_heading(get_string('learnerportal', 'local_onlineinstitute'));
 $now = time();
 $sql = "SELECT DISTINCT c.id, c.fullname, c.shortname, c.completion, cc.timecompleted
           FROM {course} c
+          JOIN {course_categories} cat ON cat.id = c.category
           JOIN {context} ctx
             ON ctx.instanceid = c.id
            AND ctx.contextlevel = :contextlevel
@@ -37,6 +38,7 @@ $sql = "SELECT DISTINCT c.id, c.fullname, c.shortname, c.completion, cc.timecomp
            AND cc.userid = :completionuserid
          WHERE c.id <> :siteid
            AND c.visible = 1
+           AND " . $DB->sql_like('cat.idnumber', ':categoryprefix') . "
       ORDER BY c.fullname ASC";
 $courses = $DB->get_records_sql($sql, [
     'contextlevel' => CONTEXT_COURSE,
@@ -49,6 +51,7 @@ $courses = $DB->get_records_sql($sql, [
     'nowend' => $now,
     'completionuserid' => $USER->id,
     'siteid' => SITEID,
+    'categoryprefix' => $DB->sql_like_escape('OI-') . '%',
 ]);
 
 echo $OUTPUT->header();
@@ -102,6 +105,7 @@ $eventsql = "SELECT e.id, e.name, e.timestart, e.timeduration, c.fullname
                 AND e.component = :component
                 AND e.eventtype = :eventtype
                 AND e.visible = 1
+                AND e.groupid = 0
                 AND e.timestart >= :eventnow
            ORDER BY e.timestart ASC";
 $events = $DB->get_records_sql($eventsql, $eventparams, 0, 50);
