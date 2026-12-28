@@ -5,9 +5,22 @@ Site-level administration plugin for the Online Institute Moodle installation.
 Current responsibilities:
 - Academic year and current-term settings.
 - Separate system-context capabilities for learner, teacher, guardian, and academic-report administration.
-- An authenticated initial dashboard linking to Moodle's native user, course, and cohort administration tools.
+- An authenticated dashboard linking to Moodle's native user, course, cohort, and role administration tools.
 - Read-only academic category audit and carefully reviewed category reconciliation CLI tools.
+- Idempotent CLI provisioning of learner and teacher course-role templates based on Moodle's student and editing-teacher archetypes.
 
-The plugin currently does not maintain a custom learner/guardian relationship table, create school-specific user roles, enrol learners, or provide dedicated user-registration workflows. These must be implemented with Moodle APIs and an appropriate privacy provider before collecting real learner data.
+The role provisioning command creates only missing role definitions. Existing roles and permissions are left unchanged, and no user is assigned or enrolled. Guardian-to-learner relationships and dedicated guardian workflows are not implemented yet.
+
+The plugin currently does not maintain a custom learner/guardian relationship table, create school-specific user accounts, enrol learners, or provide dedicated user-registration workflows. These must be implemented with Moodle APIs and an appropriate privacy provider before collecting real learner data.
 
 All schema changes must be versioned and accompanied by upgrade steps and privacy-provider coverage. Do not change Moodle core.
+
+## Provision course role templates
+
+After deploying the plugin, run from the Moodle source directory:
+
+```bash
+php local/onlineinstitute/cli/provision_roles.php
+```
+
+The command is repeatable. It creates oi_learner and oi_teacher only when missing, and refuses to overwrite an existing role with a conflicting archetype. Review effective permissions in Moodle before assigning these roles to real course participants.
