@@ -3,6 +3,7 @@
 
 require('../../config.php');
 require_once($CFG->libdir . '/tablelib.php');
+require_once($CFG->libdir . '/enrollib.php');
 
 $systemcontext = context_system::instance();
 require_login();
@@ -79,6 +80,8 @@ $sql = "SELECT c.id,
             ON ue.enrolid = e.id
            AND ue.userid = cm.userid
            AND ue.status = :userenabled
+           AND ue.timestart <= :nowstart
+           AND (ue.timeend = 0 OR ue.timeend > :nowend)
           LEFT JOIN {course_completions} cc
             ON cc.course = c.id
            AND cc.userid = ue.userid
@@ -91,6 +94,8 @@ $params = [
     'enrolenabled' => ENROL_INSTANCE_ENABLED,
     'membercohortid' => $selectedcohortid,
     'userenabled' => ENROL_USER_ACTIVE,
+    'nowstart' => time(),
+    'nowend' => time(),
     'siteid' => SITEID,
 ];
 $courses = $DB->get_records_sql($sql, $params);
