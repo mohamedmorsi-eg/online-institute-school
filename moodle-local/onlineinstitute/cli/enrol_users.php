@@ -163,16 +163,17 @@ foreach ($rows as $row) {
         continue;
     }
 
-    $instance = $DB->get_record('enrol', [
+    $instances = $DB->get_records('enrol', [
         'courseid' => $course->id,
         'enrol' => 'manual',
         'status' => ENROL_INSTANCE_ENABLED,
-    ], '*', IGNORE_MULTIPLE);
-    if (!$instance) {
+    ]);
+    if (count($instances) !== 1) {
         $errors[] = 'Line ' . $row['line'] . ': course ' . $row['course']
-            . ' has no enabled manual enrolment instance. Configure it in Moodle first.';
+            . ' must have exactly one enabled manual enrolment instance; found ' . count($instances) . '.';
         continue;
     }
+    $instance = reset($instances);
 
     $existing = $DB->record_exists('user_enrolments', [
         'enrolid' => $instance->id,
