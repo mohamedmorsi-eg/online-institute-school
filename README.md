@@ -164,3 +164,6 @@ The audit checks that `mod/attendance` exists, its source metadata matches the r
 ## Academic report scope
 
 The aggregate academic report is restricted to courses in institute-managed categories whose idnumber begins with `OI-`. External or unrelated courses linked to a cohort are excluded. Validate this behaviour in staging with synthetic data before operational use.
+
+
+The academic progress report additionally excludes deleted, suspended, guest, and `nologin` Moodle accounts from its active-enrolment and completion totals. This is a read-only reporting filter; Moodle runtime verification with synthetic records is still required.
