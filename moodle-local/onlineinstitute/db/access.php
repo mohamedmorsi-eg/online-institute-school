@@ -32,6 +32,13 @@ $capabilities = [
             'manager' => CAP_ALLOW,
         ],
     ],
+    'local/onlineinstitute:manageschedule' => [
+        'captype' => 'write',
+        'contextlevel' => CONTEXT_SYSTEM,
+        'archetypes' => [
+            'manager' => CAP_ALLOW,
+        ],
+    ],
     'local/onlineinstitute:viewacademicreports' => [
         'captype' => 'read',
         'contextlevel' => CONTEXT_SYSTEM,
