@@ -180,3 +180,5 @@ $string['scheduledeleted'] = 'تم حذف الحصة من تقويم Moodle.';
 $string['scheduledeletefailed'] = 'تعذر حذف الحصة.';
 $string['scheduleeventnotmanaged'] = 'حدث التقويم المحدد ليس حصة مُدارة بواسطة إضافة المعهد.';
 $string['scheduleopencalendar'] = 'فتح تقويم Moodle';
+
+$string['scheduleoverlap'] = 'يوجد تعارض زمني مع حصة أخرى في المقرر نفسه. اختر موعدًا مختلفًا.';
