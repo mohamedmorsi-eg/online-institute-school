@@ -170,3 +170,6 @@ The academic progress report additionally excludes deleted, suspended, guest, an
 
 
 Academic progress totals exclude site-administrator accounts as well as deleted, suspended, guest, and `nologin` accounts. The query uses Moodle's administrator list at runtime; validate with synthetic staging records before relying on the totals.
+
+
+Academic reports now show eligible active learner cohort size separately from active course enrolments, so grade membership is not confused with course participation. The cohort count excludes deleted, suspended, guest, `nologin`, and site-administrator accounts; runtime verification remains pending.
