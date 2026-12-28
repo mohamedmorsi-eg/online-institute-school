@@ -177,7 +177,7 @@ category_idnumber,course_shortname,course_fullname,course_idnumber,summary
 OI-KG1,KG1-MATH,الرياضيات – KG1,OI-COURSE-KG1-MATH,مقرر الرياضيات للصف KG1
 ```
 
-Use the stable grade category idnumbers established by `provision_academic_structure.php` (for example `OI-KG1`, `OI-PRI-01`, `OI-PREP-01`, and `OI-SEC-01`). The example row is illustrative; confirm the subject/course naming and idnumber before using it. The summary may be empty. New courses use the Topics format with six sections and are created visible.
+Use the stable grade category idnumbers established by `provision_academic_structure.php` (for example `OI-KG1`, `OI-PRI-01`, `OI-PREP-01`, and `OI-SEC-01`). The example row is illustrative; confirm the subject/course naming and idnumber before using it. The summary may be empty. New courses use the Topics format with six sections and are created visible. The six sections are named with the standard Arabic structure: التعريف بالمادة وأهدافها، المنهج الدراسي، الدروس التعليمية، الفيديوهات والمواد المرفقة، الواجبات والتدريبات، والاختبارات والتقييمات.
 
 The default mode is read-only preview. It validates every row, category, permission, course shortname, and optional course idnumber before creating anything. Existing courses with matching shortname/category/fullname/idnumber are reported unchanged; conflicting shortnames or duplicate identifiers stop the entire batch. Apply only after reviewing the preview:
 
