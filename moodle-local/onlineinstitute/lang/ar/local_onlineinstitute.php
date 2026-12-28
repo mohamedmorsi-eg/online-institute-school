@@ -75,3 +75,5 @@ $string['applyfilters'] = 'تطبيق';
 $string['learnerdirectoryempty'] = 'لا يوجد طلاب مطابقون للاختيار أو البحث.';
 $string['accountstatus_active'] = 'نشط';
 $string['accountstatus_suspended'] = 'موقوف';
+
+$string['accountstatus'] = 'الحالة';
