@@ -25,8 +25,8 @@ These are user-reported state; repository automation has not independently inspe
 ## Not yet implemented or verified
 
 - The category audit, category reconciliation, and role provisioning commands have not been run against the live development database.
-- Dedicated account creation and management workflows for learners and teachers.
-- Guardian accounts, guardian-to-learner relationship model, privacy-aware export/deletion, and scoped guardian portal.
+- Dedicated account creation and management workflows for learners and teachers; an initial capability-aware gateway now links to Moodle core account tools, but it does not create custom account types or automate enrolment.
+- Guardian-to-learner relationship model, privacy-aware export/deletion, and scoped guardian portal. Guardian account navigation exists, but relationship management does not.
 - Course enrolment automation and a reviewed role-capability matrix.
 - Academic-year/term automation, timetable, attendance, reporting, and messaging.
 - BigBlueButton integration, recording retention/access controls, and end-to-end session testing.
@@ -68,3 +68,8 @@ php local/onlineinstitute/cli/provision_roles.php
 ```
 
 The command creates only missing role definitions and leaves existing permissions unchanged. Review roles in Moodle before assigning them to users in course contexts.
+
+
+## Account administration gateway
+
+An initial authenticated `accounts.php` gateway was added. It displays learner, teacher, and guardian sections according to the corresponding Online Institute system capabilities and shows Moodle core account creation/listing/cohort tools only when the current user has the matching Moodle capabilities. This is navigation to native Moodle tools, not a custom account workflow. It has passed repository syntax CI only if the latest workflow confirms it; it still requires runtime permission testing in the development Moodle instance.
