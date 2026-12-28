@@ -50,3 +50,21 @@ The project uses the MoodleHQ-maintained PHP/Apache development image. It includ
 
 ## Plugin/theme development
 Follow Moodle coding style, access API, capability checks, privacy API, upgrade steps, and PHPUnit/Behat conventions. Keep custom code in the project's plugin/theme directories and test it against the pinned Moodle release.
+
+
+## Moodle PHPUnit tests for the Online Institute plugin
+
+Moodle PHPUnit uses a separate table prefix and a separate data directory. Before the first run, add these local-only settings to the Moodle `config.php` (do not commit that file):
+
+```php
+$CFG->phpunit_prefix = 'phpu_';
+$CFG->phpunit_dataroot = '/var/www/moodledata_phpunit';
+```
+
+The table prefix must differ from the live site's `$CFG->prefix`, and the PHPUnit data directory must be separate from the live `$CFG->dataroot`. The Moodle database account must be allowed to create and drop tables with the PHPUnit prefix. After deploying the plugin files, run from the repository root:
+
+```bash
+bash scripts/run-onlineinstitute-phpunit.sh
+```
+
+The runner validates the separate PHPUnit prefix and dataroot, initializes Moodle's test environment, and runs the Online Institute privacy provider test file. Initialization may rebuild only the PHPUnit-prefixed test tables and PHPUnit dataroot; it must not be pointed at production data. Moodle's test setup can take several minutes on the first run.
