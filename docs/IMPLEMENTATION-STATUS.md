@@ -253,3 +253,13 @@ For each linked learner, it shows visible, active courses connected through inst
 The manager-only page `/local/onlineinstitute/schedule.php` is gated by `local/onlineinstitute:manageschedule`. It lists visible courses under institute-managed categories whose category idnumbers begin with `OI-`, and allows a manager to add a one-off lesson event with title, optional plain-text description, date, start time, and duration (15–240 minutes). Events are created through Moodle's Calendar API as course-level standard events using component `local_onlineinstitute`; enrolled course participants see them through Moodle's normal calendar visibility rules.
 
 The page can delete only events belonging to this plugin's lesson event type and a currently eligible institute course. It does not alter course enrolments or create a separate schedule database table. Recurring weekly schedules, teacher availability/conflict detection, room/online-meeting assignment, rescheduling workflows, and attendance capture are not included. Runtime tests against Moodle 5.3.2, timezone verification, and role visibility checks remain pending. Do not treat this as a complete timetable/attendance system yet.
+
+## Timetable event integrity audit (read-only)
+
+After deploying plugin version 0.5.11 or later, run:
+
+```bash
+php local/onlineinstitute/cli/audit_timetable_events.php
+```
+
+The audit checks institute timetable events for missing/invalid courses, courses outside institute-managed categories, invalid start times/durations, and overlapping institute lesson events in the same course. It prints event IDs and issue codes only. It does not change Moodle records and is included in the consolidated foundation audit wrapper.
