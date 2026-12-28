@@ -156,12 +156,12 @@ final class local_onlineinstitute_privacy_provider_test extends advanced_testcas
             $verifier->id
         );
 
-        $approveduserlist = new \\core_privacy\\local\\request\\approved_userlist(
-            \\context_system::instance(),
+        $approveduserlist = new \core_privacy\\local\\request\\approved_userlist(
+            \context_system::instance(),
             'local_onlineinstitute',
             [$guardian->id, $creator->id, $verifier->id]
         );
-        \\local_onlineinstitute\\privacy\\provider::delete_data_for_users($approveduserlist);
+        \local_onlineinstitute\\privacy\\provider::delete_data_for_users($approveduserlist);
 
         $this->assertFalse($DB->record_exists('local_oi_guardian', ['id' => $partyrelationshipid]));
         $auditrecord = $DB->get_record(
