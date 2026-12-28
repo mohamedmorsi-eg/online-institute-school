@@ -32,6 +32,8 @@ jobs:
           find moodle-local moodle-theme -type f -name '*.php' -print0 | xargs -0 -r -n1 php -l
       - name: Check PHP tooling syntax
         run: php -l scripts/check-language-parity.php
+      - name: Check Moodle XMLDB schema is well-formed XML
+        run: php -r '$xml = new DOMDocument(); if (!$xml->load("moodle-local/onlineinstitute/db/install.xml")) { exit(1); } if ($xml->documentElement->tagName !== "XMLDB") { fwrite(STDERR, "Unexpected XMLDB root element\\n"); exit(1); }'
       - name: Check shell syntax
         run: bash -n scripts/*.sh
       - name: Check Arabic and English language parity
