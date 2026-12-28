@@ -3,6 +3,9 @@
 
 defined('MOODLE_INTERNAL') || die();
 
+// Child theme configuration runs before parent theme configuration.
+require_once(__DIR__ . '/../boost/lib.php');
+
 $THEME->name = 'onlineinstitute';
 $THEME->parents = ['boost'];
 $THEME->sheets = ['onlineinstitute'];
