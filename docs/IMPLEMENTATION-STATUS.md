@@ -32,6 +32,7 @@ These are user-reported state; repository automation has not independently inspe
 - Preview-first individual enrolment CLI for existing local learner/teacher accounts, using the Moodle manual enrolment plugin API and only the Online Institute learner/teacher roles. It requires an existing enabled manual enrolment instance and an explicit `--apply` flag.
 - Preview-first course-shell provisioning CLI. It resolves existing categories by stable idnumber, validates the complete CSV before writes, creates missing six-section Topics courses only with `--apply`, and leaves existing courses untouched.
 - Read-only academic progress report page. It aggregates active enrolments and completed-course counts for a selected institute grade cohort, only shows courses linked through cohort enrolment, and is gated by `local/onlineinstitute:viewacademicreports`. It does not expose learner names or individual records.
+- Manager-only timetable management page using Moodle Calendar course events for institute-managed courses, with date/time validation, same-course lesson overlap prevention, and a read-only event integrity audit.
 - Initial guardian-to-learner relationship registry with a dedicated database table, manager-only add/list/delete page, local-account eligibility checks, duplicate prevention, and Moodle Privacy API metadata/export/deletion support for both linked users and the creating administrator.
 
 ## Not yet implemented or verified
@@ -256,7 +257,7 @@ The page can delete only events belonging to this plugin's lesson event type and
 
 ## Timetable event integrity audit (read-only)
 
-After deploying plugin version 0.5.12 or later, run:
+After deploying plugin version 0.5.13 or later, run:
 
 ```bash
 php local/onlineinstitute/cli/audit_timetable_events.php
