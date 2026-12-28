@@ -29,6 +29,9 @@ docker compose --env-file "$ENV_FILE" -f "$COMPOSE_FILE" --profile moodle exec -
   echo
   echo "=== Cohort-to-course enrolment audit ==="
   php local/onlineinstitute/cli/audit_cohort_course_enrolments.php
+  echo
+  echo "=== Guardian relationship integrity audit ==="
+  php local/onlineinstitute/cli/audit_guardian_relationships.php
 '
 
 echo
