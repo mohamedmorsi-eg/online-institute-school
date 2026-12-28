@@ -9,31 +9,29 @@ Last updated: 2026-12-28
 - Site name and description configured.
 - Main academic categories created manually: foundation (KG1/KG2), primary, preparatory, and secondary.
 - Grade subcategories created manually.
-- A first Arabic KG1 course exists with six sections:
-  1. Course introduction and objectives
-  2. Curriculum
-  3. Lessons
-  4. Videos and learning resources
-  5. Assignments and practice
-  6. Tests and assessment
+- A first Arabic KG1 course exists with six sections: introduction/objectives, curriculum, lessons, videos/resources, assignments/practice, and tests/assessment.
 
-These are user-reported state; the repository automation has not yet inspected the live Moodle database.
+These are user-reported state; repository automation has not independently inspected the live Moodle database.
 
 ## Added in the automation branch
 
-- local_onlineinstitute foundation plugin with Arabic/English strings, a management capability, academic-year and current-term settings, optional support email/phone settings, and a null privacy provider.
-- theme_onlineinstitute foundation theme inheriting from Boost, with an initial responsive stylesheet for navigation, cards, forms, buttons, and course sections. This is starter styling, not final brand/RTL accessibility QA.
-- Deployment scripts to copy custom code into the existing Moodle source, run Moodle's upgrade CLI, and purge caches.
+- local_onlineinstitute foundation plugin with Arabic/English strings, management capabilities, academic-year/current-term settings, optional support contact settings, and a null privacy provider while it stores no personal data.
+- theme_onlineinstitute starter theme inheriting from Boost, with initial responsive styling. Final branding, RTL and accessibility review remain pending.
+- Deployment scripts to copy custom code into Moodle, run the Moodle upgrade CLI, and purge caches.
+- Read-only academic category audit and repeatable category reconciliation commands.
+- Authenticated management dashboard linking to Moodle's native user, course, cohort, and role administration pages.
+- Repeatable provision_roles.php command defining course-level learner and teacher role templates using Moodle's student and editingteacher archetypes. It does not assign users, enrol anyone, or overwrite existing roles.
 
 ## Not yet implemented or verified
 
-- A read-only academic structure audit CLI has been added. It reports missing/duplicate stage and grade categories without changing data; it has not yet been run against the live database.\n- Automated category reconciliation CLI has been added, but has not yet been run against the live database. It matches categories by exact Arabic name and parent, adds stable idnumbers, and creates missing categories; it does not change courses. Grade names are aligned with the existing short labels (for example, الصف الأول) under their respective stage parents to avoid parallel duplicates.
-- Final custom visual design and full RTL/mobile accessibility QA.
-- Dedicated parent/guardian relationship model and scoped parent portal.
-- School-specific teacher/student workflows and role-capability matrix.
-- Academic-year/term automation, enrolments, timetable, attendance, reporting, and messaging.
-- BigBlueButton production integration, recording retention/access controls.
+- The category audit, category reconciliation, and role provisioning commands have not been run against the live development database.
+- Dedicated account creation and management workflows for learners and teachers.
+- Guardian accounts, guardian-to-learner relationship model, privacy-aware export/deletion, and scoped guardian portal.
+- Course enrolment automation and a reviewed role-capability matrix.
+- Academic-year/term automation, timetable, attendance, reporting, and messaging.
+- BigBlueButton integration, recording retention/access controls, and end-to-end session testing.
 - Payment provider integration.
+- Final custom visual design and RTL/mobile accessibility QA.
 - Production hosting, backups, monitoring, load/security testing, and legal/privacy review.
 
 ## Safety and deployment boundary
@@ -41,25 +39,32 @@ These are user-reported state; the repository automation has not yet inspected t
 - Do not delete or recreate the existing Moodle database or Docker volumes.
 - Do not use real student data, real payment credentials, or production BBB credentials in Codespaces.
 - The deployment script does not select the new theme automatically; theme selection remains a deliberate admin action after visual review.
-- A successful CLI upgrade only confirms Moodle accepted the plugin/theme code; it does not mean the full school platform is complete.
+- A successful CLI upgrade or syntax check does not mean the full school platform is complete.
 
+## Read-only academic structure audit
 
-## Read-only academic structure audit\n\nRun this first after deploying the plugin to compare the live categories with the expected structure. It does not create, update, hide, or delete records:\n\n```bash\nphp local/onlineinstitute/cli/audit_academic_structure.php\n```\n\nReview its output before considering the reconciliation command below.\n\n## Category reconciliation command
+Run this first after deploying the plugin. It reports missing/duplicate categories without changing records:
 
-After deploying the plugin, inspect the exact category names in Moodle before running the reconciliation command. Then run from the Moodle container:
+```bash
+php local/onlineinstitute/cli/audit_academic_structure.php
+```
+
+## Academic category reconciliation
+
+Review the audit output and exact category names before running:
 
 ```bash
 php local/onlineinstitute/cli/provision_academic_structure.php
 ```
 
-The script is designed to be repeatable and does not delete categories or modify courses. If a category name differs from the expected Arabic name, review the script's proposed structure before execution to avoid creating a parallel category.
+The script matches exact Arabic name and parent, adds stable idnumbers, and creates missing categories. It does not delete categories or modify courses.
 
+## Learner and teacher role templates
 
-## Management permission foundation (0.3.0)
+After deployment, provision the role definitions:
 
-The plugin now defines separate system-context capabilities for managing learners, teachers, and guardians, plus viewing academic reports. The Moodle Manager archetype is allowed these capabilities by default. This is permission groundwork only: it does not create custom roles, user accounts, guardian-to-learner links, enrolments, or management screens. Those workflows require implementation and verification against the running Moodle site before use.
+```bash
+php local/onlineinstitute/cli/provision_roles.php
+```
 
-
-## Initial management dashboard (0.4.0)
-
-An authenticated management dashboard is available at `/local/onlineinstitute/index.php` and in the Local plugins administration area. It links to Moodle's native user, course, and cohort administration pages. Access is restricted to users with the plugin's system-level management capability. This is a navigation layer only: it does not create accounts, assign school-specific roles, enrol users, or establish guardian/learner relationships. The linked Moodle pages continue to enforce their own permissions.
+The command creates only missing role definitions and leaves existing permissions unchanged. Review roles in Moodle before assigning them to users in course contexts.
