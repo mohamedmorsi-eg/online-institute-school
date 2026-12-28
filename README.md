@@ -27,6 +27,10 @@ This repository contains project-specific documentation, infrastructure scaffold
 └── moodle-theme/onlineinstitute/
 ```
 
+## Production readiness
+
+Use [the production-readiness checklist](docs/GO-LIVE-CHECKLIST.md) as a release gate. It records the hosting, backup, security, privacy, academic, integration, and acceptance evidence required before real learner data or payments are introduced. The project is not production-ready while the documented runtime and acceptance checks remain open.
+
 ## Demo setup
 1. Copy `.env.example` to `.env` and set local-only passwords.
 2. Run `docker compose -f infra/dev/compose.yaml up -d`.
