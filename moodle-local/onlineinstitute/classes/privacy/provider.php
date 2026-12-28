@@ -185,11 +185,14 @@ class provider implements
             return;
         }
 
-        [$insql, $params] = $DB->get_in_or_equal($userids, SQL_PARAMS_NAMED, 'userid');
+        [$guardianinsql, $guardianparams] = $DB->get_in_or_equal($userids, SQL_PARAMS_NAMED, 'guardianid');
+        [$learnerinsql, $learnerparams] = $DB->get_in_or_equal($userids, SQL_PARAMS_NAMED, 'learnerid');
+        [$creatorinsql, $creatorparams] = $DB->get_in_or_equal($userids, SQL_PARAMS_NAMED, 'creatorid');
+
         $DB->delete_records_select(
             'local_oi_guardian',
-            "guardianid {$insql} OR learnerid {$insql} OR createdby {$insql}",
-            $params + $params + $params
+            "guardianid {$guardianinsql} OR learnerid {$learnerinsql} OR createdby {$creatorinsql}",
+            $guardianparams + $learnerparams + $creatorparams
         );
     }
 }
