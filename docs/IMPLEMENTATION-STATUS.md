@@ -187,3 +187,13 @@ php local/onlineinstitute/cli/provision_courses.php --file=/absolute/path/course
 ```
 
 This command creates course shells only. It does not create users, assign roles, enrol learners, add learning materials, or modify/delete existing courses. Repository syntax checks do not replace runtime testing in the development Moodle instance.
+
+## Course catalogue audit (read-only)
+
+After deploying the latest plugin files, run:
+
+```bash
+php local/onlineinstitute/cli/audit_course_catalog.php
+```
+
+The command checks for the 14 expected grade-category idnumbers and lists each category's existing courses, including shortname, fullname, idnumber, format, and visibility. It flags missing or duplicate grade categories and empty grade categories for review. It is strictly read-only: it does not create courses, change course settings, enrol users, or modify content.
