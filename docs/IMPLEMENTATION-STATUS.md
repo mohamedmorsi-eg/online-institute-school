@@ -241,3 +241,9 @@ php local/onlineinstitute/cli/audit_guardian_relationships.php
 ```
 
 The report checks all stored relationships for missing account references, self-links, suspended/deleted/guest/no-login/non-local/site-administrator accounts, deleted creator accounts, and unsupported relationship types. It prints relationship IDs and issue codes only, not user names. It never changes records.
+
+## Scoped guardian portal
+
+Users with at least one administratively verified guardian relationship receive a Guardian Portal item in Moodle global navigation. The portal derives the guardian account from the authenticated Moodle session; it accepts no learner ID or username parameter. It lists only active, non-deleted learners linked to the current guardian through a relationship whose status is `verified`.
+
+For each linked learner, it shows visible, active courses connected through institute grade-cohort enrolment and a basic completion state (completed, in progress, or tracking disabled). It does not expose grades, submissions, messages, private profile fields, or courses outside the institute cohort mapping. The portal does not store additional learner data. Consent evidence capture, legal-authority document handling, parent/learner dispute workflow, and runtime authorization testing remain outstanding. Do not enable this for real families until those governance and tests are complete.
