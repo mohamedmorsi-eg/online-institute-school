@@ -189,3 +189,11 @@ $string['learnerportalprivacy'] = 'This portal lists visible courses in which yo
 $string['learnerportalnocourses'] = 'You are not currently enrolled in any visible courses with the institute learner role.';
 $string['learnerportalcompletion'] = 'Course completion status';
 $string['learnerportalopencourse'] = 'Open course';
+
+$string['teacherportal'] = 'Teacher portal';
+$string['teacherportalprivacy'] = 'This portal lists only your visible institute courses where you have the teacher role and an active enrolment, plus upcoming institute lesson events in those courses. It does not show learner records, grades, or submissions.';
+$string['teacherportalnocourses'] = 'You are not currently assigned as an actively enrolled teacher in any visible institute course.';
+$string['teacherportalcourses'] = 'My institute courses';
+$string['teacherportalopencourse'] = 'Open course';
+$string['teacherportalupcominglessons'] = 'My upcoming lessons';
+$string['teacherportalnolessons'] = 'There are no upcoming institute lesson events in your assigned courses.';
