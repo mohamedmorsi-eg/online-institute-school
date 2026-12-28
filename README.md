@@ -177,3 +177,14 @@ Academic progress totals exclude site-administrator accounts as well as deleted,
 
 
 Academic reports now show eligible active learner cohort size separately from active course enrolments, so grade membership is not confused with course participation. The cohort count excludes deleted, suspended, guest, `nologin`, and site-administrator accounts; runtime verification remains pending.
+
+
+## Run Online Institute PHPUnit tests
+
+Configure the isolated PHPUnit prefix and dataroot in the local Moodle `config.php` as described in [Development setup](docs/DEVELOPMENT.md), deploy the latest plugin files, then run:
+
+```bash
+bash scripts/run-onlineinstitute-phpunit.sh
+```
+
+The runner verifies that PHPUnit uses a separate table prefix and data directory before initializing the test database and running the plugin privacy tests. Never point PHPUnit at production data.
