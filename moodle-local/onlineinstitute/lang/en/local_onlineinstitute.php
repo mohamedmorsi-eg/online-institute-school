@@ -197,3 +197,11 @@ $string['teacherportalcourses'] = 'My institute courses';
 $string['teacherportalopencourse'] = 'Open course';
 $string['teacherportalupcominglessons'] = 'My upcoming lessons';
 $string['teacherportalnolessons'] = 'There are no upcoming institute lesson events in your assigned courses.';
+
+$string['learnerportalupcominglessons'] = 'My upcoming lessons';
+$string['learnerportalnolessons'] = 'There are no upcoming institute lesson events in your enrolled courses.';
+$string['learnerportallessoncourse'] = 'Course';
+$string['learnerportallessonname'] = 'Lesson';
+$string['learnerportallessondate'] = 'Date';
+$string['learnerportallessontime'] = 'Start time';
+$string['learnerportallessonduration'] = 'Duration';
