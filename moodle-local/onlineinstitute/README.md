@@ -29,3 +29,15 @@ The command is repeatable. It creates oi_learner and oi_teacher only when missin
 ## Account administration gateway
 
 The authenticated `accounts.php` page provides a capability-aware entry point for learner, teacher, and guardian account administration. It links to Moodle core account creation and listing tools only when the current user also has the corresponding Moodle capabilities. It does not create custom account types, assign roles, enrol users, or create guardian relationships. The separate management capabilities are intended to be granted deliberately to approved staff; the page must be tested with representative roles before production use.
+
+## Development checks
+
+Run the repository checks locally before opening or updating a pull request:
+
+```bash
+find moodle-local moodle-theme -type f -name '*.php' -print0 | xargs -0 -r -n1 php -l
+bash -n scripts/*.sh
+php scripts/check-language-parity.php
+```
+
+The language parity check detects missing or duplicate Arabic/English string keys in both custom plugins. It checks key parity, not translation quality.
