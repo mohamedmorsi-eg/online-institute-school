@@ -4,10 +4,11 @@ The Online Institute Moodle local plugin and theme are under active development.
 
 ## Current verification boundary
 
-- The development branch head at the last status refresh was `74728a249b38f9876ac0fcc68ec9c0a20c4c16ce`; see the current branch and pull-request head for subsequent commits.
-- GitHub Actions run [52400194799](https://github.com/mohamedmorsi-eg/online-institute-school/actions/runs/52400194799) completed successfully for that exact commit. Its `lint` job passed PHP syntax, tooling syntax, XMLDB XML, shell syntax, and Arabic/English language-key parity checks.
-- The current development plugin release is `0.5.26` (version code `2026122920`).
-- Moodle runtime testing beyond the specific provisioning/audit results below, synthetic-account permission tests, privacy lifecycle tests, and production deployment remain outstanding.
+- The development branch head at this status refresh is `21a5ce84223b950816aae5edf51ee4adc5cbaf37`.
+- GitHub Actions run [52409739257](https://github.com/mohamedmorsi-eg/online-institute-school/actions/runs/52409739257) completed successfully for that exact commit. Its `lint` job passed PHP syntax, tooling syntax, XMLDB XML, shell syntax, and Arabic/English language-key parity checks.
+- The current development plugin release is `0.5.29` (version code `2026122923`).
+- The five Online Institute privacy provider PHPUnit tests were executed on the Moodle 5.3.2 development instance on 2026-12-29: 5 tests passed, 15 assertions, 0 errors, 0 failures, with 1 PHPUnit deprecation notice. The deprecation still needs investigation.
+- Runtime testing of the remaining pages/SQL, synthetic-account permission tests, complete learner/teacher/guardian journeys, and production deployment remain outstanding.
 - The theme has not been selected as the site theme; it requires visual review first.
 - Attendance and BigBlueButton integrations still require installation/configuration and end-to-end testing.
 
@@ -61,7 +62,7 @@ Do not use real learner or guardian data and do not launch publicly until Moodle
 
 ## Guardian relationship privacy deletion hardening (0.5.25)
 
-The privacy provider now distinguishes relationship parties from audit actors. Deleting a guardian or learner removes relationship rows involving that person; deleting a staff member who only created or verified a relationship anonymises the corresponding actor reference and preserves the guardian-to-learner relationship. PHPUnit regression tests were added for creator anonymisation, verifier anonymisation, and guardian-party deletion. The repository lint workflow checks syntax only; these PHPUnit tests have not yet been executed against the running Moodle 5.3.2 development environment.
+The privacy provider now distinguishes relationship parties from audit actors. Deleting a guardian or learner removes relationship rows involving that person; deleting a staff member who only created or verified a relationship anonymises the corresponding actor reference and preserves the guardian-to-learner relationship. PHPUnit regression tests cover creator anonymisation, verifier anonymisation, and guardian-party deletion. These tests subsequently passed on the running Moodle 5.3.2 development environment (5 tests and 15 assertions across the complete privacy test class; see the current verification boundary).
 
 
 ## Timetable input validation correction (0.5.26)
@@ -71,7 +72,7 @@ The lesson scheduling form now uses valid PHP regular expressions for the ISO da
 
 ## Bulk privacy deletion regression coverage (0.5.27)
 
-A fourth PHPUnit regression test exercises Moodle's approved-user-list deletion path with three approved users in one batch: a guardian party, a relationship creator, and a verifier. It asserts that the relationship involving the guardian is deleted, while an unrelated family relationship is retained and both audit-actor references are anonymised. The Moodle PHPUnit suite has not yet been run; the test must be executed in the Moodle 5.3.2 development environment before this privacy change is accepted.
+A fourth PHPUnit regression test exercises Moodle's approved-user-list deletion path with three approved users in one batch: a guardian party, a relationship creator, and a verifier. It asserts that the relationship involving the guardian is deleted, while an unrelated family relationship is retained and both audit-actor references are anonymised. The privacy PHPUnit suite has now been run successfully on Moodle 5.3.2; the latest result is recorded in the current verification boundary.
 
 
 ## Moodle PHPUnit execution path (0.5.28)
@@ -81,4 +82,4 @@ The privacy test class now follows Moodle's test discovery convention: the `prov
 
 ## Learner-party privacy regression coverage (0.5.29)
 
-The privacy provider test suite now checks deletion of both relationship parties independently: deleting a guardian or deleting a learner removes the corresponding relationship. This complements the creator/verifier anonymisation tests and the bulk approved-user-list test. Runtime execution remains pending until the isolated PHPUnit runner is executed in the Moodle development container.
+The privacy provider test suite now checks deletion of both relationship parties independently: deleting a guardian or deleting a learner removes the corresponding relationship. This complements the creator/verifier anonymisation tests and the bulk approved-user-list test. Runtime execution completed successfully on the Moodle development container: 5 tests, 15 assertions, 0 errors, 0 failures, and 1 PHPUnit deprecation notice.
