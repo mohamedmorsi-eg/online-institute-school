@@ -79,6 +79,21 @@ $string['accountstatus_suspended'] = 'Suspended';
 
 $string['accountstatus'] = 'Status';
 
+$string['academicreports'] = 'Academic reports';
+$string['academicreportsintro'] = 'Aggregated reports for course enrolment and completion by grade, without displaying learners’ personal details.';
+$string['academicreportsprivacy'] = 'This page displays aggregate counts only. Do not use it to determine an individual learner’s status. Completion rates may be unavailable when course completion tracking is disabled.';
+$string['academicreportsnocohorts'] = 'No Online Institute grade cohorts are available for reporting.';
+$string['academicreportsselectcohort'] = 'Select a grade to view its linked courses and aggregated enrolment and completion.';
+$string['academicreportsforgrade'] = 'Grade summary: {$a}';
+$string['academicreportsenrolled'] = 'Active enrolments';
+$string['academicreportscompleted'] = 'Completed';
+$string['academicreportscompletionrate'] = 'Completion rate';
+$string['academicreportstracking'] = 'Completion tracking';
+$string['academicreportstrackingenabled'] = 'Enabled';
+$string['academicreportstrackingdisabled'] = 'Disabled';
+$string['academicreportsnocourses'] = 'No courses are linked to this cohort through cohort enrolment.';
+$string['invalidcohort'] = 'The selected grade is invalid or is not an Online Institute cohort.';
+
 $string['teacherdirectory'] = 'Teacher directory by course';
 $string['teacherdirectoryintro'] = 'Browse users assigned the Online Institute teacher role in courses. This page is read-only.';
 $string['teacherdirectorynorole'] = 'The Online Institute teacher role was not found. Run the role provisioning tool first.';
