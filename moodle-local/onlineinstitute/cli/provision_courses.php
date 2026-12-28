@@ -244,7 +244,27 @@ try {
             'numsections' => 6,
             'visible' => 1,
         ];
-        create_course($course);
+        $newcourse = create_course($course);
+        $sectionnames = [
+            1 => 'التعريف بالمادة وأهدافها',
+            2 => 'المنهج الدراسي',
+            3 => 'الدروس التعليمية',
+            4 => 'الفيديوهات والمواد المرفقة',
+            5 => 'الواجبات والتدريبات',
+            6 => 'الاختبارات والتقييمات',
+        ];
+        $sections = $DB->get_records('course_sections', ['course' => $newcourse->id], 'section ASC');
+        $sectionsbynumber = [];
+        foreach ($sections as $section) {
+            $sectionsbynumber[(int)$section->section] = $section;
+        }
+        foreach ($sectionnames as $sectionnumber => $sectionname) {
+            if (!isset($sectionsbynumber[$sectionnumber])) {
+                throw new RuntimeException('New course ' . $newcourse->shortname .
+                    ' is missing expected section ' . $sectionnumber . '.');
+            }
+            course_update_section($newcourse, $sectionsbynumber[$sectionnumber], ['name' => $sectionname]);
+        }
         $created++;
     }
     $transaction->allow_commit();
