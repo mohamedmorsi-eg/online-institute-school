@@ -19,7 +19,7 @@ $string['supportemail'] = 'Support email';
 $string['supportemail_desc'] = 'Leave blank until an official support email is approved.';
 $string['supportphone'] = 'Support phone';
 $string['supportphone_desc'] = 'Optional contact number in international format.';
-$string['privacy:metadata'] = 'The Online Institute foundation plugin does not store personal data.';
+$string['privacy:metadata'] = 'The plugin stores administrative links between guardian and learner accounts and supports their export and deletion through Moodle privacy tools.';
 
 $string['managelearners'] = 'Manage learners';
 $string['manageteachers'] = 'Manage teachers';
