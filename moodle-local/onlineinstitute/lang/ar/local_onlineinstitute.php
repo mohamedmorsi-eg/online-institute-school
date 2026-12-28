@@ -197,3 +197,11 @@ $string['teacherportalcourses'] = 'مقرراتي في المعهد';
 $string['teacherportalopencourse'] = 'فتح المقرر';
 $string['teacherportalupcominglessons'] = 'حصصي القادمة';
 $string['teacherportalnolessons'] = 'لا توجد حصص قادمة مسجلة في مقرراتك.';
+
+$string['learnerportalupcominglessons'] = 'حصصي القادمة';
+$string['learnerportalnolessons'] = 'لا توجد حصص قادمة مسجلة في مقرراتك الحالية.';
+$string['learnerportallessoncourse'] = 'المقرر';
+$string['learnerportallessonname'] = 'الحصة';
+$string['learnerportallessondate'] = 'التاريخ';
+$string['learnerportallessontime'] = 'وقت البداية';
+$string['learnerportallessonduration'] = 'المدة';
