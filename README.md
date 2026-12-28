@@ -144,3 +144,14 @@ Teachers actively enrolled with the `oi_teacher` role in visible institute cours
 
 
 Learners now also see up to 50 upcoming visible one-off institute lesson events from their currently enrolled institute courses in the Learner Portal. For privacy, the list currently includes course-wide events only (`groupid = 0`); group-specific lessons are intentionally omitted until group-membership-aware filtering is implemented. The list does not expose other course participants. Runtime visibility and timezone checks remain pending.
+
+
+## Attendance integration preflight audit (read-only)
+
+After installing the pinned Attendance source and running Moodle's upgrade, run:
+
+```bash
+php local/onlineinstitute/cli/audit_attendance_integration.php
+```
+
+The audit checks that `mod/attendance` exists, its source metadata matches the reviewed version `2026111201`, the database plugin version matches the source version, and the Attendance activity module is enabled. It is intentionally separate from the general foundation audit because Attendance is an optional external integration. The command is read-only and does not install, upgrade, enable, or configure the activity. A non-zero exit indicates a missing or mismatched prerequisite that needs administrator review.
