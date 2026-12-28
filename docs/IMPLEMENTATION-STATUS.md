@@ -229,3 +229,15 @@ The plugin now defines the `local_oi_guardian` table in `db/install.xml` and cre
 An administrator can record a relationship by entering the local Moodle usernames of a guardian and learner and choosing a relationship type. The workflow rejects missing, identical, suspended, guest, no-login, and site-administrator accounts and prevents duplicate guardian/learner pairs. It supports multiple learners per guardian and multiple guardians per learner. It does not create accounts, infer legal authority, collect consent evidence, or grant portal/course/grade/message access. The administrator must independently verify identity, authority, and required consent before recording a relationship.
 
 The privacy provider now describes the relationship table and supports user-context discovery, data export, deletion for one user, deletion for all users in the system context, and deletion for approved user lists. A privacy deletion for either linked account removes the relationship row, which also removes that association from the other account. This requires privacy API runtime verification before production use.
+
+A read-only `audit_guardian_relationships.php` CLI checks missing references, invalid account states, self-links, and unsupported relationship types. It is included in `scripts/audit-moodle-foundation.sh`.
+
+## Guardian relationship integrity audit (read-only)
+
+After deploying plugin version 0.5.8 or later, run:
+
+```bash
+php local/onlineinstitute/cli/audit_guardian_relationships.php
+```
+
+The report checks all stored relationships for missing account references, self-links, suspended/deleted/guest/no-login/non-local/site-administrator accounts, deleted creator accounts, and unsupported relationship types. It prints relationship IDs and issue codes only, not user names. It never changes records.
