@@ -105,7 +105,7 @@ $string['teacherdirectoryempty'] = 'No teachers match this course and search.';
 
 
 $string['guardianrelationships'] = 'Guardian-to-learner relationships';
-$string['guardianrelationshipwarning'] = 'This is an administrative relationship registry only. Verify the guardian’s identity, authority, and required consent under institute policy before saving. This link does not grant access to learner grades, messages, or courses.';
+$string['guardianrelationshipwarning'] = 'This is an administrative relationship registry only. Verify the guardian’s identity, authority, and required consent under institute policy before approving the relationship. This link does not grant access to learner grades, messages, or courses.';
 $string['guardianrelationshipadd'] = 'Add a relationship';
 $string['guardianusername'] = 'Guardian username';
 $string['learnerusername'] = 'Learner username';
