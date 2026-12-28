@@ -54,17 +54,19 @@ Follow Moodle coding style, access API, capability checks, privacy API, upgrade 
 
 ## Moodle PHPUnit tests for the Online Institute plugin
 
-Moodle PHPUnit uses a separate table prefix and a separate data directory. Before the first run, add these local-only settings to the Moodle `config.php` (do not commit that file):
+After deploying the plugin files, run from the repository root:
+
+```bash
+bash scripts/run-onlineinstitute-phpunit.sh
+```
+
+The runner first configures these local-only settings in the Moodle development `config.php`:
 
 ```php
 $CFG->phpunit_prefix = 'phpu_';
 $CFG->phpunit_dataroot = '/var/www/moodledata_phpunit';
 ```
 
-The table prefix must differ from the live site's `$CFG->prefix`, and the PHPUnit data directory must be separate from the live `$CFG->dataroot`. The Moodle database account must be allowed to create and drop tables with the PHPUnit prefix. After deploying the plugin files, run from the repository root:
+The configuration helper is idempotent: it preserves an existing matching setup and refuses to overwrite conflicting PHPUnit settings. It verifies that the test table prefix differs from the live site's prefix and that the PHPUnit data directory is fully separate from the live Moodle data directory. It does not change the live prefix, live dataroot, or Moodle records. The database account must be allowed to create and drop tables using the PHPUnit prefix.
 
-```bash
-bash scripts/run-onlineinstitute-phpunit.sh
-```
-
-The runner validates the separate PHPUnit prefix and dataroot, initializes Moodle's test environment, and runs the Online Institute privacy provider test file. Initialization may rebuild only the PHPUnit-prefixed test tables and PHPUnit dataroot; it must not be pointed at production data. Moodle's test setup can take several minutes on the first run.
+The runner then initializes Moodle's isolated PHPUnit environment and runs the Online Institute privacy provider test file. Initialization may rebuild only the PHPUnit-prefixed test tables and PHPUnit dataroot; never point these settings at production data. The first run can take several minutes.
