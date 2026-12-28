@@ -34,5 +34,13 @@ $string['courseadministration'] = 'إدارة المقررات الدراسية'
 $string['courseadministration_desc'] = 'إدارة المقررات والتصنيفات الدراسية الموجودة على المنصة.';
 $string['cohortadministration'] = 'إدارة المجموعات';
 $string['cohortadministration_desc'] = 'إدارة مجموعات المستخدمين في Moodle لاستخدامها لاحقًا في تنظيم التسجيلات.';
+$string['roleadministration'] = 'إدارة الأدوار والصلاحيات';
+$string['roleadministration_desc'] = 'مراجعة أدوار Moodle وصلاحياتها قبل إسناد أدوار المعهد إلى المشاركين في المقررات.';
 $string['openmanagement'] = 'فتح الإدارة';
 $string['dashboardnotice'] = 'هذه لوحة وصول أولية إلى أدوات Moodle الأصلية. لم يتم إنشاء حسابات أو ربط أولياء الأمور بالطلاب تلقائيًا.';
+
+$string['role_learner'] = 'طالب المعهد أونلاين';
+$string['role_learner_desc'] = 'دور طالب مخصص للاستخدام داخل مقررات المعهد.';
+$string['role_teacher'] = 'معلم المعهد أونلاين';
+$string['role_teacher_desc'] = 'دور معلم مخصص للاستخدام داخل مقررات المعهد.';
+$string['privacy:metadata:roles'] = 'تنشئ الإضافة تعريفات للأدوار فقط، ولا تخزن بيانات شخصية ولا تسند هذه الأدوار إلى مستخدمين.';
