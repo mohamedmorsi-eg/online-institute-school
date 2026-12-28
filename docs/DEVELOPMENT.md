@@ -21,7 +21,7 @@ The project uses the MoodleHQ-maintained PHP/Apache development image. It includ
 
 1. Get the exact Moodle 5.3.2 source from the official Moodle GitHub repository:
    ```bash
-   git clone --depth 1 --branch MOODLE_5032 https://github.com/moodle/moodle.git moodle
+   git clone --depth 1 --branch v5.3.2 https://github.com/moodle/moodle.git moodle
    ```
    The root `moodle/` directory is intentionally excluded from this project's Git repository; Moodle core must remain unmodified and upstream-managed.
 2. Validate the Compose configuration:
