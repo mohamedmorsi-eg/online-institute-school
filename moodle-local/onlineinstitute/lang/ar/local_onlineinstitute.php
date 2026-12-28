@@ -19,7 +19,7 @@ $string['supportemail'] = 'البريد الإلكتروني للدعم';
 $string['supportemail_desc'] = 'اتركه فارغًا إذا لم يتم اعتماد بريد دعم رسمي بعد.';
 $string['supportphone'] = 'هاتف الدعم';
 $string['supportphone_desc'] = 'رقم التواصل بصيغة دولية، ويظل اختياريًا.';
-$string['privacy:metadata'] = 'لا تخزّن الإضافة الأساسية للمعهد بيانات شخصية.';
+$string['privacy:metadata'] = 'تخزّن الإضافة روابط إدارية بين حسابات أولياء الأمور والطلاب، وتتيح تصدير هذه الروابط وحذفها من خلال أدوات خصوصية Moodle.';
 
 $string['managelearners'] = 'إدارة الطلاب';
 $string['manageteachers'] = 'إدارة المعلمين';
