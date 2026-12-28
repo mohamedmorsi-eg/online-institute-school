@@ -33,14 +33,14 @@ function oi_ensure_category(string $name, string $idnumber, int $parentid, array
     }
 
     if (count($matches) > 1) {
-        throw new moodle_exception('Multiple categories match "' . $name . '" under parent ' . $parentid .
+        throw new RuntimeException('Multiple categories match "' . $name . '" under parent ' . $parentid .
             '. Resolve the duplicate manually; no category was created.');
     }
 
     if (count($matches) === 1) {
         $category = reset($matches);
         if ($category->idnumber !== '' && $category->idnumber !== $idnumber) {
-            throw new moodle_exception('Category "' . $name . '" already has a different idnumber: ' .
+            throw new RuntimeException('Category "' . $name . '" already has a different idnumber: ' .
                 $category->idnumber . '. No changes were made.');
         }
         if ($category->idnumber === '') {
