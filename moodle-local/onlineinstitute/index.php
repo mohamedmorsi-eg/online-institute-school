@@ -9,6 +9,39 @@ $PAGE->set_heading(get_string('dashboard', 'local_onlineinstitute'));
 echo $OUTPUT->header();
 echo $OUTPUT->heading(get_string('dashboardintro', 'local_onlineinstitute'));
 
+// Aggregate counts only; no personal records are read or stored by this dashboard.
+$statistics = [
+    [
+        'label' => get_string('stat_users', 'local_onlineinstitute'),
+        'count' => $DB->count_records_select('user', 'deleted = :deleted', ['deleted' => 0]),
+    ],
+    [
+        'label' => get_string('stat_courses', 'local_onlineinstitute'),
+        'count' => $DB->count_records_select('course', 'id <> :siteid', ['siteid' => SITEID]),
+    ],
+    [
+        'label' => get_string('stat_categories', 'local_onlineinstitute'),
+        'count' => $DB->count_records('course_categories'),
+    ],
+    [
+        'label' => get_string('stat_cohorts', 'local_onlineinstitute'),
+        'count' => $DB->count_records('cohort'),
+    ],
+];
+
+echo html_writer::start_tag('div', ['class' => 'row mb-4']);
+foreach ($statistics as $statistic) {
+    echo html_writer::start_tag('div', ['class' => 'col-6 col-lg-3 mb-3']);
+    echo html_writer::start_tag('div', ['class' => 'card h-100']);
+    echo html_writer::start_tag('div', ['class' => 'card-body text-center']);
+    echo html_writer::tag('div', format_int($statistic['count']), ['class' => 'h2 mb-1']);
+    echo html_writer::tag('div', s($statistic['label']), ['class' => 'text-muted']);
+    echo html_writer::end_tag('div');
+    echo html_writer::end_tag('div');
+    echo html_writer::end_tag('div');
+}
+echo html_writer::end_tag('div');
+
 $links = [
     [
         'title' => get_string('useradministration', 'local_onlineinstitute'),
