@@ -180,4 +180,25 @@ final class provider_test extends \advanced_testcase {
         $this->assertSame((int)$otherlearner->id, (int)$auditrecord->learnerid);
     }
 
+
+    /**
+     * Deleting a learner who is a party to the relationship removes that link.
+     */
+    public function test_delete_data_for_user_removes_relationship_for_learner_party(): void {
+        global $DB;
+
+        $this->resetAfterTest();
+        $guardian = $this->getDataGenerator()->create_user();
+        $learner = $this->getDataGenerator()->create_user();
+        $creator = $this->getDataGenerator()->create_user();
+        $verifier = $this->getDataGenerator()->create_user();
+        $id = $this->create_relationship($guardian->id, $learner->id, $creator->id, $verifier->id);
+
+        \\local_onlineinstitute\\privacy\\provider::delete_data_for_user(
+            $this->approved_system_contextlist($learner)
+        );
+
+        $this->assertFalse($DB->record_exists('local_oi_guardian', ['id' => $id]));
+    }
+
 }
