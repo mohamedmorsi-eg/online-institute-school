@@ -146,3 +146,13 @@ $string['guardianrelationshiprejected'] = 'The relationship was rejected.';
 $string['privacy:metadata:local_oi_guardian:verificationstatus'] = 'The review state of the relationship: pending, verified, or rejected.';
 $string['privacy:metadata:local_oi_guardian:verifiedby'] = 'The identifier of the administrator who recorded the review decision.';
 $string['privacy:metadata:local_oi_guardian:timeverified'] = 'The time when the review decision was recorded.';
+
+
+$string['guardianportal'] = 'Guardian portal';
+$string['guardianportalprivacy'] = 'This portal shows learners linked to your account after administrative verification, and completion status for courses connected to their grade cohorts. It does not show grades, messages, or submissions.';
+$string['guardianportalnochildren'] = 'There are no verified learner relationships linked to your account. If you are a guardian, contact the institute administration to review the relationship.';
+$string['guardianportalnocourses'] = 'There are currently no active courses linked to this learner’s grade cohorts.';
+$string['guardianportalcompletion'] = 'Course completion status';
+$string['guardianportalnottracked'] = 'Completion tracking is disabled';
+$string['guardianportalcompleted'] = 'Completed';
+$string['guardianportalinprogress'] = 'In progress';
