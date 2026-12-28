@@ -11,6 +11,8 @@ fi
 
 COMPOSE=(docker compose --env-file .env -f infra/dev/compose.yaml --profile moodle)
 
+bash scripts/configure-onlineinstitute-phpunit.sh
+
 echo "Checking isolated Moodle PHPUnit configuration..."
 VALIDATION_PHP="$(cat <<'PHP'
 define('CLI_SCRIPT', true);
