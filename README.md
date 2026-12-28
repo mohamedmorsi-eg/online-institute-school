@@ -88,3 +88,7 @@ After deploying the custom plugin files, run `bash scripts/audit-moodle-foundati
 ## Aggregate academic progress reports
 
 The Online Institute plugin includes a capability-gated, read-only academic report at `/local/onlineinstitute/reports.php`. It summarises active enrolments and course completion for a selected institute grade cohort, without listing learner identities or individual results. Completion rates are only meaningful when Moodle course completion tracking is enabled. Runtime verification against synthetic Moodle data is still required.
+
+## Guardian relationship registry
+
+After deploying the plugin update, users with `local/onlineinstitute:manageguardians` and `moodle/user:viewdetails` can open `/local/onlineinstitute/guardian_relationships.php` from the account gateway. The page records guardian/learner links using existing local Moodle usernames, prevents duplicate pairs, and permits multiple guardians and learners per relationship network. It does not create accounts or grant guardians access to learner data. Verify identity, legal authority, and consent under institute policy before adding a relationship. The plugin Privacy API describes, exports, and deletes relationship data for either linked account.
