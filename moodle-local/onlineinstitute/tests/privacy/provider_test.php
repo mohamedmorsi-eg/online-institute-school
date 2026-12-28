@@ -6,13 +6,9 @@ namespace local_onlineinstitute\privacy;
 use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\Attributes\Group;
 
-/**
- * Privacy provider tests for Online Institute guardian relationships.
- *
- * @package    local_onlineinstitute
- * @copyright  2026 Online Institute
- * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
- */
+// Privacy provider tests for Online Institute guardian relationships.
+// Copyright 2026 Online Institute.
+// SPDX-License-Identifier: GPL-3.0-or-later.
 
 /**
  * Tests for the Online Institute privacy provider.
