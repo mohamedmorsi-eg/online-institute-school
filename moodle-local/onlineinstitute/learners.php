@@ -91,8 +91,14 @@ if (!$selectedcohort) {
     exit;
 }
 
-$params = ['cohortid' => $selectedcohort->id, 'guest' => 'guest', 'nologin' => 'nologin'];
-$where = 'cm.cohortid = :cohortid AND u.deleted = 0 AND u.username <> :guest AND u.auth <> :nologin';
+$adminids = array_keys(get_admins());
+list($admincondition, $adminparams) = $DB->get_in_or_equal($adminids, SQL_PARAMS_NAMED, 'siteadmin', false);
+$params = array_merge(
+    ['cohortid' => $selectedcohort->id, 'guest' => 'guest', 'nologin' => 'nologin'],
+    $adminparams
+);
+$where = 'cm.cohortid = :cohortid AND u.deleted = 0 AND u.username <> :guest AND u.auth <> :nologin'
+    . ' AND u.id ' . $admincondition;
 if ($search !== '') {
     $where .= ' AND (' . $DB->sql_like('u.username', ':searchusername', false)
         . ' OR ' . $DB->sql_like('u.firstname', ':searchfirstname', false)
@@ -127,7 +133,7 @@ if (!$users) {
         get_string('fullname'),
         get_string('username'),
         get_string('email'),
-        get_string('status'),
+        get_string('accountstatus', 'local_onlineinstitute'),
     ];
     foreach ($users as $user) {
         $profileurl = new moodle_url('/user/profile.php', ['id' => $user->id]);
