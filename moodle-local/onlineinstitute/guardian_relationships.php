@@ -68,6 +68,9 @@ if ($action === 'add') {
                 'guardianid' => $guardian->id,
                 'learnerid' => $learner->id,
                 'relationship' => $relationship,
+                'verificationstatus' => 'pending',
+                'verifiedby' => 0,
+                'timeverified' => 0,
                 'timecreated' => $now,
                 'timemodified' => $now,
                 'createdby' => $USER->id,
@@ -76,6 +79,19 @@ if ($action === 'add') {
             $noticeclass = 'success';
         }
     }
+} else if ($action === 'verify' || $action === 'reject') {
+    require_sesskey();
+    $id = required_param('id', PARAM_INT);
+    $relationshiprecord = $DB->get_record('local_oi_guardian', ['id' => $id], '*', MUST_EXIST);
+    $relationshiprecord->verificationstatus = ($action === 'verify') ? 'verified' : 'rejected';
+    $relationshiprecord->verifiedby = $USER->id;
+    $relationshiprecord->timeverified = time();
+    $relationshiprecord->timemodified = time();
+    $DB->update_record('local_oi_guardian', $relationshiprecord);
+    $notice = ($action === 'verify')
+        ? get_string('guardianrelationshipverified', 'local_onlineinstitute')
+        : get_string('guardianrelationshiprejected', 'local_onlineinstitute');
+    $noticeclass = ($action === 'verify') ? 'success' : 'warning';
 } else if ($action === 'delete') {
     require_sesskey();
     $id = required_param('id', PARAM_INT);
@@ -147,7 +163,7 @@ echo html_writer::tag('button', get_string('guardianrelationshipsave', 'local_on
 ]);
 echo html_writer::end_tag('form');
 
-$sql = "SELECT rel.id, rel.relationship, rel.timecreated,
+$sql = "SELECT rel.id, rel.relationship, rel.verificationstatus, rel.timecreated,
                g.username AS guardianusername, g.firstname AS guardianfirstname, g.lastname AS guardianlastname,
                l.username AS learnerusername, l.firstname AS learnerfirstname, l.lastname AS learnerlastname
           FROM {local_oi_guardian} rel
@@ -165,6 +181,7 @@ if (!$relationships) {
         get_string('guardianusername', 'local_onlineinstitute'),
         get_string('learnerusername', 'local_onlineinstitute'),
         get_string('guardianrelationshiptype', 'local_onlineinstitute'),
+        get_string('guardianrelationshipverification', 'local_onlineinstitute'),
         get_string('actions'),
     ];
     $table->attributes['class'] = 'generaltable table table-striped';
@@ -188,11 +205,45 @@ if (!$relationships) {
             'post',
             ['class' => 'btn btn-secondary']
         );
+
+        $statuslabel = get_string(
+            'guardianrelationshipstatus_' . $relationshiprecord->verificationstatus,
+            'local_onlineinstitute'
+        );
+        $actionbuttons = [];
+        if ($relationshiprecord->verificationstatus !== 'verified') {
+            $verifyurl = new moodle_url($PAGE->url, [
+                'action' => 'verify',
+                'id' => $relationshiprecord->id,
+                'sesskey' => sesskey(),
+            ]);
+            $actionbuttons[] = $OUTPUT->single_button(
+                $verifyurl,
+                get_string('guardianrelationshipverify', 'local_onlineinstitute'),
+                'post',
+                ['class' => 'btn btn-success']
+            );
+        }
+        if ($relationshiprecord->verificationstatus !== 'rejected') {
+            $rejecturl = new moodle_url($PAGE->url, [
+                'action' => 'reject',
+                'id' => $relationshiprecord->id,
+                'sesskey' => sesskey(),
+            ]);
+            $actionbuttons[] = $OUTPUT->single_button(
+                $rejecturl,
+                get_string('guardianrelationshipreject', 'local_onlineinstitute'),
+                'post',
+                ['class' => 'btn btn-warning']
+            );
+        }
+        $actionbuttons[] = $delete;
         $table->data[] = [
             s($guardianname) . ' (' . s($relationshiprecord->guardianusername) . ')',
             s($learnername) . ' (' . s($relationshiprecord->learnerusername) . ')',
             get_string('guardianrelationship_' . $relationshiprecord->relationship, 'local_onlineinstitute'),
-            $delete,
+            $statuslabel,
+            implode(' ', $actionbuttons),
         ];
     }
     echo html_writer::table($table);
