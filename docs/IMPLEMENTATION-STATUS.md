@@ -42,7 +42,7 @@ These are user-reported state; repository automation has not independently inspe
 - Dedicated account creation and management workflows for learners and teachers; both directories are read-only, and account creation still uses Moodle core tools.
 - Full consent-evidence capture and legal-authority workflow remain unimplemented. A scoped guardian portal now exists for learners with administratively verified relationships; it shows cohort-linked courses and completion status only, not grades, messages, or submissions. Relationship runtime, privacy export/deletion, and permission tests remain pending.
 - A reviewed role-capability matrix and end-to-end enrolment acceptance tests.
-- Attendance tracking, recurring weekly timetable automation, academic-year/term automation, and messaging. The timetable module currently creates one-off course calendar events; it does not yet generate recurring lesson series or capture attendance. The new academic report is an initial aggregate enrolment/completion summary, not a full assessment or gradebook report.
+- Attendance runtime integration and setup, recurring weekly timetable automation, academic-year/term automation, and messaging. A pinned installer script is provided for the upstream Attendance activity plugin release supporting Moodle 5.3, but it has not been run or installed in the development Moodle instance. The timetable module currently creates one-off course calendar events; it does not yet generate recurring lesson series or capture attendance. The new academic report is an initial aggregate enrolment/completion summary, not a full assessment or gradebook report.
 - BigBlueButton integration, recording retention/access controls, and end-to-end session testing.
 - Payment provider integration.
 - Final custom visual design and RTL/mobile accessibility QA.
@@ -263,3 +263,24 @@ php local/onlineinstitute/cli/audit_timetable_events.php
 ```
 
 The audit checks institute timetable events for missing/invalid courses, courses outside institute-managed categories, invalid start times/durations, and overlapping institute lesson events in the same course. It prints event IDs and issue codes only. It does not change Moodle records and is included in the consolidated foundation audit wrapper.
+
+## Attendance activity integration (external Moodle plugin)
+
+Attendance is integrated by using the maintained upstream `mod_attendance` activity rather than introducing a second attendance database and privacy model in this local plugin. The Moodle Marketplace currently lists release `2026111201` as stable and supporting Moodle 5.3, with automated plugin test results reporting no problems. The repository tag resolves to pinned commit `77b6d766b86711f134c0f5aef9457c5c12bf430f`.
+
+Install the pinned source into the local Moodle checkout:
+
+```bash
+bash scripts/install-attendance-plugin.sh
+```
+
+The installer refuses to overwrite an existing `mod/attendance` directory, checks out the exact commit, verifies the plugin component/version metadata, and does not run Moodle upgrade automatically. Then run the standard upgrade and cache purge inside the Moodle container:
+
+```bash
+docker compose --env-file .env -f infra/dev/compose.yaml --profile moodle exec -T moodle php admin/cli/upgrade.php --non-interactive
+docker compose --env-file .env -f infra/dev/compose.yaml --profile moodle exec -T moodle php admin/cli/purge_caches.php
+```
+
+After installation, add an Attendance activity inside each relevant course and configure its sessions/status set according to the institute attendance policy. Review teacher capabilities and learner self-marking settings before enabling them. The upstream plugin supports present, absent, late, and excused statuses and provides attendance reports. This project has not yet installed, configured, or runtime-tested the external activity; no real attendance records should be entered until permissions, privacy, and retention policy are reviewed.
+
+Upstream references: [Moodle Marketplace Attendance](https://marketplace.moodle.com/plugins/mod_attendance) and [maintainer repository](https://github.com/danmarsden/moodle-mod_attendance).
