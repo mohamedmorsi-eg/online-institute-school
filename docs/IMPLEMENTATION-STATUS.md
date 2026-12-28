@@ -19,7 +19,7 @@ These are user-reported state; repository automation has not independently inspe
 - theme_onlineinstitute starter theme inheriting from Boost, with initial responsive styling. Final branding, RTL and accessibility review remain pending.
 - Deployment scripts to copy custom code into Moodle, run the Moodle upgrade CLI, and purge caches.
 - Read-only academic category audit and repeatable category reconciliation commands.
-- Authenticated management dashboard linking to Moodle's native user, course, cohort, and role administration pages.
+- Authenticated management dashboard with aggregate counts for non-deleted accounts, courses, course categories, and cohorts, plus links to Moodle's native user, course, cohort, and role administration pages. The counts are read-only and do not expose individual user records.
 - Repeatable provision_roles.php command defining course-level learner and teacher role templates using Moodle's student and editingteacher archetypes. It does not assign users, enrol anyone, or overwrite existing roles.
 
 ## Not yet implemented or verified
