@@ -207,3 +207,7 @@ bash scripts/audit-moodle-foundation.sh
 ```
 
 The wrapper runs the academic-category, course-catalogue, and cohort-to-course enrolment audits inside the Moodle container. All three are read-only. A non-zero result stops the wrapper and identifies the audit that needs attention. It does not provision missing records or modify the database.
+
+## Bulk account creation through Moodle core
+
+The account gateway now displays Moodle's native bulk user upload page only when the current user has the system-level `moodle/site:uploadusers` capability. Moodle's built-in upload workflow supports CSV-based user creation and optional course/cohort enrolment fields. Review Moodle's preview carefully and use the default add-new-only behaviour unless a separately reviewed update policy is required. This is an integration with Moodle core, not a custom account-creation workflow. Do not upload real learner records until privacy, access, and account recovery processes are approved.
