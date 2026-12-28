@@ -67,3 +67,8 @@ The privacy provider now distinguishes relationship parties from audit actors. D
 ## Timetable input validation correction (0.5.26)
 
 The lesson scheduling form now uses valid PHP regular expressions for the ISO date (`YYYY-MM-DD`) and 24-hour time (`HH:MM`) inputs. The previous patterns were over-escaped and could reject correctly formatted values. Repository CI syntax checks do not exercise the form against Moodle; submit, timezone, overlap, and deletion behaviour still require runtime verification.
+
+
+## Bulk privacy deletion regression coverage (0.5.27)
+
+A fourth PHPUnit regression test exercises Moodle's approved-user-list deletion path with three approved users in one batch: a guardian party, a relationship creator, and a verifier. It asserts that the relationship involving the guardian is deleted, while an unrelated family relationship is retained and both audit-actor references are anonymised. The Moodle PHPUnit suite has not yet been run; the test must be executed in the Moodle 5.3.2 development environment before this privacy change is accepted.
