@@ -44,6 +44,11 @@ echo html_writer::end_tag('div');
 
 $links = [
     [
+        'title' => get_string('accountmanagement', 'local_onlineinstitute'),
+        'description' => get_string('accountmanagement_desc', 'local_onlineinstitute'),
+        'url' => new moodle_url('/local/onlineinstitute/accounts.php'),
+    ],
+    [
         'title' => get_string('useradministration', 'local_onlineinstitute'),
         'description' => get_string('useradministration_desc', 'local_onlineinstitute'),
         'url' => new moodle_url('/admin/user.php'),
