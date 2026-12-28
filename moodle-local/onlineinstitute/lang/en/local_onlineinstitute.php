@@ -60,6 +60,7 @@ $string['guardianaccounts'] = 'Guardian accounts';
 $string['guardianaccounts_desc'] = 'Manage guardian accounts using Moodle core tools; linking a guardian to a learner is not available yet.';
 $string['accountworkflow_notice'] = 'This gateway organises access to Moodle core tools. It does not create custom account types, assign roles, or enrol users automatically. Do not use real learner data before privacy review and testing are complete.';
 $string['createaccount'] = 'Create Moodle account';
+$string['uploadusers'] = 'Bulk upload user accounts (CSV)';
 $string['browseaccounts'] = 'Browse user accounts';
 $string['managecohorts'] = 'Manage user cohorts';
 $string['accounttools'] = 'Account tools';
