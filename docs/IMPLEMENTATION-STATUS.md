@@ -77,3 +77,8 @@ A fourth PHPUnit regression test exercises Moodle's approved-user-list deletion 
 ## Moodle PHPUnit execution path (0.5.28)
 
 The privacy test class now follows Moodle's test discovery convention: the `provider_test.php` filename has a matching `provider_test` class in the `local_onlineinstitute\\privacy` namespace. A repository script now validates that Moodle has a separate PHPUnit table prefix and dataroot, initializes the isolated test environment, and runs the plugin privacy test file. This provides a repeatable runtime test command; the tests are not claimed as passed until that command has actually completed in the user's Moodle container.
+
+
+## Learner-party privacy regression coverage (0.5.29)
+
+The privacy provider test suite now checks deletion of both relationship parties independently: deleting a guardian or deleting a learner removes the corresponding relationship. This complements the creator/verifier anonymisation tests and the bulk approved-user-list test. Runtime execution remains pending until the isolated PHPUnit runner is executed in the Moodle development container.
