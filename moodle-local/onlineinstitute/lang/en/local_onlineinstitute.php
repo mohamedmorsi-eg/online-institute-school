@@ -133,3 +133,16 @@ $string['privacy:metadata:local_oi_guardian:relationship'] = 'The declared relat
 $string['privacy:metadata:local_oi_guardian:timecreated'] = 'The time when the relationship was created.';
 $string['privacy:metadata:local_oi_guardian:timemodified'] = 'The time when the relationship was last modified.';
 $string['privacy:metadata:local_oi_guardian:createdby'] = 'The identifier of the administrator who created the relationship.';
+
+
+$string['guardianrelationshipverification'] = 'Verification status';
+$string['guardianrelationshipstatus_pending'] = 'Pending review';
+$string['guardianrelationshipstatus_verified'] = 'Administratively verified';
+$string['guardianrelationshipstatus_rejected'] = 'Rejected';
+$string['guardianrelationshipverify'] = 'Approve after verification';
+$string['guardianrelationshipreject'] = 'Reject relationship';
+$string['guardianrelationshipverified'] = 'The relationship was approved after administrative review.';
+$string['guardianrelationshiprejected'] = 'The relationship was rejected.';
+$string['privacy:metadata:local_oi_guardian:verificationstatus'] = 'The review state of the relationship: pending, verified, or rejected.';
+$string['privacy:metadata:local_oi_guardian:verifiedby'] = 'The identifier of the administrator who recorded the review decision.';
+$string['privacy:metadata:local_oi_guardian:timeverified'] = 'The time when the review decision was recorded.';
