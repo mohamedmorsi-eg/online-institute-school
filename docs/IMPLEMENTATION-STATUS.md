@@ -32,6 +32,7 @@ These are user-reported state; repository automation has not independently inspe
 - Preview-first individual enrolment CLI for existing local learner/teacher accounts, using the Moodle manual enrolment plugin API and only the Online Institute learner/teacher roles. It requires an existing enabled manual enrolment instance and an explicit `--apply` flag.
 - Preview-first course-shell provisioning CLI. It resolves existing categories by stable idnumber, validates the complete CSV before writes, creates missing six-section Topics courses only with `--apply`, and leaves existing courses untouched.
 - Read-only academic progress report page. It aggregates active enrolments and completed-course counts for a selected institute grade cohort, only shows courses linked through cohort enrolment, and is gated by `local/onlineinstitute:viewacademicreports`. It does not expose learner names or individual records.
+- Initial guardian-to-learner relationship registry with a dedicated database table, manager-only add/list/delete page, local-account eligibility checks, duplicate prevention, and Moodle Privacy API metadata/export/deletion support for both linked users and the creating administrator.
 
 ## Not yet implemented or verified
 
@@ -39,7 +40,7 @@ These are user-reported state; repository automation has not independently inspe
 - The new read-only cohort enrolment audit has passed repository syntax/CI checks but still needs to be run against the development Moodle database.
 - The individual learner/teacher enrolment CLI has passed repository PHP syntax checks; it still needs runtime testing with synthetic accounts in the development Moodle database.
 - Dedicated account creation and management workflows for learners and teachers; both directories are read-only, and account creation still uses Moodle core tools.
-- Guardian-to-learner relationship model, privacy-aware export/deletion, and scoped guardian portal. Guardian account navigation exists, but relationship management does not.
+- Scoped guardian portal and verified consent/authority workflow remain unimplemented. The new relationship registry is administrative only and does not grant guardians access to learner records, grades, messages, or courses. Relationship runtime, privacy export/deletion, and permission tests remain pending.
 - A reviewed role-capability matrix and end-to-end enrolment acceptance tests.
 - Academic-year/term automation, timetable, attendance, and messaging. The new academic report is an initial aggregate enrolment/completion summary, not a full assessment or gradebook report.
 - BigBlueButton integration, recording retention/access controls, and end-to-end session testing.
@@ -220,3 +221,11 @@ The account gateway now displays Moodle's native bulk user upload page only when
 The management dashboard displays an academic reports link only to users with `local/onlineinstitute:viewacademicreports`. Open `/local/onlineinstitute/reports.php`, choose one of the institute's system-level grade cohorts, and review its cohort-linked courses, active enrolments, completed learners, and completion rate where course completion tracking is enabled.
 
 The report reads Moodle's cohort enrolment, user enrolment, and course completion records. It displays aggregate counts only; it does not list learner names or individual results. Completion rates are not meaningful when completion tracking is disabled, and the page labels that state explicitly. It does not create or modify courses, enrolments, completion settings, or learner records. Runtime and permission tests with synthetic data remain pending.
+
+## Guardian-to-learner relationship registry
+
+The plugin now defines the `local_oi_guardian` table in `db/install.xml` and creates it on upgrade through `db/upgrade.php`. The manager-only page `/local/onlineinstitute/guardian_relationships.php` is linked from the account gateway for users with `local/onlineinstitute:manageguardians` and `moodle/user:viewdetails`.
+
+An administrator can record a relationship by entering the local Moodle usernames of a guardian and learner and choosing a relationship type. The workflow rejects missing, identical, suspended, guest, no-login, and site-administrator accounts and prevents duplicate guardian/learner pairs. It supports multiple learners per guardian and multiple guardians per learner. It does not create accounts, infer legal authority, collect consent evidence, or grant portal/course/grade/message access. The administrator must independently verify identity, authority, and required consent before recording a relationship.
+
+The privacy provider now describes the relationship table and supports user-context discovery, data export, deletion for one user, deletion for all users in the system context, and deletion for approved user lists. A privacy deletion for either linked account removes the relationship row, which also removes that association from the other account. This requires privacy API runtime verification before production use.
