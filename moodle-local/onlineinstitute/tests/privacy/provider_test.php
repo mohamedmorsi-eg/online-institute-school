@@ -12,7 +12,7 @@
 /**
  * Tests for the Online Institute privacy provider.
  *
- * @covers \\local_onlineinstitute\\privacy\\provider
+ * @covers \local_onlineinstitute\privacy\provider
  */
 final class local_onlineinstitute_privacy_provider_test extends advanced_testcase {
 
@@ -51,13 +51,13 @@ final class local_onlineinstitute_privacy_provider_test extends advanced_testcas
      * Build an approved system-context request for one user.
      *
      * @param stdClass $user
-     * @return \\core_privacy\\local\\request\\approved_contextlist
+     * @return \core_privacy\local\request\approved_contextlist
      */
-    private function approved_system_contextlist(stdClass $user): \\core_privacy\\local\\request\\approved_contextlist {
-        return new \\core_privacy\\local\\request\\approved_contextlist(
+    private function approved_system_contextlist(stdClass $user): \core_privacy\local\request\approved_contextlist {
+        return new \core_privacy\local\request\approved_contextlist(
             $user,
             'local_onlineinstitute',
-            [\\context_system::instance()->id]
+            [\context_system::instance()->id]
         );
     }
 
@@ -74,7 +74,7 @@ final class local_onlineinstitute_privacy_provider_test extends advanced_testcas
         $verifier = $this->getDataGenerator()->create_user();
         $id = $this->create_relationship($guardian->id, $learner->id, $creator->id, $verifier->id);
 
-        \\local_onlineinstitute\\privacy\\provider::delete_data_for_user(
+        \local_onlineinstitute\privacy\provider::delete_data_for_user(
             $this->approved_system_contextlist($creator)
         );
 
@@ -98,7 +98,7 @@ final class local_onlineinstitute_privacy_provider_test extends advanced_testcas
         $verifier = $this->getDataGenerator()->create_user();
         $id = $this->create_relationship($guardian->id, $learner->id, $creator->id, $verifier->id);
 
-        \\local_onlineinstitute\\privacy\\provider::delete_data_for_user(
+        \local_onlineinstitute\privacy\provider::delete_data_for_user(
             $this->approved_system_contextlist($verifier)
         );
 
@@ -122,7 +122,7 @@ final class local_onlineinstitute_privacy_provider_test extends advanced_testcas
         $verifier = $this->getDataGenerator()->create_user();
         $id = $this->create_relationship($guardian->id, $learner->id, $creator->id, $verifier->id);
 
-        \\local_onlineinstitute\\privacy\\provider::delete_data_for_user(
+        \local_onlineinstitute\privacy\provider::delete_data_for_user(
             $this->approved_system_contextlist($guardian)
         );
 
