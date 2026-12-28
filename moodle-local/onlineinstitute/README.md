@@ -1,11 +1,13 @@
 # local_onlineinstitute
 
-Reserved for the school administration plugin.
+Site-level administration plugin for the Online Institute Moodle installation.
 
-Planned responsibilities:
-- Academic year/term configuration where native Moodle structures are insufficient
-- Controlled stage/grade metadata
-- School-specific administrative workflows
-- Integration settings that belong to this site-level plugin
+Current responsibilities:
+- Academic year and current-term settings.
+- Separate system-context capabilities for learner, teacher, guardian, and academic-report administration.
+- An authenticated initial dashboard linking to Moodle's native user, course, and cohort administration tools.
+- Read-only academic category audit and carefully reviewed category reconciliation CLI tools.
 
-Do not add plugin schema or a version file until the Moodle release is pinned in ADR-002.
+The plugin currently does not maintain a custom learner/guardian relationship table, create school-specific user roles, enrol learners, or provide dedicated user-registration workflows. These must be implemented with Moodle APIs and an appropriate privacy provider before collecting real learner data.
+
+All schema changes must be versioned and accompanied by upgrade steps and privacy-provider coverage. Do not change Moodle core.
