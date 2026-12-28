@@ -31,6 +31,7 @@ These are user-reported state; repository automation has not independently inspe
 - Read-only cohort enrolment audit CLI reporting course/cohort/role mappings, instance status, cohort member counts, active course-enrolment counts, and missing or non-local references. It does not modify Moodle records.
 - Preview-first individual enrolment CLI for existing local learner/teacher accounts, using the Moodle manual enrolment plugin API and only the Online Institute learner/teacher roles. It requires an existing enabled manual enrolment instance and an explicit `--apply` flag.
 - Preview-first course-shell provisioning CLI. It resolves existing categories by stable idnumber, validates the complete CSV before writes, creates missing six-section Topics courses only with `--apply`, and leaves existing courses untouched.
+- Read-only academic progress report page. It aggregates active enrolments and completed-course counts for a selected institute grade cohort, only shows courses linked through cohort enrolment, and is gated by `local/onlineinstitute:viewacademicreports`. It does not expose learner names or individual records.
 
 ## Not yet implemented or verified
 
@@ -40,7 +41,7 @@ These are user-reported state; repository automation has not independently inspe
 - Dedicated account creation and management workflows for learners and teachers; both directories are read-only, and account creation still uses Moodle core tools.
 - Guardian-to-learner relationship model, privacy-aware export/deletion, and scoped guardian portal. Guardian account navigation exists, but relationship management does not.
 - A reviewed role-capability matrix and end-to-end enrolment acceptance tests.
-- Academic-year/term automation, timetable, attendance, reporting, and messaging.
+- Academic-year/term automation, timetable, attendance, and messaging. The new academic report is an initial aggregate enrolment/completion summary, not a full assessment or gradebook report.
 - BigBlueButton integration, recording retention/access controls, and end-to-end session testing.
 - Payment provider integration.
 - Final custom visual design and RTL/mobile accessibility QA.
@@ -213,3 +214,9 @@ The wrapper runs the academic-category, course-catalogue, and cohort-to-course e
 ## Bulk account creation through Moodle core
 
 The account gateway now displays Moodle's native bulk user upload page only when the current user has the system-level `moodle/site:uploadusers` capability. Moodle's built-in upload workflow supports CSV-based user creation and optional course/cohort enrolment fields. Review Moodle's preview carefully and use the default add-new-only behaviour unless a separately reviewed update policy is required. This is an integration with Moodle core, not a custom account-creation workflow. Do not upload real learner records until privacy, access, and account recovery processes are approved.
+
+## Academic progress report (aggregate, read-only)
+
+The management dashboard displays an academic reports link only to users with `local/onlineinstitute:viewacademicreports`. Open `/local/onlineinstitute/reports.php`, choose one of the institute's system-level grade cohorts, and review its cohort-linked courses, active enrolments, completed learners, and completion rate where course completion tracking is enabled.
+
+The report reads Moodle's cohort enrolment, user enrolment, and course completion records. It displays aggregate counts only; it does not list learner names or individual results. Completion rates are not meaningful when completion tracking is disabled, and the page labels that state explicitly. It does not create or modify courses, enrolments, completion settings, or learner records. Runtime and permission tests with synthetic data remain pending.
