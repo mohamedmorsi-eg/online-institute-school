@@ -15,6 +15,7 @@ $canmanagelearners = has_capability('local/onlineinstitute:managelearners', $sys
 $canmanageteachers = has_capability('local/onlineinstitute:manageteachers', $systemcontext);
 $canmanageguardians = has_capability('local/onlineinstitute:manageguardians', $systemcontext);
 $cancreateusers = has_capability('moodle/user:create', $systemcontext);
+$canuploadusers = has_capability('moodle/site:uploadusers', $systemcontext);
 $canviewusers = has_capability('moodle/user:viewdetails', $systemcontext);
 
 $PAGE->set_context($systemcontext);
@@ -66,6 +67,12 @@ if ($cancreateusers) {
     $actions[] = [
         'label' => get_string('createaccount', 'local_onlineinstitute'),
         'url' => new moodle_url('/user/editadvanced.php', ['id' => -1]),
+    ];
+}
+if ($canuploadusers) {
+    $actions[] = [
+        'label' => get_string('uploadusers', 'local_onlineinstitute'),
+        'url' => new moodle_url('/admin/tool/uploaduser/index.php'),
     ];
 }
 if ($canmanagelearners && $canviewusers && has_capability('moodle/cohort:view', $systemcontext)) {
