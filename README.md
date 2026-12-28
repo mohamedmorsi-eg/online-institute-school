@@ -102,3 +102,5 @@ Guardians with at least one verified relationship see a Guardian Portal item in 
 ## Initial timetable management
 
 The manager-only `/local/onlineinstitute/schedule.php` page creates one-off lesson events in Moodle's native course calendar. It supports a title, optional plain-text notes, date, start time, and duration from 15 to 240 minutes. The page is limited to visible courses under institute categories with `OI-` category idnumbers. Course participants see calendar events according to Moodle's own course-calendar permissions. Managers can remove only the plugin's own lesson events. Recurring schedules, conflict detection, teacher/room allocation, and attendance are not implemented yet; runtime and timezone testing are pending.
+
+Run `php local/onlineinstitute/cli/audit_timetable_events.php` for a read-only check of missing course references, out-of-scope courses, invalid event durations, and overlapping institute lesson events. The consolidated foundation audit wrapper includes this check.
