@@ -180,3 +180,5 @@ $string['scheduledeleted'] = 'The lesson was deleted from the Moodle calendar.';
 $string['scheduledeletefailed'] = 'The lesson could not be deleted.';
 $string['scheduleeventnotmanaged'] = 'The selected calendar event is not a lesson managed by the institute plugin.';
 $string['scheduleopencalendar'] = 'Open Moodle Calendar';
+
+$string['scheduleoverlap'] = 'This time overlaps another scheduled lesson in the same course. Choose a different time.';
