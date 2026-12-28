@@ -39,5 +39,31 @@ function xmldb_local_onlineinstitute_upgrade(int $oldversion): bool {
         upgrade_plugin_savepoint(true, 2026122902, 'local', 'onlineinstitute');
     }
 
+    if ($oldversion < 2026122903) {
+        $table = new xmldb_table('local_oi_guardian');
+
+        $field = new xmldb_field('verificationstatus', XMLDB_TYPE_CHAR, '12', null, XMLDB_NOTNULL, null, 'pending', 'relationship');
+        if (!$dbman->field_exists($table, $field)) {
+            $dbman->add_field($table, $field);
+        }
+
+        $field = new xmldb_field('verifiedby', XMLDB_TYPE_INTEGER, '10', null, XMLDB_NOTNULL, null, '0', 'verificationstatus');
+        if (!$dbman->field_exists($table, $field)) {
+            $dbman->add_field($table, $field);
+        }
+
+        $field = new xmldb_field('timeverified', XMLDB_TYPE_INTEGER, '10', null, XMLDB_NOTNULL, null, '0', 'verifiedby');
+        if (!$dbman->field_exists($table, $field)) {
+            $dbman->add_field($table, $field);
+        }
+
+        $index = new xmldb_index('status_ix', XMLDB_INDEX_NOTUNIQUE, ['verificationstatus']);
+        if (!$dbman->index_exists($table, $index)) {
+            $dbman->add_index($table, $index);
+        }
+
+        upgrade_plugin_savepoint(true, 2026122903, 'local', 'onlineinstitute');
+    }
+
     return true;
 }
