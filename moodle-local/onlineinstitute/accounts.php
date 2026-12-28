@@ -68,6 +68,12 @@ if ($cancreateusers) {
         'url' => new moodle_url('/user/editadvanced.php', ['id' => -1]),
     ];
 }
+if ($canmanagelearners && $canviewusers && has_capability('moodle/cohort:view', $systemcontext)) {
+    $actions[] = [
+        'label' => get_string('learnerdirectory', 'local_onlineinstitute'),
+        'url' => new moodle_url('/local/onlineinstitute/learners.php'),
+    ];
+}
 if ($canviewusers) {
     $actions[] = [
         'label' => get_string('browseaccounts', 'local_onlineinstitute'),
