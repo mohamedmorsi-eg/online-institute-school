@@ -42,3 +42,8 @@ Administration, teachers, students, parent/guardian portal, academic structure, 
 ## Grade cohort membership import
 
 A preview-first CLI accepts a CSV with the exact header `cohort_idnumber,username`. It validates every row against existing system-level Online Institute cohorts and active local Moodle accounts before writing anything. Run without `--apply` to preview; pass `--apply` only after reviewing the result. It never creates users or cohorts, removes memberships, or changes course enrolments. See `moodle-local/onlineinstitute/cli/import_grade_cohort_members.php`.
+
+
+## Cohort-to-course enrolment mapping
+
+The `provision_cohort_course_enrolments.php` CLI accepts a CSV with the exact header `course_shortname,cohort_idnumber,role_shortname`. It validates all courses, locally managed system cohorts, roles, and course-level cohort-enrolment permissions before making changes. The default is a read-only preview. With `--apply`, it creates only missing Moodle cohort-enrolment instances through Moodle's cohort enrolment plugin API; that can enrol existing cohort members in the mapped courses. Existing instances are left unchanged. Review the mapping and preview output carefully before applying. See `moodle-local/onlineinstitute/cli/provision_cohort_course_enrolments.php`.
