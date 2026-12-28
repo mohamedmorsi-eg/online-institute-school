@@ -2,10 +2,10 @@
 // This file is part of Moodle - http://moodle.org/.
 
 /**
- * Provision one system cohort for each Online Institute grade.
+ * Preview or provision the 14 Online Institute system-level grade cohorts.
  *
- * Existing cohorts are never renamed, modified, or deleted. This command
- * creates missing cohorts only and never adds users to cohorts.
+ * Default mode is read-only. Pass --apply to create missing cohorts.
+ * Existing cohorts and all cohort memberships are left unchanged.
  *
  * @package    local_onlineinstitute
  * @copyright  2026 Online Institute
@@ -18,11 +18,25 @@ require(__DIR__ . '/../../../config.php');
 require_once($CFG->libdir . '/clilib.php');
 require_once($CFG->dirroot . '/cohort/lib.php');
 
+$longoptions = [
+    'apply' => false,
+    'help' => false,
+];
+[$options, $unrecognized] = cli_get_params($longoptions, ['h' => 'help']);
+if ($unrecognized) {
+    cli_error('Unknown option(s): ' . implode(', ', $unrecognized));
+}
+if (!empty($options['help'])) {
+    cli_writeln('Usage: php provision_grade_cohorts.php [--apply] [--help]');
+    cli_writeln('Default mode previews missing cohorts. --apply creates missing cohorts.');
+    exit(0);
+}
+
 $admins = get_admins();
 if (empty($admins)) {
     cli_error('No Moodle administrator account is available.');
 }
-\core\session\manager::set_user(reset($admins));
+\\core\\session\\manager::set_user(reset($admins));
 
 $systemcontext = context_system::instance();
 require_capability('moodle/cohort:manage', $systemcontext);
@@ -44,38 +58,70 @@ $grades = [
     ['name' => 'طلاب الصف الثالث الثانوي', 'idnumber' => 'OI-COHORT-SEC-03'],
 ];
 
-$created = 0;
+$todo = [];
 $existing = 0;
+$conflicts = [];
 
-try {
-    foreach ($grades as $grade) {
-        $byidnumber = $DB->get_record('cohort', [
-            'idnumber' => $grade['idnumber'],
-            'contextid' => $systemcontext->id,
-        ]);
+foreach ($grades as $grade) {
+    $matches = $DB->get_records('cohort', [
+        'idnumber' => $grade['idnumber'],
+        'contextid' => $systemcontext->id,
+    ], 'id ASC');
 
-        if ($byidnumber) {
-            if ($byidnumber->name !== $grade['name']) {
-                throw new RuntimeException(
-                    'Cohort idnumber "' . $grade['idnumber'] . '" is already used by "' .
-                    $byidnumber->name . '". Resolve this conflict manually; no existing cohort was changed.'
-                );
-            }
-            cli_writeln('Already exists (left unchanged): ' . $grade['name']);
+    if (count($matches) > 1) {
+        $conflicts[] = $grade['idnumber'] . ': duplicate system cohorts use this idnumber.';
+        continue;
+    }
+
+    if ($matches) {
+        $cohort = reset($matches);
+        if ($cohort->name !== $grade['name']) {
+            $conflicts[] = $grade['idnumber'] . ': existing cohort name differs; left untouched.';
+        } else if (!empty($cohort->component)) {
+            $conflicts[] = $grade['idnumber'] . ': existing cohort is managed by component ' .
+                $cohort->component . '; left untouched.';
+        } else {
+            cli_writeln('[EXISTS] ' . $grade['idnumber'] . ' | ' . $grade['name']);
             $existing++;
-            continue;
         }
+        continue;
+    }
 
-        if ($DB->record_exists('cohort', [
-            'name' => $grade['name'],
-            'contextid' => $systemcontext->id,
-        ])) {
-            throw new RuntimeException(
-                'A system cohort named "' . $grade['name'] .
-                '" already exists without the expected idnumber. Review it manually; no duplicate was created.'
-            );
-        }
+    if ($DB->record_exists('cohort', [
+        'name' => $grade['name'],
+        'contextid' => $systemcontext->id,
+    ])) {
+        $conflicts[] = $grade['idnumber'] . ': same name exists with a different idnumber; left untouched.';
+        continue;
+    }
 
+    $todo[] = $grade;
+    cli_writeln('[MISSING] ' . $grade['idnumber'] . ' | ' . $grade['name']);
+}
+
+if ($conflicts) {
+    cli_writeln('');
+    foreach ($conflicts as $conflict) {
+        cli_writeln('[CONFLICT] ' . $conflict);
+    }
+    cli_error('Preflight found conflicts. Nothing was created; resolve them manually first.');
+}
+
+cli_writeln('');
+cli_writeln('Expected cohorts: ' . count($grades));
+cli_writeln('Already present: ' . $existing);
+cli_writeln('Missing to create: ' . count($todo));
+
+if (empty($options['apply'])) {
+    cli_writeln('PREVIEW ONLY: no Moodle records were created or changed.');
+    cli_writeln('Review this output, then rerun with --apply to create only the missing cohorts.');
+    exit(0);
+}
+
+$transaction = $DB->start_delegated_transaction();
+$created = 0;
+try {
+    foreach ($todo as $grade) {
         $cohort = (object)[
             'name' => $grade['name'],
             'idnumber' => $grade['idnumber'],
@@ -84,14 +130,15 @@ try {
             'contextid' => $systemcontext->id,
         ];
         cohort_add_cohort($cohort);
-        cli_writeln('Created: ' . $grade['name'] . ' [' . $grade['idnumber'] . ']');
+        cli_writeln('[CREATED] ' . $grade['idnumber'] . ' | ' . $grade['name']);
         $created++;
     }
-
-    cli_writeln('');
-    cli_writeln('Grade cohort provisioning completed.');
-    cli_writeln('Created: ' . $created . '; already present: ' . $existing . '.');
-    cli_writeln('No users were added to cohorts and no existing cohorts were changed.');
+    $transaction->allow_commit();
 } catch (Throwable $e) {
-    cli_error($e->getMessage());
+    $transaction->rollback($e);
 }
+
+cli_writeln('');
+cli_writeln('Provisioning completed.');
+cli_writeln('Created: ' . $created . '; already present: ' . $existing . '.');
+cli_writeln('No users were added to cohorts and no existing cohorts or memberships were changed.');
