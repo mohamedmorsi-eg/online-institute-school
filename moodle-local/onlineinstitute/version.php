@@ -6,7 +6,7 @@
 defined('MOODLE_INTERNAL') || die();
 
 $plugin->component = 'local_onlineinstitute';
-$plugin->version   = 2026122915;
+$plugin->version   = 2026122916;
 $plugin->requires  = 2026100502; // Moodle 5.3.2.
 $plugin->maturity  = MATURITY_ALPHA;
-$plugin->release   = '0.5.21';
+$plugin->release   = '0.5.22';
