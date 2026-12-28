@@ -27,7 +27,7 @@ These are user-reported state; the repository automation has not yet inspected t
 
 ## Not yet implemented or verified
 
-- Automated reconciliation of the existing manually-created categories and course.
+- Automated category reconciliation CLI has been added, but has not yet been run against the live database. It matches categories by exact Arabic name and parent, adds stable idnumbers, and creates missing categories; it does not change courses.
 - Final custom visual design and full RTL/mobile accessibility QA.
 - Dedicated parent/guardian relationship model and scoped parent portal.
 - School-specific teacher/student workflows and role-capability matrix.
@@ -42,3 +42,14 @@ These are user-reported state; the repository automation has not yet inspected t
 - Do not use real student data, real payment credentials, or production BBB credentials in Codespaces.
 - The deployment script does not select the new theme automatically; theme selection remains a deliberate admin action after visual review.
 - A successful CLI upgrade only confirms Moodle accepted the plugin/theme code; it does not mean the full school platform is complete.
+
+
+## Category reconciliation command
+
+After deploying the plugin, inspect the exact category names in Moodle before running the reconciliation command. Then run from the Moodle container:
+
+```bash
+php local/onlineinstitute/cli/provision_academic_structure.php
+```
+
+The script is designed to be repeatable and does not delete categories or modify courses. If a category name differs from the expected Arabic name, review the script's proposed structure before execution to avoid creating a parallel category.
