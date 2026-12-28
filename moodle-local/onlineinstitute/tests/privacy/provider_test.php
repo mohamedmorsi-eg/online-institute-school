@@ -194,7 +194,7 @@ final class provider_test extends \advanced_testcase {
         $verifier = $this->getDataGenerator()->create_user();
         $id = $this->create_relationship($guardian->id, $learner->id, $creator->id, $verifier->id);
 
-        \\local_onlineinstitute\\privacy\\provider::delete_data_for_user(
+        \local_onlineinstitute\\privacy\\provider::delete_data_for_user(
             $this->approved_system_contextlist($learner)
         );
 
