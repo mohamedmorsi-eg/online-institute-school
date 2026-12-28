@@ -28,10 +28,10 @@ $string['viewacademicreports'] = 'View academic reports';
 
 $string['dashboard'] = 'Institute management dashboard';
 $string['dashboardintro'] = 'Review the platform overview and access the core Moodle administration tools.';
-$string['stat_users'] = 'Non-deleted accounts';
-$string['stat_courses'] = 'Courses';
-$string['stat_categories'] = 'Course categories';
-$string['stat_cohorts'] = 'User cohorts';
+$string['stat_users'] = 'All non-deleted Moodle accounts';
+$string['stat_courses'] = 'All Moodle courses';
+$string['stat_categories'] = 'All Moodle course categories';
+$string['stat_cohorts'] = 'All Moodle cohorts';
 $string['useradministration'] = 'User account management';
 $string['useradministration_desc'] = 'Create and manage learner, teacher, and guardian accounts using Moodle core tools.';
 $string['courseadministration'] = 'Course management';
@@ -41,7 +41,7 @@ $string['cohortadministration_desc'] = 'Manage Moodle user cohorts for future en
 $string['roleadministration'] = 'Role management';
 $string['roleadministration_desc'] = 'Review Moodle roles and their permissions before assigning institute roles to course participants.';
 $string['openmanagement'] = 'Open management';
-$string['dashboardnotice'] = 'This is an initial access dashboard for native Moodle tools. It does not automatically create accounts or link guardians to learners.';
+$string['dashboardnotice'] = 'These figures are site-wide Moodle totals, not Online Institute-only counts. This is an initial access dashboard for native Moodle tools; it does not automatically create accounts or link guardians to learners.';
 
 $string['role_learner'] = 'Online Institute learner';
 $string['role_learner_desc'] = 'Course-level learner role template for Online Institute courses.';
