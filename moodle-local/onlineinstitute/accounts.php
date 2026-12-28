@@ -93,6 +93,12 @@ if ($canmanageteachers && $canviewusers) {
         'url' => new moodle_url('/local/onlineinstitute/teachers.php'),
     ];
 }
+if (has_capability('local/onlineinstitute:manageschedule', $systemcontext)) {
+    $actions[] = [
+        'label' => get_string('schedulemanagement', 'local_onlineinstitute'),
+        'url' => new moodle_url('/local/onlineinstitute/schedule.php'),
+    ];
+}
 if ($canviewusers) {
     $actions[] = [
         'label' => get_string('browseaccounts', 'local_onlineinstitute'),
