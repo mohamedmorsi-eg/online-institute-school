@@ -128,4 +128,52 @@ final class local_onlineinstitute_privacy_provider_test extends advanced_testcas
 
         $this->assertFalse($DB->record_exists('local_oi_guardian', ['id' => $id]));
     }
+
+    /**
+     * Bulk deletion removes relationships for parties and anonymises audit actors.
+     */
+    public function test_delete_data_for_users_preserves_relationships_without_deleted_parties(): void {
+        global $DB;
+
+        $this->resetAfterTest();
+        $guardian = $this->getDataGenerator()->create_user();
+        $learner = $this->getDataGenerator()->create_user();
+        $creator = $this->getDataGenerator()->create_user();
+        $verifier = $this->getDataGenerator()->create_user();
+        $otherguardian = $this->getDataGenerator()->create_user();
+        $otherlearner = $this->getDataGenerator()->create_user();
+
+        $partyrelationshipid = $this->create_relationship(
+            $guardian->id,
+            $learner->id,
+            $creator->id,
+            $verifier->id
+        );
+        $auditrelationshipid = $this->create_relationship(
+            $otherguardian->id,
+            $otherlearner->id,
+            $creator->id,
+            $verifier->id
+        );
+
+        $approveduserlist = new \\core_privacy\\local\\request\\approved_userlist(
+            \\context_system::instance(),
+            'local_onlineinstitute',
+            [$guardian->id, $creator->id, $verifier->id]
+        );
+        \\local_onlineinstitute\\privacy\\provider::delete_data_for_users($approveduserlist);
+
+        $this->assertFalse($DB->record_exists('local_oi_guardian', ['id' => $partyrelationshipid]));
+        $auditrecord = $DB->get_record(
+            'local_oi_guardian',
+            ['id' => $auditrelationshipid],
+            '*',
+            MUST_EXIST
+        );
+        $this->assertSame(0, (int)$auditrecord->createdby);
+        $this->assertSame(0, (int)$auditrecord->verifiedby);
+        $this->assertSame((int)$otherguardian->id, (int)$auditrecord->guardianid);
+        $this->assertSame((int)$otherlearner->id, (int)$auditrecord->learnerid);
+    }
+
 }
