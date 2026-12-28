@@ -1,0 +1,130 @@
+/**
+ * Online Institute starter theme styles.
+ *
+ * This stylesheet intentionally builds on Boost rather than replacing Moodle
+ * components, preserving core accessibility and responsive behaviour.
+ */
+
+:root {
+    --oi-brand: #155eef;
+    --oi-brand-dark: #1247b8;
+    --oi-ink: #172b4d;
+    --oi-muted: #667085;
+    --oi-surface: #ffffff;
+    --oi-page: #f5f7fb;
+    --oi-border: #e4e7ec;
+    --oi-radius: 0.9rem;
+}
+
+body {
+    color: var(--oi-ink);
+    background: var(--oi-page);
+}
+
+#page,
+#page.drawers {
+    background: var(--oi-page);
+}
+
+.navbar {
+    min-height: 4.25rem;
+    background: var(--oi-surface);
+    border-bottom: 1px solid var(--oi-border);
+    box-shadow: 0 2px 12px rgb(16 24 40 / 4%);
+}
+
+.navbar .navbar-brand,
+.navbar .nav-link {
+    color: var(--oi-ink);
+    font-weight: 600;
+}
+
+#page-header {
+    padding-top: 1.5rem;
+    padding-bottom: 1rem;
+}
+
+#page-header h1,
+#page-header .h1 {
+    color: var(--oi-ink);
+    font-weight: 750;
+    letter-spacing: -0.025em;
+}
+
+.card,
+.block,
+.activity-item,
+.coursebox {
+    border: 1px solid var(--oi-border);
+    border-radius: var(--oi-radius);
+    box-shadow: 0 4px 18px rgb(16 24 40 / 4%);
+}
+
+.card-header {
+    background: transparent;
+    border-bottom-color: var(--oi-border);
+    font-weight: 700;
+}
+
+.btn-primary {
+    background-color: var(--oi-brand);
+    border-color: var(--oi-brand);
+    border-radius: 0.65rem;
+    font-weight: 650;
+}
+
+.btn-primary:hover,
+.btn-primary:focus {
+    background-color: var(--oi-brand-dark);
+    border-color: var(--oi-brand-dark);
+}
+
+.btn,
+.form-control,
+.custom-select {
+    border-radius: 0.65rem;
+}
+
+.form-control:focus,
+.custom-select:focus {
+    border-color: var(--oi-brand);
+    box-shadow: 0 0 0 0.2rem rgb(21 94 239 / 14%);
+}
+
+a {
+    color: var(--oi-brand);
+}
+
+a:hover,
+a:focus {
+    color: var(--oi-brand-dark);
+}
+
+.course-content .section.main {
+    padding: 1rem;
+    margin-bottom: 1rem;
+    background: var(--oi-surface);
+    border: 1px solid var(--oi-border);
+    border-radius: var(--oi-radius);
+}
+
+#region-main {
+    border: 0;
+    border-radius: var(--oi-radius);
+}
+
+@media (max-width: 767.98px) {
+    #page-header {
+        padding-top: 1rem;
+    }
+
+    .card,
+    .block,
+    .coursebox {
+        border-radius: 0.7rem;
+    }
+
+    #region-main {
+        padding: 0.75rem;
+    }
+}
