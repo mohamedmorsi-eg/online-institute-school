@@ -14,6 +14,8 @@ namespace local_onlineinstitute\privacy;
 /**
  * Tests for the Online Institute privacy provider.
  *
+ * @group local_onlineinstitute
+ *
  * @covers \local_onlineinstitute\privacy\provider
  */
 final class provider_test extends \advanced_testcase {
