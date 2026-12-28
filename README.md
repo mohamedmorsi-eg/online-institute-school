@@ -132,3 +132,7 @@ The script will not overwrite an existing extension and validates the pinned sou
 The extension is not yet installed or runtime-tested in the development Moodle instance, and no live BBB server credentials have been configured. See `docs/IMPLEMENTATION-STATUS.md` for provider limits and acceptance checks.
 
 Official references: https://docs.moodle.org/503/en/BigBlueButtonBN and https://marketplace.moodle.com/plugins/bbbext_bnx
+
+## Learner self-service portal
+
+Enrolled learners with the `oi_learner` course role see a Learner Portal navigation item. The page lists only their own visible courses with an active enrolment and the institute learner role, shows whether course completion tracking is disabled/in progress/completed, and links to each course. It does not expose grades or other learners' information. This is a read-only starter portal and requires runtime permission testing with synthetic accounts before use.
