@@ -38,6 +38,9 @@ class provider implements
                 'guardianid' => 'privacy:metadata:local_oi_guardian:guardianid',
                 'learnerid' => 'privacy:metadata:local_oi_guardian:learnerid',
                 'relationship' => 'privacy:metadata:local_oi_guardian:relationship',
+                'verificationstatus' => 'privacy:metadata:local_oi_guardian:verificationstatus',
+                'verifiedby' => 'privacy:metadata:local_oi_guardian:verifiedby',
+                'timeverified' => 'privacy:metadata:local_oi_guardian:timeverified',
                 'timecreated' => 'privacy:metadata:local_oi_guardian:timecreated',
                 'timemodified' => 'privacy:metadata:local_oi_guardian:timemodified',
                 'createdby' => 'privacy:metadata:local_oi_guardian:createdby',
@@ -67,12 +70,14 @@ class provider implements
                         WHERE rel.guardianid = :guardianid
                            OR rel.learnerid = :learnerid
                            OR rel.createdby = :createdby
+                           OR rel.verifiedby = :verifiedby
                    )";
         $params = [
             'contextid' => $systemcontext->id,
             'guardianid' => $userid,
             'learnerid' => $userid,
             'createdby' => $userid,
+            'verifiedby' => $userid,
         ];
         $contextlist->add_from_sql($sql, $params);
         return $contextlist;
@@ -94,11 +99,12 @@ class provider implements
 
             $records = $DB->get_records_select(
                 'local_oi_guardian',
-                'guardianid = :guardianid OR learnerid = :learnerid OR createdby = :createdby',
+                'guardianid = :guardianid OR learnerid = :learnerid OR createdby = :createdby OR verifiedby = :verifiedby',
                 [
                     'guardianid' => $userid,
                     'learnerid' => $userid,
                     'createdby' => $userid,
+                    'verifiedby' => $userid,
                 ],
                 'id ASC'
             );
@@ -163,7 +169,9 @@ class provider implements
                 UNION
                 SELECT learnerid AS userid FROM {local_oi_guardian}
                 UNION
-                SELECT createdby AS userid FROM {local_oi_guardian}";
+                SELECT createdby AS userid FROM {local_oi_guardian}
+                UNION
+                SELECT verifiedby AS userid FROM {local_oi_guardian} WHERE verifiedby > 0";
         $userlist->add_from_sql('userid', $sql, []);
     }
 
@@ -188,11 +196,12 @@ class provider implements
         [$guardianinsql, $guardianparams] = $DB->get_in_or_equal($userids, SQL_PARAMS_NAMED, 'guardianid');
         [$learnerinsql, $learnerparams] = $DB->get_in_or_equal($userids, SQL_PARAMS_NAMED, 'learnerid');
         [$creatorinsql, $creatorparams] = $DB->get_in_or_equal($userids, SQL_PARAMS_NAMED, 'creatorid');
+        [$verifierinsql, $verifierparams] = $DB->get_in_or_equal($userids, SQL_PARAMS_NAMED, 'verifierid');
 
         $DB->delete_records_select(
             'local_oi_guardian',
-            "guardianid {$guardianinsql} OR learnerid {$learnerinsql} OR createdby {$creatorinsql}",
-            $guardianparams + $learnerparams + $creatorparams
+            "guardianid {$guardianinsql} OR learnerid {$learnerinsql} OR createdby {$creatorinsql} OR verifiedby {$verifierinsql}",
+            $guardianparams + $learnerparams + $creatorparams + $verifierparams
         );
     }
 }
