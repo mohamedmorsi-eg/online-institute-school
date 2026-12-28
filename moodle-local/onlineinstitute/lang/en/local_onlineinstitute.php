@@ -63,3 +63,15 @@ $string['createaccount'] = 'Create Moodle account';
 $string['browseaccounts'] = 'Browse user accounts';
 $string['managecohorts'] = 'Manage user cohorts';
 $string['accounttools'] = 'Account tools';
+
+$string['learnerdirectory'] = 'Learner directory by grade';
+$string['learnerdirectoryintro'] = 'Browse members of institute-managed grade cohorts and search by username, name, or email. This page is read-only.';
+$string['learnerdirectorynocohorts'] = 'No Online Institute grade cohorts were found. Provision the grade cohorts first.';
+$string['learnerdirectoryselectcohort'] = 'Select a grade to view the learners in its cohort.';
+$string['selectgradecohort'] = 'Select a grade...';
+$string['gradecohort'] = 'Grade';
+$string['searchaccounts'] = 'Search';
+$string['applyfilters'] = 'Apply';
+$string['learnerdirectoryempty'] = 'No learners match this grade and search.';
+$string['accountstatus_active'] = 'Active';
+$string['accountstatus_suspended'] = 'Suspended';
