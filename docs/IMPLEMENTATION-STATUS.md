@@ -44,7 +44,7 @@ These are user-reported state; repository automation has not independently inspe
 - Full consent-evidence capture and legal-authority workflow remain unimplemented. A scoped guardian portal now exists for learners with administratively verified relationships; it shows cohort-linked courses and completion status only, not grades, messages, or submissions. Relationship runtime, privacy export/deletion, and permission tests remain pending.
 - A reviewed role-capability matrix and end-to-end enrolment acceptance tests.
 - Attendance runtime integration and setup, recurring weekly timetable automation, academic-year/term automation, and messaging. A pinned installer script is provided for the upstream Attendance activity plugin release supporting Moodle 5.3, but it has not been run or installed in the development Moodle instance. The timetable module currently creates one-off course calendar events; it does not yet generate recurring lesson series or capture attendance. The new academic report is an initial aggregate enrolment/completion summary, not a full assessment or gradebook report.
-- BigBlueButton integration, recording retention/access controls, and end-to-end session testing.
+- BigBlueButton server credentials/configuration, BN Experience installation/activation, recording retention/access controls, and end-to-end session testing.
 - Payment provider integration.
 - Final custom visual design and RTL/mobile accessibility QA.
 - Production hosting, backups, monitoring, load/security testing, and legal/privacy review.
@@ -285,3 +285,28 @@ docker compose --env-file .env -f infra/dev/compose.yaml --profile moodle exec -
 After installation, add an Attendance activity inside each relevant course and configure its sessions/status set according to the institute attendance policy. Review teacher capabilities and learner self-marking settings before enabling them. The upstream plugin supports present, absent, late, and excused statuses and provides attendance reports. This project has not yet installed, configured, or runtime-tested the external activity; no real attendance records should be entered until permissions, privacy, and retention policy are reviewed.
 
 Upstream references: [Moodle Marketplace Attendance](https://marketplace.moodle.com/plugins/mod_attendance) and [maintainer repository](https://github.com/danmarsden/moodle-mod_attendance).
+
+## BigBlueButton live-class integration
+
+Moodle 5.3 includes the BigBlueButton activity module in core on new installations. The base activity is not a separate plugin that this project needs to download. The administrator must register for a BigBlueButton service and configure the server URL and shared secret in Moodle's BigBlueButton settings before teachers can add usable live-class activities. The service is external to Moodle; a working activity does not mean a BBB server is hosted by Codespaces.
+
+The optional BigBlueButton BN Experience extension adds enhanced workflows. The Moodle Marketplace lists release `1.3.1` as stable and supporting Moodle 5.3. Its tag resolves to commit `1c35d28a66476e228d51811d345027e9e251f1f7`. Install its source into the core activity extension directory with:
+
+```bash
+bash scripts/install-bbb-experience.sh
+```
+
+The installer verifies the Moodle core activity exists, refuses to overwrite an existing BNX directory, checks out the exact commit, and validates component/release/version/Moodle support metadata. It does not install or configure a BBB server and does not run the Moodle upgrade.
+
+After successful installation, run inside the Moodle container:
+
+```bash
+docker compose --env-file .env -f infra/dev/compose.yaml --profile moodle exec -T moodle php admin/cli/upgrade.php --non-interactive
+docker compose --env-file .env -f infra/dev/compose.yaml --profile moodle exec -T moodle php admin/cli/purge_caches.php
+```
+
+Then enable BNX at Site administration > Plugins > BigBlueButton > Manage BigBlueButton extension plugins. Configure the BBB server URL and shared secret separately in the base BigBlueButton settings. Never commit the shared secret, put it in README files, or paste it into GitHub issues.
+
+The free hosted tier documented by Moodle currently has restrictive limits (30 minutes per session, one concurrent session, five users per session, seven-day recording retention, and no recording downloads). Confirm current provider terms and capacity before planning real classes. The project has not yet installed BNX, configured a live server, tested teacher/student joins, or validated recording permissions/retention.
+
+References: [Moodle 5.3 BigBlueButton documentation](https://docs.moodle.org/503/en/BigBlueButtonBN), [BNX Marketplace listing](https://marketplace.moodle.com/plugins/bbbext_bnx), [BNX 1.3.1 release](https://marketplace.moodle.com/plugins/bbbext_bnx/versions).
