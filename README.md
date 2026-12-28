@@ -49,3 +49,22 @@ The `provision_cohort_course_enrolments.php` CLI accepts a CSV with the exact he
 ## Read-only cohort enrolment audit
 
 After deploying the plugin update, run `php local/onlineinstitute/cli/audit_cohort_course_enrolments.php` to review every Moodle cohort-enrolment instance, its course/cohort/role, enabled status, cohort member count, and active course-enrolment count. It flags missing cohorts/roles, non-system or externally managed cohorts, and disabled instances. The command is read-only and requires a site administrator. Counts are per instance, so the same user may appear in multiple totals. See `moodle-local/onlineinstitute/cli/audit_cohort_course_enrolments.php`.
+
+## Individual learner/teacher course enrolment
+
+The `enrol_users.php` CLI accepts a UTF-8 CSV with the exact header `course_shortname,username,role_shortname`. It only accepts active local Moodle accounts, excludes deleted/suspended/guest/no-login/site-administrator accounts, and permits only the Online Institute roles `oi_learner` and `oi_teacher`. Each course must already have an enabled manual enrolment instance and the configured permissions. Default mode validates and previews only; `--apply` adds enrolments through Moodle's manual enrolment plugin API. Existing enrolments through that manual instance are left unchanged. It never creates accounts or enrolment instances, changes existing enrolments, or unenrols users.
+
+Example CSV:
+
+```csv
+course_shortname,username,role_shortname
+KG1-AR,synthetic_learner_001,oi_learner
+KG1-AR,synthetic_teacher_001,oi_teacher
+```
+
+Preview and apply only after checking the output:
+
+```bash
+php local/onlineinstitute/cli/enrol_users.php --file=/absolute/path/enrolments.csv
+php local/onlineinstitute/cli/enrol_users.php --file=/absolute/path/enrolments.csv --apply
+```
