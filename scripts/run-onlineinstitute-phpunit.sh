@@ -14,7 +14,7 @@ COMPOSE=(docker compose --env-file .env -f infra/dev/compose.yaml --profile mood
 echo "Checking isolated Moodle PHPUnit configuration..."
 VALIDATION_PHP="$(cat <<'PHP'
 define('CLI_SCRIPT', true);
-require '/var/www/html/public/config.php';
+require '/var/www/html/config.php';
 
 $prefix = $CFG->phpunit_prefix ?? '';
 $testroot = $CFG->phpunit_dataroot ?? '';
