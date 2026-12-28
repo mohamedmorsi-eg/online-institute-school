@@ -136,3 +136,8 @@ Official references: https://docs.moodle.org/503/en/BigBlueButtonBN and https://
 ## Learner self-service portal
 
 Enrolled learners with the `oi_learner` course role see a Learner Portal navigation item. The page lists only their own visible courses with an active enrolment and the institute learner role, shows whether course completion tracking is disabled/in progress/completed, and links to each course. It does not expose grades or other learners' information. This is a read-only starter portal and requires runtime permission testing with synthetic accounts before use.
+
+
+## Teacher self-service portal
+
+Teachers actively enrolled with the `oi_teacher` role in visible institute courses see a Teacher Portal navigation item. The page lists only those courses and up to 50 upcoming visible one-off lesson events created by the institute scheduler in those courses. It does not expose learner records, grades, or submissions. This is a read-only starter page; runtime SQL, role, calendar visibility, and navigation checks with synthetic teacher accounts are still required.
