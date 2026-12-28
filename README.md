@@ -1,0 +1,39 @@
+# Online Institute — Egyptian Curriculum Virtual School
+
+A Moodle-based online school for Egyptian learners living abroad.
+
+## Approved technical direction
+- LMS core: Moodle
+- Experience: custom Arabic-first RTL theme
+- Live classes: BigBlueButton integration
+- Development/demo: GitHub Codespaces + Docker
+- Production: separately managed cloud/VPS (Codespaces is not production hosting)
+
+## Repository boundary
+This repository contains project-specific documentation, infrastructure scaffolding, and (as they are implemented) custom Moodle plugins and theme. Moodle core is maintained upstream and must not be copied into or patched directly in this repository.
+
+## Planned structure
+```
+.
+├── .devcontainer/
+├── .github/workflows/
+├── docs/
+│   ├── decisions/
+│   ├── ARCHITECTURE.md
+│   ├── ROADMAP.md
+│   └── SECURITY-PRIVACY.md
+├── infra/dev/
+├── moodle-local/onlineinstitute/
+└── moodle-theme/onlineinstitute/
+```
+
+## Demo setup
+1. Copy `.env.example` to `.env` and set local-only passwords.
+2. Run `docker compose -f infra/dev/compose.yaml up -d`.
+3. This starts MariaDB, Adminer, and Mailpit only; it does not install Moodle.
+4. Follow [Development setup](docs/DEVELOPMENT.md) before installing the selected Moodle release.
+
+Use synthetic test accounts only. Do not place real student data, payment details, production credentials, or private class recordings in Codespaces.
+
+## First release scope
+Administration, teachers, students, parent/guardian portal, academic structure, timetable, courses, live classes, recordings, assignments, assessments, reports, internal communication, and subscription workflows. Features will be released in tested stages; "full scope" does not mean bypassing security or acceptance testing.
