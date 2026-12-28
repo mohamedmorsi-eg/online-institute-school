@@ -27,7 +27,7 @@ These are user-reported state; the repository automation has not yet inspected t
 
 ## Not yet implemented or verified
 
-- Automated category reconciliation CLI has been added, but has not yet been run against the live database. It matches categories by exact Arabic name and parent, adds stable idnumbers, and creates missing categories; it does not change courses.
+- A read-only academic structure audit CLI has been added. It reports missing/duplicate stage and grade categories without changing data; it has not yet been run against the live database.\n- Automated category reconciliation CLI has been added, but has not yet been run against the live database. It matches categories by exact Arabic name and parent, adds stable idnumbers, and creates missing categories; it does not change courses.
 - Final custom visual design and full RTL/mobile accessibility QA.
 - Dedicated parent/guardian relationship model and scoped parent portal.
 - School-specific teacher/student workflows and role-capability matrix.
@@ -44,7 +44,7 @@ These are user-reported state; the repository automation has not yet inspected t
 - A successful CLI upgrade only confirms Moodle accepted the plugin/theme code; it does not mean the full school platform is complete.
 
 
-## Category reconciliation command
+## Read-only academic structure audit\n\nRun this first after deploying the plugin to compare the live categories with the expected structure. It does not create, update, hide, or delete records:\n\n```bash\nphp local/onlineinstitute/cli/audit_academic_structure.php\n```\n\nReview its output before considering the reconciliation command below.\n\n## Category reconciliation command
 
 After deploying the plugin, inspect the exact category names in Moodle before running the reconciliation command. Then run from the Moodle container:
 
