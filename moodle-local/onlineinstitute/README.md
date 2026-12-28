@@ -24,3 +24,8 @@ php local/onlineinstitute/cli/provision_roles.php
 ```
 
 The command is repeatable. It creates oi_learner and oi_teacher only when missing, and refuses to overwrite an existing role with a conflicting archetype. Review effective permissions in Moodle before assigning these roles to real course participants.
+
+
+## Account administration gateway
+
+The authenticated `accounts.php` page provides a capability-aware entry point for learner, teacher, and guardian account administration. It links to Moodle core account creation and listing tools only when the current user also has the corresponding Moodle capabilities. It does not create custom account types, assign roles, enrol users, or create guardian relationships. The separate management capabilities are intended to be granted deliberately to approved staff; the page must be tested with representative roles before production use.
