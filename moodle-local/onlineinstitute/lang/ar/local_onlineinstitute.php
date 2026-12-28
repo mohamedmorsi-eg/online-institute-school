@@ -28,10 +28,10 @@ $string['viewacademicreports'] = 'عرض التقارير الدراسية';
 
 $string['dashboard'] = 'لوحة إدارة المعهد';
 $string['dashboardintro'] = 'من هنا يمكنك متابعة ملخص المنصة والوصول إلى أدوات إدارة Moodle الأساسية.';
-$string['stat_users'] = 'حسابات غير محذوفة';
-$string['stat_courses'] = 'المقررات الدراسية';
-$string['stat_categories'] = 'التصنيفات الدراسية';
-$string['stat_cohorts'] = 'مجموعات المستخدمين';
+$string['stat_users'] = 'إجمالي حسابات Moodle غير المحذوفة';
+$string['stat_courses'] = 'إجمالي مقررات Moodle';
+$string['stat_categories'] = 'إجمالي تصنيفات Moodle';
+$string['stat_cohorts'] = 'إجمالي مجموعات Moodle';
 $string['useradministration'] = 'إدارة حسابات المستخدمين';
 $string['useradministration_desc'] = 'إنشاء حسابات الطلاب والمعلمين وأولياء الأمور وإدارة بيانات الدخول من أدوات Moodle الأساسية.';
 $string['courseadministration'] = 'إدارة المقررات الدراسية';
@@ -41,7 +41,7 @@ $string['cohortadministration_desc'] = 'إدارة مجموعات المستخد
 $string['roleadministration'] = 'إدارة الأدوار والصلاحيات';
 $string['roleadministration_desc'] = 'مراجعة أدوار Moodle وصلاحياتها قبل إسناد أدوار المعهد إلى المشاركين في المقررات.';
 $string['openmanagement'] = 'فتح الإدارة';
-$string['dashboardnotice'] = 'هذه لوحة وصول أولية إلى أدوات Moodle الأصلية. لم يتم إنشاء حسابات أو ربط أولياء الأمور بالطلاب تلقائيًا.';
+$string['dashboardnotice'] = 'الأرقام المعروضة إجمالية على مستوى موقع Moodle بالكامل وليست أرقام المعهد وحده. هذه لوحة وصول أولية إلى أدوات Moodle الأصلية؛ لا تنشئ حسابات أو تربط أولياء الأمور بالطلاب تلقائيًا.';
 
 $string['role_learner'] = 'طالب المعهد أونلاين';
 $string['role_learner_desc'] = 'دور طالب مخصص للاستخدام داخل مقررات المعهد.';
