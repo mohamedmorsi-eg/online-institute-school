@@ -205,3 +205,5 @@ $string['learnerportallessonname'] = 'Lesson';
 $string['learnerportallessondate'] = 'Date';
 $string['learnerportallessontime'] = 'Start time';
 $string['learnerportallessonduration'] = 'Duration';
+
+$string['academicreportsactivelearners'] = 'Eligible active learner accounts in this grade cohort (independent of course enrolment): {$a}';
