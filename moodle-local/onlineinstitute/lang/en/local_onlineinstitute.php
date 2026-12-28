@@ -34,5 +34,13 @@ $string['courseadministration'] = 'Course management';
 $string['courseadministration_desc'] = 'Manage the courses and academic categories available on the platform.';
 $string['cohortadministration'] = 'Cohort management';
 $string['cohortadministration_desc'] = 'Manage Moodle user cohorts for future enrolment organisation.';
+$string['roleadministration'] = 'Role management';
+$string['roleadministration_desc'] = 'Review Moodle roles and their permissions before assigning institute roles to course participants.';
 $string['openmanagement'] = 'Open management';
 $string['dashboardnotice'] = 'This is an initial access dashboard for native Moodle tools. It does not automatically create accounts or link guardians to learners.';
+
+$string['role_learner'] = 'Online Institute learner';
+$string['role_learner_desc'] = 'Course-level learner role template for Online Institute courses.';
+$string['role_teacher'] = 'Online Institute teacher';
+$string['role_teacher_desc'] = 'Course-level teacher role template for Online Institute courses.';
+$string['privacy:metadata:roles'] = 'The plugin provisions role definitions only. It does not store personal data or assign these roles to users.';
