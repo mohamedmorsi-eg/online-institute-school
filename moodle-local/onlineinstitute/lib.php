@@ -34,6 +34,7 @@ function local_onlineinstitute_extend_navigation(global_navigation $navigation):
         'contextlevel' => CONTEXT_COURSE,
         'roleshortname' => 'oi_learner',
         'siteid' => SITEID,
+        'categoryprefix' => $DB->sql_like_escape('OI-') . '%',
         'enrolenabled' => ENROL_INSTANCE_ENABLED,
         'userenabled' => ENROL_USER_ACTIVE,
         'userid' => $USER->id,
@@ -53,6 +54,9 @@ function local_onlineinstitute_extend_navigation(global_navigation $navigation):
              ON c.id = ctx.instanceid
             AND c.visible = 1
             AND c.id <> :siteid
+           JOIN {course_categories} cat
+             ON cat.id = c.category
+            AND " . $DB->sql_like('cat.idnumber', ':categoryprefix') . "
            JOIN {enrol} e
              ON e.courseid = c.id
             AND e.status = :enrolenabled
