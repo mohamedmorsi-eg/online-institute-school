@@ -28,6 +28,7 @@ These are user-reported state; repository automation has not independently inspe
 - Preview-first cohort-to-course mapping CLI. It validates all rows and creates only missing Moodle cohort-enrolment instances through the enrolment plugin API when explicitly run with `--apply`.
 - Read-only cohort enrolment audit CLI reporting course/cohort/role mappings, instance status, cohort member counts, active course-enrolment counts, and missing or non-local references. It does not modify Moodle records.
 - Preview-first individual enrolment CLI for existing local learner/teacher accounts, using the Moodle manual enrolment plugin API and only the Online Institute learner/teacher roles. It requires an existing enabled manual enrolment instance and an explicit `--apply` flag.
+- Preview-first course-shell provisioning CLI. It resolves existing categories by stable idnumber, validates the complete CSV before writes, creates missing six-section Topics courses only with `--apply`, and leaves existing courses untouched.
 
 ## Not yet implemented or verified
 
@@ -166,3 +167,23 @@ The `learners.php` page lists members of existing system-level cohorts whose idn
 ## Teacher directory (read-only)
 
 The `teachers.php` page lists users directly assigned the `oi_teacher` role in course contexts. It requires `local/onlineinstitute:manageteachers` and `moodle/user:viewdetails`. Select a course to view its assigned teachers; search supports username, first name, last name, and email. Results are paginated. Site-administrator, guest, deleted, and no-login accounts are excluded. It does not assign roles, enrol users, create accounts, or edit profiles. Runtime permission and privacy testing with synthetic accounts remains required.
+
+## Course shell provisioning (preview-first)
+
+The `provision_courses.php` CLI accepts a UTF-8 CSV with the exact header:
+
+```csv
+category_idnumber,course_shortname,course_fullname,course_idnumber,summary
+OI-KG1,KG1-MATH,الرياضيات – KG1,OI-COURSE-KG1-MATH,مقرر الرياضيات للصف KG1
+```
+
+Use the stable grade category idnumbers established by `provision_academic_structure.php` (for example `OI-KG1`, `OI-PRI-01`, `OI-PREP-01`, and `OI-SEC-01`). The example row is illustrative; confirm the subject/course naming and idnumber before using it. The summary may be empty. New courses use the Topics format with six sections and are created visible.
+
+The default mode is read-only preview. It validates every row, category, permission, course shortname, and optional course idnumber before creating anything. Existing courses with matching shortname/category/fullname/idnumber are reported unchanged; conflicting shortnames or duplicate identifiers stop the entire batch. Apply only after reviewing the preview:
+
+```bash
+php local/onlineinstitute/cli/provision_courses.php --file=/absolute/path/courses.csv
+php local/onlineinstitute/cli/provision_courses.php --file=/absolute/path/courses.csv --apply
+```
+
+This command creates course shells only. It does not create users, assign roles, enrol learners, add learning materials, or modify/delete existing courses. Repository syntax checks do not replace runtime testing in the development Moodle instance.
