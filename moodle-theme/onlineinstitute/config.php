@@ -5,7 +5,7 @@ defined('MOODLE_INTERNAL') || die();
 
 $THEME->name = 'onlineinstitute';
 $THEME->parents = ['boost'];
-$THEME->sheets = [];
+$THEME->sheets = ['onlineinstitute'];
 $THEME->editor_sheets = [];
 $THEME->scss = static function($theme) {
     return theme_boost_get_main_scss_content($theme);
