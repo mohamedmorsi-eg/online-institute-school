@@ -4,7 +4,7 @@ This Moodle local plugin provides the administration foundation and school-speci
 
 ## Current release
 
-Version `0.5.25` (version code `2026122919`), targeting Moodle 5.3.2.
+Version `0.5.26` (version code `2026122920`), targeting Moodle 5.3.2.
 
 ## Important verification note
 
