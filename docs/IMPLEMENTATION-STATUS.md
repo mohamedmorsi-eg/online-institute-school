@@ -72,3 +72,8 @@ The lesson scheduling form now uses valid PHP regular expressions for the ISO da
 ## Bulk privacy deletion regression coverage (0.5.27)
 
 A fourth PHPUnit regression test exercises Moodle's approved-user-list deletion path with three approved users in one batch: a guardian party, a relationship creator, and a verifier. It asserts that the relationship involving the guardian is deleted, while an unrelated family relationship is retained and both audit-actor references are anonymised. The Moodle PHPUnit suite has not yet been run; the test must be executed in the Moodle 5.3.2 development environment before this privacy change is accepted.
+
+
+## Moodle PHPUnit execution path (0.5.28)
+
+The privacy test class now follows Moodle's test discovery convention: the `provider_test.php` filename has a matching `provider_test` class in the `local_onlineinstitute\\privacy` namespace. A repository script now validates that Moodle has a separate PHPUnit table prefix and dataroot, initializes the isolated test environment, and runs the plugin privacy test file. This provides a repeatable runtime test command; the tests are not claimed as passed until that command has actually completed in the user's Moodle container.
