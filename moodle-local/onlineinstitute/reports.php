@@ -85,6 +85,12 @@ $sql = "SELECT c.id,
            AND ue.status = :userenabled
            AND ue.timestart <= :nowstart
            AND (ue.timeend = 0 OR ue.timeend > :nowend)
+          JOIN {user} u
+            ON u.id = ue.userid
+           AND u.deleted = 0
+           AND u.suspended = 0
+           AND u.username <> :guestusername
+           AND u.auth <> :nologinauth
           LEFT JOIN {course_completions} cc
             ON cc.course = c.id
            AND cc.userid = ue.userid
@@ -98,6 +104,8 @@ $params = [
     'membercohortid' => $selectedcohortid,
     'categoryprefix' => $DB->sql_like_escape('OI-') . '%',
     'userenabled' => ENROL_USER_ACTIVE,
+    'guestusername' => 'guest',
+    'nologinauth' => 'nologin',
     'nowstart' => time(),
     'nowend' => time(),
     'siteid' => SITEID,
