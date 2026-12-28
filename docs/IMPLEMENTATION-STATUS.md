@@ -21,10 +21,11 @@ These are user-reported state; repository automation has not independently inspe
 - Read-only academic category audit and repeatable category reconciliation commands.
 - Authenticated management dashboard with aggregate counts for non-deleted accounts, courses, course categories, and cohorts, plus links to Moodle's native user, course, cohort, and role administration pages. The counts are read-only and do not expose individual user records.
 - Repeatable provision_roles.php command defining course-level learner and teacher role templates using Moodle's student and editingteacher archetypes. It does not assign users, enrol anyone, or overwrite existing roles.
+- Repeatable provision_grade_cohorts.php command defining one system cohort for each of the 14 grades. It creates missing cohorts only, stops on ambiguous conflicts, and does not add members or configure enrolment.
 
 ## Not yet implemented or verified
 
-- The category audit, category reconciliation, and role provisioning commands have not been run against the live development database.
+- The category audit, category reconciliation, role provisioning, and grade cohort provisioning commands have not been run against the live development database.
 - Dedicated account creation and management workflows for learners and teachers; an initial capability-aware gateway now links to Moodle core account tools, but it does not create custom account types or automate enrolment.
 - Guardian-to-learner relationship model, privacy-aware export/deletion, and scoped guardian portal. Guardian account navigation exists, but relationship management does not.
 - Course enrolment automation and a reviewed role-capability matrix.
@@ -73,3 +74,14 @@ The command creates only missing role definitions and leaves existing permission
 ## Account administration gateway
 
 An initial authenticated `accounts.php` gateway was added. It displays learner, teacher, and guardian sections according to the corresponding Online Institute system capabilities and shows Moodle core account creation/listing/cohort tools only when the current user has the matching Moodle capabilities. This is navigation to native Moodle tools, not a custom account workflow. It has passed repository syntax CI only if the latest workflow confirms it; it still requires runtime permission testing in the development Moodle instance.
+
+
+## Grade cohort provisioning
+
+After reviewing the existing system cohorts, run:
+
+\`\`\`bash
+php local/onlineinstitute/cli/provision_grade_cohorts.php
+\`\`\`
+
+The command creates 14 grade-level system cohorts with stable idnumbers. It is safe to rerun, leaves matching existing cohorts untouched, and stops rather than duplicating a same-name cohort with an unexpected idnumber. It does not assign students or teachers to cohorts and does not link cohorts to courses.
