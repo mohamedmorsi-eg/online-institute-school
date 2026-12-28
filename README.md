@@ -37,3 +37,8 @@ Use synthetic test accounts only. Do not place real student data, payment detail
 
 ## First release scope
 Administration, teachers, students, parent/guardian portal, academic structure, timetable, courses, live classes, recordings, assignments, assessments, reports, internal communication, and subscription workflows. Features will be released in tested stages; "full scope" does not mean bypassing security or acceptance testing.
+
+
+## Grade cohort membership import
+
+A preview-first CLI accepts a CSV with the exact header `cohort_idnumber,username`. It validates every row against existing system-level Online Institute cohorts and active local Moodle accounts before writing anything. Run without `--apply` to preview; pass `--apply` only after reviewing the result. It never creates users or cohorts, removes memberships, or changes course enrolments. See `moodle-local/onlineinstitute/cli/import_grade_cohort_members.php`.
