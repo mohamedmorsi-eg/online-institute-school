@@ -50,6 +50,10 @@ A preview-first CLI accepts a CSV with the exact header `cohort_idnumber,usernam
 
 The `provision_cohort_course_enrolments.php` CLI accepts a CSV with the exact header `course_shortname,cohort_idnumber,role_shortname`. It validates all courses, locally managed system cohorts, roles, and course-level cohort-enrolment permissions before making changes. The default is a read-only preview. With `--apply`, it creates only missing Moodle cohort-enrolment instances through Moodle's cohort enrolment plugin API; that can enrol existing cohort members in the mapped courses. Existing instances are left unchanged. Review the mapping and preview output carefully before applying. See `moodle-local/onlineinstitute/cli/provision_cohort_course_enrolments.php`.
 
+## Read-only grade cohort audit
+
+Run `php local/onlineinstitute/cli/audit_grade_cohorts.php` to check the 14 expected Online Institute system-level grade cohorts. It reports missing cohorts, duplicate idnumbers, name mismatches, and cohorts managed by another component. The command is read-only and does not create cohorts or change memberships. The consolidated `bash scripts/audit-moodle-foundation.sh` wrapper includes this check.
+
 ## Read-only cohort enrolment audit
 
 After deploying the plugin update, run `php local/onlineinstitute/cli/audit_cohort_course_enrolments.php` to review every Moodle cohort-enrolment instance, its course/cohort/role, enabled status, cohort member count, and active course-enrolment count. It flags missing cohorts/roles, non-system or externally managed cohorts, and disabled instances. The command is read-only and requires a site administrator. Counts are per instance, so the same user may appear in multiple totals. See `moodle-local/onlineinstitute/cli/audit_cohort_course_enrolments.php`.
