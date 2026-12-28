@@ -50,7 +50,7 @@ foreach ($children as $child) {
                AND e.status = :enrolenabled
               JOIN {cohort} ch
                 ON ch.id = e.customint1
-               AND ch.idnumber LIKE :cohortprefix
+               AND " . $DB->sql_like('ch.idnumber', ':cohortprefix') . "
               JOIN {cohort_members} cm
                 ON cm.cohortid = ch.id
                AND cm.userid = :cohortmemberid
