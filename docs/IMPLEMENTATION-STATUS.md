@@ -40,7 +40,7 @@ These are user-reported state; repository automation has not independently inspe
 - The new read-only cohort enrolment audit has passed repository syntax/CI checks but still needs to be run against the development Moodle database.
 - The individual learner/teacher enrolment CLI has passed repository PHP syntax checks; it still needs runtime testing with synthetic accounts in the development Moodle database.
 - Dedicated account creation and management workflows for learners and teachers; both directories are read-only, and account creation still uses Moodle core tools.
-- Scoped guardian portal and verified consent/authority workflow remain unimplemented. The new relationship registry is administrative only and does not grant guardians access to learner records, grades, messages, or courses. Relationship runtime, privacy export/deletion, and permission tests remain pending.
+- Full consent-evidence capture and legal-authority workflow remain unimplemented. A scoped guardian portal now exists for learners with administratively verified relationships; it shows cohort-linked courses and completion status only, not grades, messages, or submissions. Relationship runtime, privacy export/deletion, and permission tests remain pending.
 - A reviewed role-capability matrix and end-to-end enrolment acceptance tests.
 - Academic-year/term automation, timetable, attendance, and messaging. The new academic report is an initial aggregate enrolment/completion summary, not a full assessment or gradebook report.
 - BigBlueButton integration, recording retention/access controls, and end-to-end session testing.
