@@ -63,3 +63,15 @@ $string['createaccount'] = 'إنشاء حساب Moodle';
 $string['browseaccounts'] = 'استعراض حسابات المستخدمين';
 $string['managecohorts'] = 'إدارة مجموعات المستخدمين';
 $string['accounttools'] = 'أدوات الحسابات';
+
+$string['learnerdirectory'] = 'دليل الطلاب حسب الصف';
+$string['learnerdirectoryintro'] = 'استعرض أعضاء مجموعات الصفوف التي يديرها المعهد وابحث باسم المستخدم أو الاسم أو البريد. هذه الصفحة للعرض فقط.';
+$string['learnerdirectorynocohorts'] = 'لا توجد مجموعات صفوف تابعة للمعهد. أنشئ مجموعات الصفوف أولًا.';
+$string['learnerdirectoryselectcohort'] = 'اختر الصف لعرض الطلاب المسجلين في مجموعته.';
+$string['selectgradecohort'] = 'اختر الصف...';
+$string['gradecohort'] = 'الصف الدراسي';
+$string['searchaccounts'] = 'بحث';
+$string['applyfilters'] = 'تطبيق';
+$string['learnerdirectoryempty'] = 'لا يوجد طلاب مطابقون للاختيار أو البحث.';
+$string['accountstatus_active'] = 'نشط';
+$string['accountstatus_suspended'] = 'موقوف';
