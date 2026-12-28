@@ -6,7 +6,7 @@ The Online Institute Moodle local plugin and theme are under active development.
 
 - The development branch head is `fc2e31e06382ee0f0694fedaa776fa69e7de590d`.
 - GitHub Actions run [52400194799](https://github.com/mohamedmorsi-eg/online-institute-school/actions/runs/52400194799) completed successfully for that exact commit. Its `lint` job passed PHP syntax, tooling syntax, XMLDB XML, shell syntax, and Arabic/English language-key parity checks.
-- The current development plugin release is `0.5.24` (version code `2026122918`).
+- The current development plugin release is `0.5.25` (version code `2026122919`).
 - Moodle runtime testing beyond the specific provisioning/audit results below, synthetic-account permission tests, privacy lifecycle tests, and production deployment remain outstanding.
 - The theme has not been selected as the site theme; it requires visual review first.
 - Attendance and BigBlueButton integrations still require installation/configuration and end-to-end testing.
@@ -58,3 +58,7 @@ The one-off timetable is not a recurring timetable and does not yet provide teac
 ## Release gate
 
 Do not use real learner or guardian data and do not launch publicly until Moodle runtime tests, role and privacy checks, backup/restore verification, external service configuration, operational procedures, and the go-live checklist have been completed.
+
+## Guardian relationship privacy deletion hardening (0.5.25)
+
+The privacy provider now distinguishes relationship parties from audit actors. Deleting a guardian or learner removes relationship rows involving that person; deleting a staff member who only created or verified a relationship anonymises the corresponding actor reference and preserves the guardian-to-learner relationship. PHPUnit regression tests were added for creator anonymisation, verifier anonymisation, and guardian-party deletion. The repository lint workflow checks syntax only; these PHPUnit tests have not yet been executed against the running Moodle 5.3.2 development environment.
