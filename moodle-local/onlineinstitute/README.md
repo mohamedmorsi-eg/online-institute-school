@@ -4,7 +4,7 @@ This Moodle local plugin provides the administration foundation and school-speci
 
 ## Current release
 
-Version `0.5.24` (version code `2026122918`), targeting Moodle 5.3.2.
+Version `0.5.25` (version code `2026122919`), targeting Moodle 5.3.2.
 
 ## Important verification note
 
@@ -25,3 +25,9 @@ The academic report is aggregate-only and read-only. It limits courses to direct
 ## Deployment and runtime testing
 
 Deploy through the repository's reviewed deployment script from the development branch, then run Moodle upgrade and cache purge as documented in the root README and go-live checklist. Never commit the `.env` file or service credentials. Do not select the custom theme before visual review. Do not enable Attendance or BigBlueButton for real classes until external service setup, permissions, privacy, and end-to-end tests are complete.
+
+## Guardian relationship privacy deletion
+
+When a data subject is a guardian or learner in a relationship, deleting that user's data removes the relationship row. When the user is only the staff member who created or verified the relationship, the provider anonymises the corresponding `createdby` or `verifiedby` reference and preserves the relationship between the guardian and learner. Regression tests cover creator anonymisation, verifier anonymisation, and deletion for a guardian party.
+
+These tests are part of the Moodle PHPUnit suite and must be run against the target Moodle 5.3.2 test environment; repository CI currently checks PHP syntax but does not execute Moodle PHPUnit tests.
