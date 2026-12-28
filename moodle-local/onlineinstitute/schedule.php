@@ -71,7 +71,29 @@ if ($action === 'add') {
                 $notice = get_string('schedulepastdate', 'local_onlineinstitute');
                 $noticeclass = 'error';
             } else {
-                $event = (object)[
+                $eventend = $timestart + ($duration * MINSECS);
+                $hasoverlap = $DB->record_exists_sql(
+                    "SELECT 1
+                       FROM {event}
+                      WHERE component = :component
+                        AND eventtype = :eventtype
+                        AND courseid = :courseid
+                        AND timestart < :eventend
+                        AND (timestart + timeduration) > :eventstart",
+                    [
+                        'component' => 'local_onlineinstitute',
+                        'eventtype' => 'lesson',
+                        'courseid' => $courseid,
+                        'eventend' => $eventend,
+                        'eventstart' => $timestart,
+                    ]
+                );
+
+                if ($hasoverlap) {
+                    $notice = get_string('scheduleoverlap', 'local_onlineinstitute');
+                    $noticeclass = 'error';
+                } else {
+                    $event = (object)[
                     'name' => $name,
                     'description' => $description,
                     'format' => FORMAT_PLAIN,
@@ -88,13 +110,14 @@ if ($action === 'add') {
                     'component' => 'local_onlineinstitute',
                 ];
                 $created = calendar_event::create($event, false);
-                if ($created) {
-                    $notice = get_string('schedulecreated', 'local_onlineinstitute');
-                    $noticeclass = 'success';
-                    $selectedcourseid = $courseid;
-                } else {
-                    $notice = get_string('schedulecreatefailed', 'local_onlineinstitute');
-                    $noticeclass = 'error';
+                    if ($created) {
+                        $notice = get_string('schedulecreated', 'local_onlineinstitute');
+                        $noticeclass = 'success';
+                        $selectedcourseid = $courseid;
+                    } else {
+                        $notice = get_string('schedulecreatefailed', 'local_onlineinstitute');
+                        $noticeclass = 'error';
+                    }
                 }
             }
         }
