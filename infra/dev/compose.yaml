@@ -34,5 +34,25 @@ services:
       - "${MAILPIT_UI_PORT:-8025}:8025"
       - "${MAILPIT_SMTP_PORT:-1025}:1025"
 
+  moodle:
+    profiles:
+      - moodle
+    image: moodlehq/moodle-php-apache:8.3-bookworm
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      PHP_INI-max_input_vars: "5000"
+      PHP_INI-memory_limit: "256M"
+      PHP_INI-upload_max_filesize: "64M"
+      PHP_INI-post_max_size: "70M"
+    ports:
+      - "${MOODLE_HTTP_PORT:-8080}:80"
+    volumes:
+      - ../../moodle:/var/www/html
+      - moodledata:/var/www/moodledata
+
 volumes:
   mariadb_data:
+  moodledata:
