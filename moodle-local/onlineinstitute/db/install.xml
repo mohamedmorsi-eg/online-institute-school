@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8" ?>
-<XMLDB PATH="local/onlineinstitute/db" VERSION="2026122902" COMMENT="XMLDB file for Online Institute local plugin">
+<XMLDB PATH="local/onlineinstitute/db" VERSION="2026122903" COMMENT="XMLDB file for Online Institute local plugin">
   <TABLES>
     <TABLE NAME="local_oi_guardian" COMMENT="Links guardian Moodle accounts to learner Moodle accounts.">
       <FIELDS>
