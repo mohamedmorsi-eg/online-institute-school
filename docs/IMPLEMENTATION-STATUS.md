@@ -105,3 +105,22 @@ Preview and then apply only after checking the counts:
 php local/onlineinstitute/cli/import_grade_cohort_members.php --file=/absolute/path/members.csv
 php local/onlineinstitute/cli/import_grade_cohort_members.php --file=/absolute/path/members.csv --apply
 ```
+
+
+## Cohort-to-course enrolment mapping (preview-first)
+
+Added `provision_cohort_course_enrolments.php`. It accepts a CSV with the exact header `course_shortname,cohort_idnumber,role_shortname`, resolves existing non-site courses, system-level locally managed cohorts, and roles, and checks the course-level `moodle/course:enrolconfig` and `enrol/cohort:config` capabilities. It refuses to proceed if any row is invalid. Default mode is read-only preview; `--apply` creates only missing `enrol_cohort` instances through Moodle's `add_custom_instance()` plugin API. Creating an instance triggers Moodle cohort enrolment synchronisation and may enrol current cohort members. Existing enrolment instances are not updated or deleted. This feature has repository syntax/CI coverage only until runtime-tested in the development Moodle instance.
+
+Example mapping (review course shortnames and cohort idnumbers against the actual site before use):
+
+```csv
+course_shortname,cohort_idnumber,role_shortname
+KG1-AR,OI-COHORT-KG1,oi_learner
+```
+
+Preview first, then apply only after reviewing every proposed mapping:
+
+```bash
+php local/onlineinstitute/cli/provision_cohort_course_enrolments.php --file=/absolute/path/course-cohorts.csv
+php local/onlineinstitute/cli/provision_cohort_course_enrolments.php --file=/absolute/path/course-cohorts.csv --apply
+```
