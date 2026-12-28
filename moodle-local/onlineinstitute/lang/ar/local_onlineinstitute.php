@@ -77,3 +77,12 @@ $string['accountstatus_active'] = 'نشط';
 $string['accountstatus_suspended'] = 'موقوف';
 
 $string['accountstatus'] = 'الحالة';
+
+$string['teacherdirectory'] = 'دليل المعلمين حسب المقرر';
+$string['teacherdirectoryintro'] = 'استعرض المستخدمين المسند إليهم دور معلم المعهد داخل المقررات. الصفحة للعرض فقط.';
+$string['teacherdirectorynorole'] = 'دور معلم المعهد غير موجود. شغّل أداة تجهيز الأدوار أولًا.';
+$string['teacherdirectorynocourses'] = 'لا توجد مقررات بها معلمون مسند إليهم دور المعهد.';
+$string['teacherdirectoryselectcourse'] = 'اختر مقررًا لعرض المعلمين المسندين إليه.';
+$string['selectteachercourse'] = 'اختر المقرر...';
+$string['teachercourse'] = 'المقرر الدراسي';
+$string['teacherdirectoryempty'] = 'لا يوجد معلمون مطابقون للمقرر أو البحث.';
