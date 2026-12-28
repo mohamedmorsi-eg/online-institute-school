@@ -21,7 +21,7 @@ $admins = get_admins();
 if (empty($admins)) {
     cli_error('No Moodle administrator account is available.');
 }
-\\core\\session\\manager::set_user(reset($admins));
+\core\session\manager::set_user(reset($admins));
 
 $systemcontext = context_system::instance();
 require_capability('moodle/cohort:manage', $systemcontext);
