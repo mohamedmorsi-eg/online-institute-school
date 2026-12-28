@@ -17,7 +17,7 @@ These are user-reported state; repository automation has not independently inspe
 
 ## Added in the automation branch
 
-- local_onlineinstitute foundation plugin with Arabic/English strings, management capabilities, academic-year/current-term settings, optional support contact settings, and a null privacy provider while it stores no personal data.
+- local_onlineinstitute foundation plugin with Arabic/English strings, management capabilities, academic-year/current-term settings, optional support contact settings, and Moodle Privacy API metadata/export/deletion support for guardian relationship records.
 - theme_onlineinstitute starter theme inheriting from Boost, with initial responsive styling. Final branding, RTL and accessibility review remain pending.
 - Deployment scripts to copy custom code into Moodle, run the Moodle upgrade CLI, and purge caches.
 - Read-only academic category audit and repeatable category reconciliation commands.
