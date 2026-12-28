@@ -9,7 +9,7 @@ if ($hassiteconfig || has_capability('local/onlineinstitute:manage', context_sys
         get_string('settings', 'local_onlineinstitute')
     );
 
-    $ADMIN->add('localplugins', $settings);
+    $ADMIN->add('localplugins', $settings);\n\n    $ADMIN->add('localplugins', new admin_externalpage(\n        'local_onlineinstitute_dashboard',\n        get_string('dashboard', 'local_onlineinstitute'),\n        new moodle_url('/local/onlineinstitute/index.php'),\n        'local/onlineinstitute:manage'\n    ));
 
     $settings->add(new admin_setting_heading(
         'local_onlineinstitute/academicheading',
