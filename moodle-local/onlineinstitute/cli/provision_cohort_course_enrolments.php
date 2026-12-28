@@ -60,7 +60,7 @@ if (empty($admins)) {
 \core\session\manager::set_user(reset($admins));
 
 $systemcontext = context_system::instance();
-require_capability('moodle/course:enrolconfig', $systemcontext);
+require_capability('moodle/site:config', $systemcontext);
 if (!enrol_is_enabled('cohort')) {
     cli_error('The Moodle cohort enrolment plugin is disabled. Enable it before using this command.');
 }
