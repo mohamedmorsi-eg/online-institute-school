@@ -10,7 +10,7 @@ The Online Institute Moodle local plugin and theme are under active development.
 - The five Online Institute privacy provider PHPUnit tests were executed on the Moodle 5.3.2 development instance on 2026-12-29: 5 tests passed, 15 assertions, 0 errors, 0 failures. PHPUnit 11 reported deprecated DocBlock metadata; the test class has since been migrated to PHPUnit attributes, and the suite must be rerun to confirm the notice is gone.
 - Runtime testing of the remaining pages/SQL, synthetic-account permission tests, complete learner/teacher/guardian journeys, and production deployment remain outstanding.
 - The theme has not been selected as the site theme; it requires visual review first.
-- Attendance and BigBlueButton integrations still require installation/configuration and end-to-end testing.
+- Attendance is now installed and upgraded in the development Moodle database (plugin version `2026111201`); its 40-test upstream PHPUnit suite passes, with 49 PHPUnit deprecations. Attendance permissions, privacy behaviour, and real activity workflows still require dedicated runtime acceptance tests. BigBlueButton still requires installation/configuration and end-to-end testing.
 
 ## Development Moodle state verified on 2026-12-29
 
@@ -53,7 +53,7 @@ The one-off timetable is not a recurring timetable and does not yet provide teac
 
 ## External integrations
 
-- Attendance uses the pinned upstream `mod_attendance` integration. Installation, upgrade, permissions, privacy, and attendance workflow testing remain pending.
+- Attendance uses the pinned upstream `mod_attendance` integration. Source installation and Moodle database upgrade are complete in the development instance; the plugin schema check and integration audit pass. Its 40-test upstream PHPUnit suite passes (106 assertions, 49 deprecations). Permissions, privacy, and activity workflow acceptance remain pending.
 - BigBlueButton uses Moodle's core activity and an optional BNX extension. A valid external server URL and secret are required; Codespaces does not host the meeting service. Installation/configuration and teacher/learner end-to-end testing remain pending.
 
 ## Release gate
@@ -89,6 +89,13 @@ The privacy provider test suite now checks deletion of both relationship parties
 
 The development Moodle audits reported 14/14 expected grade categories, 14/14 grade cohorts, one enabled cohort-to-course enrolment mapping for KG1 Arabic, and zero integrity issues in the academic structure, cohort mapping, guardian relationship, and timetable checks. The catalogue currently contains only one course shell (KG1 Arabic); the other 13 grade categories are empty. The KG1 cohort currently has zero members and zero active course enrolments. Guardian relationship and timetable event tables currently contain zero records. These are development-environment observations, not evidence of complete academic operations.
 
-The Attendance preflight reports that the plugin source is absent from `mod/attendance`. A pinned installer script exists, but Attendance has not been installed or upgraded in Moodle. Do not enable it until its upstream release, permissions, privacy, and workflow are reviewed and tested.
+The Attendance plugin source is installed under Moodle's public web root and its database upgrade completed successfully on 2026-12-29. The schema check reports `Database structure is ok`; the Online Institute Attendance integration audit reports matching source/expected/database version `2026111201`, visibility enabled, and zero issues. The upstream PHPUnit suite passes 40 tests and 106 assertions with 49 deprecations. This does not yet establish that a real attendance activity has been created or that teacher/learner permissions, privacy, exports, and complete attendance workflows have passed acceptance testing.
 
 The PHPUnit privacy test class metadata has been migrated from DocBlock annotations to PHPUnit 11 attributes to address the observed deprecation. A clean rerun is pending.
+
+
+## Attendance development installation and test update (2026-12-29)
+
+The pinned upstream Attendance activity was installed into the Moodle 5.3.2 development instance and its Moodle database upgrade completed successfully. The pre-upgrade database backup was verified before the upgrade. Post-upgrade checks confirmed the Moodle database schema is valid and the Online Institute integration audit found matching plugin source, expected, and database versions (`2026111201`), the activity module visible, and zero integration issues. The complete upstream Attendance PHPUnit suite ran on PHP 8.3.38 / PHPUnit 11.5.56: 40 tests, 106 assertions, exit code 0, no test failures or errors, and 49 PHPUnit deprecations. The deprecations are technical debt to review; they do not represent failed assertions. No attendance activity instance or real learner/teacher test accounts were created. Permission, privacy, teacher/learner workflow, export, and retention acceptance testing remain open. The earlier preflight statement that Attendance source was absent is superseded by this update.
+
+The Codespaces disk diagnostic reported a 32 GB overlay with 6.5 GB used (22%) and 24 GB available; the workspace occupied 856 MB, Docker images 3.492 GB, and local volumes 341.9 MB. This is a point-in-time environment measurement, not a statement about GitHub plan quotas or monthly Codespaces usage.
