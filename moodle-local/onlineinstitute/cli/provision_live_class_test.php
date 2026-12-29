@@ -22,6 +22,7 @@ define('CLI_SCRIPT', true);
 require(__DIR__ . '/../../../config.php');
 require_once($CFG->libdir . '/clilib.php');
 require_once($CFG->dirroot . '/course/lib.php');
+require_once($CFG->dirroot . '/user/lib.php');
 
 list($options, $unrecognized) = cli_get_params([
     'apply' => false,
@@ -256,7 +257,7 @@ try {
             'maildisplay' => 0,
             'description' => 'Synthetic Online Institute live-class acceptance account. No real person data.',
         ];
-        $userid = user_create_user($userrecord, false, false);
+        $userid = user_create_user($userrecord, true, false);
         $users[$kind] = $DB->get_record('user', ['id' => $userid], '*', MUST_EXIST);
         $createdcredentials[$kind] = [
             'username' => $definition['username'],
