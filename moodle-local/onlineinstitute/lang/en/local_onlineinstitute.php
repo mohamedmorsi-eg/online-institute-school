@@ -114,6 +114,7 @@ $string['guardianrelationship_father'] = 'Father';
 $string['guardianrelationship_mother'] = 'Mother';
 $string['guardianrelationship_guardian'] = 'Guardian';
 $string['guardianrelationship_legal'] = 'Legal guardian';
+$string['guardianrelationship_legalguardian'] = 'Legal guardian';
 $string['guardianrelationship_other'] = 'Other';
 $string['guardianrelationshipsave'] = 'Save relationship';
 $string['guardianrelationshiplist'] = 'Recorded relationships';
