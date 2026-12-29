@@ -79,7 +79,7 @@ echo html_writer::table($coursetable);
 
 echo $OUTPUT->heading(get_string('liveclasses', 'local_onlineinstitute'), 3);
 echo $OUTPUT->notification(get_string('liveclassesintro', 'local_onlineinstitute'), 'info');
-echo \\local_onlineinstitute\\local\\live_class_portal::render($courses);
+echo \local_onlineinstitute\local\live_class_portal::render($courses);
 
 
 $eventparams = $params;
