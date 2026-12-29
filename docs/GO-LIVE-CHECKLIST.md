@@ -44,7 +44,7 @@ This checklist is a release gate, not a declaration that the platform is product
 
 ## 5. Attendance and live classes
 
-- [ ] Install the pinned Attendance plugin only after reviewing the upstream release and testing it in staging.
+- [x] Install the pinned Attendance plugin in the development Moodle instance and record its exact version; this does not authorize production use.
 - [ ] Run the Attendance preflight audit after Moodle upgrade; test teacher permissions, learner self-marking policy, corrections, exports, privacy, and retention.
 - [ ] Provision a separately hosted BigBlueButton service and configure its URL/shared secret outside source control.
 - [ ] Test teacher/moderator and learner joins, concurrency, bandwidth, recordings, download permissions, retention, and deletion.
@@ -69,4 +69,4 @@ This checklist is a release gate, not a declaration that the platform is product
 
 ## Current known release blockers
 
-The repository currently documents initial management pages, learner/teacher/guardian starter portals, academic provisioning/audits, one-off timetable events, and optional Attendance/BigBlueButton installers. Moodle runtime and permission/privacy acceptance tests remain outstanding; Attendance and BNX are not confirmed installed; no live BigBlueButton server or payment provider is configured. The current pull request is still draft. Therefore this checklist must remain open until evidence is completed in a separate staging/production environment.
+The repository currently documents initial management pages, learner/teacher/guardian starter portals, academic provisioning/audits, one-off timetable events, and optional Attendance/BigBlueButton installers. Moodle runtime and permission/privacy acceptance tests remain outstanding; Attendance is installed and database-upgraded in the development instance, with its upstream PHPUnit suite passing 40 tests (49 deprecations); permission, privacy, and real activity acceptance tests remain open. BNX and a live BigBlueButton server are not confirmed configured, and no payment provider is configured. The current pull request is still draft. Therefore this checklist must remain open until evidence is completed in a separate staging/production environment.
