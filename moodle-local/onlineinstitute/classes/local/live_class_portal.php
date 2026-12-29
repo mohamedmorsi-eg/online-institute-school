@@ -1,7 +1,7 @@
 <?php
 // This file is part of Moodle - http://moodle.org/.
 
-namespace local_onlineinstitute\\local;
+namespace local_onlineinstitute\local;
 
 defined('MOODLE_INTERNAL') || die();
 
@@ -22,7 +22,7 @@ class live_class_portal {
 
         $rows = [];
         foreach ($courses as $course) {
-            $coursecontext = \\context_course::instance((int)$course->id);
+            $coursecontext = \context_course::instance((int)$course->id);
             $cancreate = has_capability('moodle/course:manageactivities', $coursecontext);
             $modinfo = get_fast_modinfo((int)$course->id, (int)$USER->id);
             $activities = [];
@@ -34,7 +34,7 @@ class live_class_portal {
 
                 $activities[] = [
                     format_string($cm->name),
-                    \\html_writer::link(
+                    \html_writer::link(
                         $cm->url,
                         get_string('liveclassopen', 'local_onlineinstitute'),
                         ['class' => 'btn btn-primary btn-sm']
@@ -45,13 +45,13 @@ class live_class_portal {
             $createaction = '';
             if ($cancreate) {
                 // Moodle's native activity form enforces module availability and capabilities.
-                $createurl = new \\moodle_url('/course/modedit.php', [
+                $createurl = new \moodle_url('/course/modedit.php', [
                     'add' => 'bigbluebuttonbn',
                     'course' => (int)$course->id,
                     'section' => 0,
                     'return' => 0,
                 ]);
-                $createaction = \\html_writer::link(
+                $createaction = \html_writer::link(
                     $createurl,
                     get_string('liveclasscreate', 'local_onlineinstitute'),
                     ['class' => 'btn btn-success btn-sm']
@@ -87,7 +87,7 @@ class live_class_portal {
             );
         }
 
-        $table = new \\html_table();
+        $table = new \html_table();
         $table->attributes['class'] = 'generaltable table table-striped';
         $table->head = [
             get_string('course'),
@@ -96,6 +96,6 @@ class live_class_portal {
         ];
         $table->data = $rows;
 
-        return \\html_writer::table($table);
+        return \html_writer::table($table);
     }
 }
