@@ -65,5 +65,10 @@ function xmldb_local_onlineinstitute_upgrade(int $oldversion): bool {
         upgrade_plugin_savepoint(true, 2026122903, 'local', 'onlineinstitute');
     }
 
+    if ($oldversion < 2026122925) {
+        // Release 0.5.31 contains application and language changes only; no schema changes.
+        upgrade_plugin_savepoint(true, 2026122925, 'local', 'onlineinstitute');
+    }
+
     return true;
 }
