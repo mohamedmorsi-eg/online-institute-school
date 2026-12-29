@@ -29,9 +29,18 @@ if ($teacherrole) {
            FROM {role_assignments} ra
            JOIN {context} ctx ON ctx.id = ra.contextid AND ctx.contextlevel = :contextlevel
            JOIN {course} c ON c.id = ctx.instanceid
-          WHERE ra.roleid = :roleid AND c.id <> :siteid
+           JOIN {course_categories} cat ON cat.id = c.category
+          WHERE ra.roleid = :roleid
+            AND c.id <> :siteid
+            AND c.visible = 1
+            AND " . $DB->sql_like('cat.idnumber', ':categoryprefix') . "
        ORDER BY c.fullname ASC",
-        ['contextlevel' => CONTEXT_COURSE, 'roleid' => $teacherrole->id, 'siteid' => SITEID]
+        [
+            'contextlevel' => CONTEXT_COURSE,
+            'roleid' => $teacherrole->id,
+            'siteid' => SITEID,
+            'categoryprefix' => $DB->sql_like_escape('OI-') . '%',
+        ]
     );
 }
 
