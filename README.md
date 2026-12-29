@@ -137,7 +137,7 @@ bash scripts/install-bbb-experience.sh
 
 The script will not overwrite an existing extension and validates the pinned source metadata. Then run Moodle CLI upgrade and cache purge inside the Moodle container and enable BNX under Site administration > Plugins > BigBlueButton > Manage BigBlueButton extension plugins. Configure the server URL and shared secret separately in Moodle; never commit the shared secret.
 
-The extension is not yet installed or runtime-tested in the development Moodle instance, and no live BBB server credentials have been configured. See `docs/IMPLEMENTATION-STATUS.md` for provider limits and acceptance checks.
+The extension is not yet confirmed installed or runtime-tested in the development Moodle instance, and no live BBB server credentials have been configured. The installer detects Moodle 5.3's `public/` webroot and refuses to overwrite an unexpected extension directory. A separately reachable BBB service is required for real media; Codespaces TCP forwarding is not a substitute for the UDP media paths. Follow [the live-classroom acceptance plan](docs/LIVE-CLASS-ACCEPTANCE.md) and [implementation status](docs/IMPLEMENTATION-STATUS.md).
 
 Official references: https://docs.moodle.org/503/en/BigBlueButtonBN and https://marketplace.moodle.com/plugins/bbbext_bnx
 
