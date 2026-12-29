@@ -208,3 +208,9 @@ $string['learnerportallessontime'] = 'وقت البداية';
 $string['learnerportallessonduration'] = 'المدة';
 
 $string['academicreportsactivelearners'] = 'عدد حسابات الطلاب النشطة والمؤهلة في مجموعة هذا الصف (بصرف النظر عن التسجيل في المقررات): {$a}';
+
+$string['liveclasses'] = 'الفصول الافتراضية';
+$string['liveclassesintro'] = 'الفصول الافتراضية المتاحة لك داخل مقرراتك. يتم التحقق من صلاحية الدخول من خلال Moodle.';
+$string['liveclassesnone'] = 'لا توجد فصول افتراضية متاحة حاليًا في مقرراتك.';
+$string['liveclassesactivity'] = 'الفصل';
+$string['liveclassopen'] = 'دخول الفصل';
