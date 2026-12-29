@@ -38,7 +38,7 @@ The privacy regression suite also covers bulk approved-user deletion: relationsh
 
 ## Latest development verification (2026-12-29)
 
-The read-only Moodle foundation audits found all 14 expected grade categories and 14 expected grade cohorts, with no reported structural or relationship-integrity issues. Only KG1 Arabic currently has a course shell; the other 13 grade categories are empty. The KG1 cohort has no members or active enrolments, and no guardian relationship or timetable event records currently exist. Attendance source is not installed. Privacy PHPUnit tests passed (5 tests, 15 assertions); DocBlock metadata was subsequently migrated to PHPUnit attributes and needs a clean rerun.
+The read-only Moodle foundation audits found all 14 expected grade categories and 14 expected grade cohorts, with no reported structural or relationship-integrity issues. Only KG1 Arabic currently has a course shell; the other 13 grade categories are empty. The KG1 cohort has no members or active enrolments, and no guardian relationship or timetable event records currently exist. Attendance is installed and upgraded in the development Moodle 5.3.2 instance; its schema and integration audits pass, and the upstream suite passes 40 tests / 106 assertions with 49 PHPUnit deprecations. The privacy PHPUnit suite previously passed 5 tests / 15 assertions; rerun it after the latest code changes. Teacher directory and guardian label hardening in 0.5.30 still require runtime page checks.
 
 
 ## 0.5.30 hardening
