@@ -114,6 +114,7 @@ $string['guardianrelationship_father'] = 'الأب';
 $string['guardianrelationship_mother'] = 'الأم';
 $string['guardianrelationship_guardian'] = 'ولي أمر';
 $string['guardianrelationship_legal'] = 'وصي قانوني';
+$string['guardianrelationship_legalguardian'] = 'وصي قانوني';
 $string['guardianrelationship_other'] = 'صلة أخرى';
 $string['guardianrelationshipsave'] = 'حفظ العلاقة';
 $string['guardianrelationshiplist'] = 'العلاقات المسجلة';
