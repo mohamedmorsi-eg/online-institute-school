@@ -3,17 +3,32 @@ set -Eeuo pipefail
 
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 MOODLE_DIR="${MOODLE_DIR:-$ROOT/moodle}"
-MOODLE_MOD_DIR="$MOODLE_DIR/mod"
+
+# Moodle 5.3+ may keep its web root under public/ while CLI scripts remain
+# in the repository root. Plugins must be installed under CFG->dirroot/mod.
+if [[ ! -f "$MOODLE_DIR/admin/cli/upgrade.php" ]]; then
+  echo "ERROR: Moodle CLI source not found at: $MOODLE_DIR/admin/cli/upgrade.php" >&2
+  echo "Set MOODLE_DIR to the Moodle repository root." >&2
+  exit 1
+fi
+
+if [[ -f "$MOODLE_DIR/public/config.php" ]]; then
+  MOODLE_WEBROOT="${MOODLE_WEBROOT:-$MOODLE_DIR/public}"
+else
+  MOODLE_WEBROOT="${MOODLE_WEBROOT:-$MOODLE_DIR}"
+fi
+
+if [[ ! -f "$MOODLE_WEBROOT/config.php" || ! -d "$MOODLE_WEBROOT/mod" ]]; then
+  echo "ERROR: Moodle web root or mod directory not found at: $MOODLE_WEBROOT" >&2
+  echo "Set MOODLE_WEBROOT to the directory configured as Moodle CFG->dirroot." >&2
+  exit 1
+fi
+
+MOODLE_MOD_DIR="$MOODLE_WEBROOT/mod"
 TARGET_DIR="$MOODLE_MOD_DIR/attendance"
 ATTENDANCE_REPOSITORY="https://github.com/danmarsden/moodle-mod_attendance.git"
 ATTENDANCE_COMMIT="77b6d766b86711f134c0f5aef9457c5c12bf430f"
 ATTENDANCE_VERSION="2026111201"
-
-if [[ ! -f "$MOODLE_DIR/admin/cli/upgrade.php" || ! -d "$MOODLE_MOD_DIR" ]]; then
-  echo "ERROR: Moodle source not found at: $MOODLE_DIR" >&2
-  echo "Set MOODLE_DIR to the Moodle source directory." >&2
-  exit 1
-fi
 
 if [[ -e "$TARGET_DIR" ]]; then
   if [[ -d "$TARGET_DIR/.git" ]] && [[ "$(git -C "$TARGET_DIR" rev-parse HEAD 2>/dev/null || true)" == "$ATTENDANCE_COMMIT" ]]; then
@@ -49,7 +64,7 @@ fi
 
 mv "$TEMP_ROOT/repo" "$TARGET_DIR"
 echo "Installed Attendance plugin source version $ATTENDANCE_VERSION at pinned commit $ATTENDANCE_COMMIT."
-echo "Next, run Moodle upgrade and purge caches from inside the Moodle container:"
-echo "  php admin/cli/upgrade.php --non-interactive"
-echo "  php admin/cli/purge_caches.php"
-echo "The plugin is not activated in Moodle until the upgrade completes."
+echo "Moodle web root: $MOODLE_WEBROOT"
+echo "Plugin destination: $TARGET_DIR"
+echo "The plugin source is installed but is not activated in Moodle until a Moodle upgrade completes."
+echo "Review the plugin requirements before running: php admin/cli/upgrade.php --non-interactive"
