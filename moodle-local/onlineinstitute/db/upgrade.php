@@ -75,5 +75,10 @@ function xmldb_local_onlineinstitute_upgrade(int $oldversion): bool {
         upgrade_plugin_savepoint(true, 2026122926, 'local', 'onlineinstitute');
     }
 
+    if ($oldversion < 2026122927) {
+        // Release 0.5.33 adds a capability-checked shortcut to Moodle's native BBB activity form.
+        upgrade_plugin_savepoint(true, 2026122927, 'local', 'onlineinstitute');
+    }
+
     return true;
 }
