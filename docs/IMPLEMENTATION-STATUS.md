@@ -139,3 +139,10 @@ Release 0.5.33 adds `cli/provision_live_class_test.php`, a preview-first Moodle 
 The command defaults to read-only preview; record creation requires `--apply`. Existing username/idnumber collisions, unexpected course/category details, unrelated course enrolments, and missing private credentials cause a hard stop rather than overwrite. Generated passwords are stored outside the repository in Moodle's dataroot with mode 0600 and are never printed. The script does not create a BigBlueButton activity, configure a BBB endpoint, or claim media acceptance.
 
 Repository source has been committed, but the script has not yet been executed in the Moodle container. PHP lint/CI and the preview/apply runtime results must be checked before treating the fixture as provisioned. The live-room activity and external BBB server configuration remain separate steps.
+
+
+## Zero-cost BigBlueButton pilot option verified (2026-12-29)
+
+The Moodle 5.3 BigBlueButton setup guide links directly to the Blindside Networks registration portal for free credentials. The portal currently lists its Free tier at $0, one concurrent session, five users per session, and a 30-minute session limit; it does not list recordings and restricts webcam visibility to the moderator. This is suitable only for a small proof-of-function, not the intended full-class production service. Reconfirm the limits at signup because provider terms can change. The project owner must complete provider registration and enter the URL/shared secret privately in Moodle; neither value belongs in Git or chat.
+
+Sources: https://docs.moodle.org/503/en/BigBlueButton and https://registration-portal.blindsidenetworks.com/tiers
