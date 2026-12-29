@@ -214,3 +214,5 @@ $string['liveclassesintro'] = 'الفصول الافتراضية المتاحة 
 $string['liveclassesnone'] = 'لا توجد فصول افتراضية متاحة حاليًا في مقرراتك.';
 $string['liveclassesactivity'] = 'الفصل';
 $string['liveclassopen'] = 'دخول الفصل';
+$string['liveclasscreate'] = 'إنشاء فصل افتراضي وبدء الإعداد';
+$string['liveclassesnocourseactivity'] = 'لم يتم إنشاء فصل افتراضي لهذا المقرر بعد.';
