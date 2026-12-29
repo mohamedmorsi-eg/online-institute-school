@@ -117,3 +117,9 @@ The BN Experience installer was corrected to detect Moodle 5.3's `public/` webro
 A dedicated `docs/LIVE-CLASS-ACCEPTANCE.md` now defines the live-class architecture, temporary-server requirements, security boundaries, migration plan, and teacher/learner acceptance matrix. The first release gate requires a real teacher and learner browser session with two-way audio, camera, presentation/whiteboard, screen sharing, role enforcement, and reconnection. Recording, concurrency, privacy, and outage tests are additional pilot gates.
 
 The branch does not yet have evidence of a configured external BBB endpoint or a successful live-media session. Codespaces is suitable for Moodle development but its documented port forwarding is TCP-only; BBB's current firewall guidance includes UDP media and TURN paths. A separately reachable BBB service is therefore required for live-media acceptance. Do not treat a green repository CI run or Moodle's server-connection check as proof that classroom media works.
+
+## Role-aware live classroom portal (2026-12-29)
+
+Release 0.5.32 adds a shared Moodle course-module based live-class listing to the teacher and learner portals. It enumerates only BigBlueButton activities that Moodle marks user-visible for the current user and links through Moodle's native course-module URL. This deliberately delegates enrolment, availability restrictions, hidden activity handling, and activity-level access checks to Moodle core instead of building a parallel join endpoint.
+
+The portal does not create BBB meetings or activities, configure a BBB server, or establish media connectivity. A teacher must first add the Moodle BigBlueButton activity to the intended course, and the site administrator must configure a reachable BBB server URL and shared secret. A live browser session with synthetic teacher and learner accounts remains mandatory before acceptance.
