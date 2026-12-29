@@ -25,7 +25,7 @@ Use a separately reachable temporary BBB service for live-media acceptance. The 
 - Public client reachability for the browser media endpoints and the required UDP/TURN paths.
 - Explicitly documented limits for session duration, concurrency, recordings, and retention.
 
-A free/demo endpoint may be used only if its current terms and limits are verified before the pilot. It is a temporary integration test dependency, not a production availability commitment. If no suitable free endpoint is available, keep the BBB adapter and Moodle integration ready, and defer live-media acceptance until a compliant temporary server is provisioned. Do not substitute a fake meeting page or a TCP-only health check.
+A free/demo endpoint may be used only if its current terms and limits are verified before the pilot. It is a temporary integration test dependency, not a production availability commitment. If no suitable free endpoint is available, keep the BBB adapter and Moodle integration ready, and defer live-media acceptance until a compliant temporary server is provisioned. Do not substitute a fake meeting page or a TCP-only health check. Moodle's current 5.3 documentation describes the BBB free tier as limited to 30 minutes per session, one concurrent session, five users per session, recordings retained for seven days with no download, and only the moderator's webcam visible. That tier can prove a basic teacher/learner join and shared-board path, but it cannot certify a class experience with every learner webcam visible or the intended full class capacity. Re-check the provider's terms immediately before use because free-tier limits can change.
 
 ## Installation and configuration
 
