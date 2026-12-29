@@ -9,7 +9,7 @@ require_capability('local/onlineinstitute:manageguardians', $systemcontext);
 require_capability('moodle/user:viewdetails', $systemcontext);
 
 $PAGE->set_context($systemcontext);
-$PAGE->set_url(new moodle_url('/local/onlineinstitute/guardian_relationships.php'));
+$PAGE->set_url(new moodle_url('/local/onlineinstitute/guardian_relationships.php', ['page' => $page]));
 $PAGE->set_pagelayout('admin');
 $PAGE->set_title(get_string('guardianrelationships', 'local_onlineinstitute'));
 $PAGE->set_heading(get_string('guardianrelationships', 'local_onlineinstitute'));
@@ -17,6 +17,8 @@ $PAGE->set_heading(get_string('guardianrelationships', 'local_onlineinstitute'))
 $notice = '';
 $noticeclass = 'info';
 $action = optional_param('action', '', PARAM_ALPHA);
+$page = max(0, optional_param('page', 0, PARAM_INT));
+$perpage = 50;
 
 if ($action === 'add') {
     require_sesskey();
@@ -172,7 +174,12 @@ $sql = "SELECT rel.id, rel.relationship, rel.verificationstatus, rel.verifiedby,
           JOIN {user} l ON l.id = rel.learnerid
      LEFT JOIN {user} v ON v.id = rel.verifiedby
       ORDER BY l.lastname ASC, l.firstname ASC, g.lastname ASC, g.firstname ASC";
-$relationships = $DB->get_records_sql($sql);
+$countsql = "SELECT COUNT(1)
+                 FROM {local_oi_guardian} rel
+                 JOIN {user} g ON g.id = rel.guardianid
+                 JOIN {user} l ON l.id = rel.learnerid";
+$totalrelationships = $DB->count_records_sql($countsql);
+$relationships = $DB->get_records_sql($sql, [], $page * $perpage, $perpage);
 
 echo $OUTPUT->heading(get_string('guardianrelationshiplist', 'local_onlineinstitute'), 3);
 if (!$relationships) {
@@ -262,6 +269,12 @@ if (!$relationships) {
         ];
     }
     echo html_writer::table($table);
+    echo $OUTPUT->paging_bar(
+        $totalrelationships,
+        $page,
+        $perpage,
+        new moodle_url('/local/onlineinstitute/guardian_relationships.php')
+    );
 }
 
 echo $OUTPUT->footer();
