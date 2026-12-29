@@ -4,9 +4,9 @@ The Online Institute Moodle local plugin and theme are under active development.
 
 ## Current verification boundary
 
-- The development branch head at this status refresh is `21a5ce84223b950816aae5edf51ee4adc5cbaf37`.
-- GitHub Actions run [52409739257](https://github.com/mohamedmorsi-eg/online-institute-school/actions/runs/52409739257) completed successfully for that exact commit. Its `lint` job passed PHP syntax, tooling syntax, XMLDB XML, shell syntax, and Arabic/English language-key parity checks.
-- The current development plugin release is `0.5.31` (version code `2026122925`).
+- The development branch head at this status refresh is `5708d8eae897fd8eda7abae1782297b669df846b`.
+- GitHub Actions runs [52510914536](https://github.com/mohamedmorsi-eg/online-institute-school/actions/runs/52510914536) (push) and [52510918238](https://github.com/mohamedmorsi-eg/online-institute-school/actions/runs/52510918238) (pull request) completed successfully for that exact commit. Its `lint` job passed PHP syntax, tooling syntax, XMLDB XML, shell syntax, and Arabic/English language-key parity checks.
+- The current development plugin release is `0.5.32` (version code `2026122926`).
 - The five Online Institute privacy provider PHPUnit tests were executed on the Moodle 5.3.2 development instance on 2026-12-29: 5 tests passed, 15 assertions, 0 errors, 0 failures. PHPUnit 11 reported deprecated DocBlock metadata; the test class has since been migrated to PHPUnit attributes, and the suite must be rerun to confirm the notice is gone.
 - Runtime testing of the remaining pages/SQL, synthetic-account permission tests, complete learner/teacher/guardian journeys, and production deployment remain outstanding.
 - The theme has not been selected as the site theme; it requires visual review first.
@@ -123,3 +123,10 @@ The branch does not yet have evidence of a configured external BBB endpoint or a
 Release 0.5.32 adds a shared Moodle course-module based live-class listing to the teacher and learner portals. It enumerates only BigBlueButton activities that Moodle marks user-visible for the current user and links through Moodle's native course-module URL. This deliberately delegates enrolment, availability restrictions, hidden activity handling, and activity-level access checks to Moodle core instead of building a parallel join endpoint.
 
 The portal does not create BBB meetings or activities, configure a BBB server, or establish media connectivity. A teacher must first add the Moodle BigBlueButton activity to the intended course, and the site administrator must configure a reachable BBB server URL and shared secret. A live browser session with synthetic teacher and learner accounts remains mandatory before acceptance.
+
+
+## Live-class workflow boundary clarification (0.5.32)
+
+The teacher portal currently lists the teacher's institute courses and any BigBlueButton activities Moodle marks visible to that teacher. The learner portal similarly lists only activities visible to the learner. The timetable management page remains a manager-capability workflow that creates ordinary Moodle calendar lesson events; it does not create a BigBlueButton activity, associate an event with a meeting, or grant teachers permission to manage the institute timetable. Consequently, a scheduled calendar event is not yet a joinable live class. Until a dedicated teacher-authorized workflow is implemented and runtime-tested, an authorized teacher must add the BigBlueButton activity through Moodle's course activity interface, and the site administrator must configure the external BBB endpoint and secret. This distinction prevents the timetable from being represented as a functioning classroom when it is not.
+
+The latest CI evidence is repository-level only. It does not prove that the local Codespace has pulled release 0.5.32, that the BNX extension is installed, or that a BBB server is configured. The end-to-end acceptance matrix in `docs/LIVE-CLASS-ACCEPTANCE.md` remains the release gate.
