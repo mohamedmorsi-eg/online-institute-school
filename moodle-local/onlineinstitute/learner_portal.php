@@ -92,6 +92,11 @@ foreach ($courses as $course) {
 
 echo html_writer::table($table);
 
+echo $OUTPUT->heading(get_string('liveclasses', 'local_onlineinstitute'), 3);
+echo $OUTPUT->notification(get_string('liveclassesintro', 'local_onlineinstitute'), 'info');
+echo \\local_onlineinstitute\\local\\live_class_portal::render($courses);
+
+
 [$courseinsql, $courseparams] = $DB->get_in_or_equal(array_keys($courses), SQL_PARAMS_NAMED, 'learnercourse');
 $eventparams = $courseparams + [
     'component' => 'local_onlineinstitute',
