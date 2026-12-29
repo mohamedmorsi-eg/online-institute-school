@@ -4,7 +4,7 @@ This Moodle local plugin provides the administration foundation and school-speci
 
 ## Current release
 
-Version `0.5.30` (version code `2026122924`), targeting Moodle 5.3.2.
+Version `0.5.31` (version code `2026122925`), targeting Moodle 5.3.2.
 
 ## Important verification note
 
@@ -46,3 +46,8 @@ The read-only Moodle foundation audits found all 14 expected grade categories an
 - The teacher directory now offers only visible courses in categories whose idnumber begins with `OI-`. Role assignments in unrelated or hidden courses are not exposed through this institute directory.
 - The guardian relationship label for the `legalguardian` relationship type now has matching Arabic and English language keys. Previously, rendering a recorded legal-guardian relationship could request a missing language string.
 - These changes are covered by repository syntax and language-key parity CI; they still require runtime page checks on Moodle 5.3.2.
+
+
+## 0.5.31 registry pagination
+
+The guardian relationship registry now loads at most 50 relationship rows per page and uses Moodle's paging bar. The total is counted separately, so a large registry no longer requires rendering every relationship in one request. Existing add/review/delete operations remain protected by Moodle session keys and the manager capability. Runtime pagination and action-retention checks are still required.
