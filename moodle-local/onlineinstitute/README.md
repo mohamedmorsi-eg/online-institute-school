@@ -4,7 +4,7 @@ This Moodle local plugin provides the administration foundation and school-speci
 
 ## Current release
 
-Version `0.5.29` (version code `2026122923`), targeting Moodle 5.3.2.
+Version `0.5.30` (version code `2026122924`), targeting Moodle 5.3.2.
 
 ## Important verification note
 
@@ -39,3 +39,10 @@ The privacy regression suite also covers bulk approved-user deletion: relationsh
 ## Latest development verification (2026-12-29)
 
 The read-only Moodle foundation audits found all 14 expected grade categories and 14 expected grade cohorts, with no reported structural or relationship-integrity issues. Only KG1 Arabic currently has a course shell; the other 13 grade categories are empty. The KG1 cohort has no members or active enrolments, and no guardian relationship or timetable event records currently exist. Attendance source is not installed. Privacy PHPUnit tests passed (5 tests, 15 assertions); DocBlock metadata was subsequently migrated to PHPUnit attributes and needs a clean rerun.
+
+
+## 0.5.30 hardening
+
+- The teacher directory now offers only visible courses in categories whose idnumber begins with `OI-`. Role assignments in unrelated or hidden courses are not exposed through this institute directory.
+- The guardian relationship label for the `legalguardian` relationship type now has matching Arabic and English language keys. Previously, rendering a recorded legal-guardian relationship could request a missing language string.
+- These changes are covered by repository syntax and language-key parity CI; they still require runtime page checks on Moodle 5.3.2.
