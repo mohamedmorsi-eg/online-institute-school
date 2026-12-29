@@ -83,3 +83,17 @@ The development branch contains Moodle's core BigBlueButton integration and a pi
 - BigBlueButton 4.0 firewall and media network requirements: https://docs.bigbluebutton.org/administration/firewall-configuration/
 - BigBlueButton server API and shared-secret model: https://docs.bigbluebutton.org/development/api/
 - GitHub Codespaces TCP port forwarding: https://docs.github.com/en/codespaces/developing-in-a-codespace/forwarding-ports-in-your-codespace
+
+
+## Synthetic test fixture provisioning
+
+The repository provides a preview-first CLI command at `local/onlineinstitute/cli/provision_live_class_test.php` for the isolated teacher/learner test fixture. From the development Moodle container, first run it without `--apply` and review the output. Only if the preflight identifies the dedicated test records and reports no collisions should the apply form be run.
+
+```bash
+php /var/www/html/local/onlineinstitute/cli/provision_live_class_test.php
+php /var/www/html/local/onlineinstitute/cli/provision_live_class_test.php --apply
+```
+
+The command creates the dedicated category/course and synthetic accounts only; it does not modify existing role definitions/capabilities or any other course enrolments. Generated passwords are written to `moodledata/local_onlineinstitute-live-class-credentials.json` with mode 0600, not to Git or terminal output. Keep that file private and remove it after the acceptance test. If an account already exists without the private credential file, the command stops rather than resetting its password. If the preflight reports any unexpected existing record, do not bypass the guard; investigate the record first.
+
+After provisioning, sign in separately as the synthetic teacher and learner, add a BigBlueButton activity to the test course using Moodle's native activity form, and verify that the teacher is moderator and the learner is a participant. This still requires a configured, reachable external BBB server. A successful fixture command does not prove video, audio, whiteboard, or screen sharing.
