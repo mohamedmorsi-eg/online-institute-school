@@ -214,3 +214,5 @@ $string['liveclassesintro'] = 'Live classrooms available in your courses. Moodle
 $string['liveclassesnone'] = 'There are no live classrooms currently available in your courses.';
 $string['liveclassesactivity'] = 'Classroom';
 $string['liveclassopen'] = 'Join classroom';
+$string['liveclasscreate'] = 'Create a live classroom';
+$string['liveclassesnocourseactivity'] = 'No live classroom has been created for this course yet.';
