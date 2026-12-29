@@ -121,7 +121,7 @@ The project uses the maintained upstream Moodle `mod_attendance` activity instea
 bash scripts/install-attendance-plugin.sh
 ```
 
-The script refuses to overwrite an existing attendance plugin directory and verifies the pinned commit and plugin metadata. It does not run the Moodle upgrade. After it succeeds, run the Moodle CLI upgrade and cache purge using the commands in `docs/IMPLEMENTATION-STATUS.md`. The activity has not yet been installed or runtime-tested in the development instance. Review attendance statuses, teacher permissions, student self-marking, privacy, and retention before real use.
+The script refuses to overwrite an existing attendance plugin directory and verifies the pinned commit and plugin metadata. It does not run the Moodle upgrade. After it succeeds, run the Moodle CLI upgrade and cache purge using the commands in `docs/IMPLEMENTATION-STATUS.md`. The pinned activity is installed and upgraded in the development Moodle 5.3.2 instance. Its upstream PHPUnit suite passes 40 tests and 106 assertions (exit code 0); 49 PHPUnit deprecations remain for review. The Moodle schema and Online Institute integration audit pass. This is not yet acceptance of a real attendance activity workflow: review attendance statuses, teacher permissions, student self-marking, privacy, exports, and retention with synthetic accounts before real use.
 
 Upstream: https://marketplace.moodle.com/plugins/mod_attendance
 
