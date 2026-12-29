@@ -109,3 +109,11 @@ The teacher directory course selector is now restricted to visible courses whose
 ## Guardian registry pagination (0.5.31)
 
 The manager-only guardian relationship registry now paginates its listing at 50 rows per page, using a separate count query and Moodle paging bar. This limits per-request row retrieval for larger registries. Add, verify, reject, and delete actions continue to require the existing manager capability and Moodle session key. Verify pagination boundaries and that actions preserve the selected page in Moodle runtime tests.
+
+## Live classroom integration hardening (2026-12-29)
+
+The BN Experience installer was corrected to detect Moodle 5.3's `public/` webroot and install under the configured webroot's `mod/bigbluebuttonbn/extension/bnx` directory. It still pins the reviewed extension commit and refuses to overwrite an unexpected existing directory. This change fixes source deployment path detection only; it does not install/configure a BBB server.
+
+A dedicated `docs/LIVE-CLASS-ACCEPTANCE.md` now defines the live-class architecture, temporary-server requirements, security boundaries, migration plan, and teacher/learner acceptance matrix. The first release gate requires a real teacher and learner browser session with two-way audio, camera, presentation/whiteboard, screen sharing, role enforcement, and reconnection. Recording, concurrency, privacy, and outage tests are additional pilot gates.
+
+The branch does not yet have evidence of a configured external BBB endpoint or a successful live-media session. Codespaces is suitable for Moodle development but its documented port forwarding is TCP-only; BBB's current firewall guidance includes UDP media and TURN paths. A separately reachable BBB service is therefore required for live-media acceptance. Do not treat a green repository CI run or Moodle's server-connection check as proof that classroom media works.
