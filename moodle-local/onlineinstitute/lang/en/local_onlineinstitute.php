@@ -208,3 +208,9 @@ $string['learnerportallessontime'] = 'Start time';
 $string['learnerportallessonduration'] = 'Duration';
 
 $string['academicreportsactivelearners'] = 'Eligible active learner accounts in this grade cohort (independent of course enrolment): {$a}';
+
+$string['liveclasses'] = 'Live classrooms';
+$string['liveclassesintro'] = 'Live classrooms available in your courses. Moodle enforces your course and activity access permissions.';
+$string['liveclassesnone'] = 'There are no live classrooms currently available in your courses.';
+$string['liveclassesactivity'] = 'Classroom';
+$string['liveclassopen'] = 'Join classroom';
