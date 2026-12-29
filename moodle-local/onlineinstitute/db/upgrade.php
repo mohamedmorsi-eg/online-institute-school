@@ -70,5 +70,10 @@ function xmldb_local_onlineinstitute_upgrade(int $oldversion): bool {
         upgrade_plugin_savepoint(true, 2026122925, 'local', 'onlineinstitute');
     }
 
+    if ($oldversion < 2026122926) {
+        // Release 0.5.32 adds the role-aware live classroom portal; no schema changes.
+        upgrade_plugin_savepoint(true, 2026122926, 'local', 'onlineinstitute');
+    }
+
     return true;
 }
