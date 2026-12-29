@@ -76,3 +76,10 @@ Before production:
 ## Current evidence boundary
 
 The development branch contains Moodle's core BigBlueButton integration and a pinned BNX installer. The installer is source automation only; it does not provision a BBB server or configure credentials. The live server connection, synthetic teacher/learner browser session, media, whiteboard, recording, concurrency, and outage tests have not yet been demonstrated. Do not mark the live-class feature accepted until the required evidence is recorded.
+
+## References
+
+- Moodle 5.3 BigBlueButton activity setup and currently documented free-tier limits: https://docs.moodle.org/503/en/BigBlueButton
+- BigBlueButton 4.0 firewall and media network requirements: https://docs.bigbluebutton.org/administration/firewall-configuration/
+- BigBlueButton server API and shared-secret model: https://docs.bigbluebutton.org/development/api/
+- GitHub Codespaces TCP port forwarding: https://docs.github.com/en/codespaces/developing-in-a-codespace/forwarding-ports-in-your-codespace
